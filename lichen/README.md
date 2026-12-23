@@ -3,7 +3,7 @@
 <h1>lichen</h1>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.1.0"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.1.1"><img src="https://img.shields.io/badge/version-v1.1.1-2680c2" alt="Version 1.1.1"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -11,12 +11,13 @@
 
 </div>
 
-Quiet ground, rounded type, a little color. lichen is a general-purpose interface system, dark or light, for apps, sites, dashboards and tools. The chrome stays neutral so the content is what people see; yellow, blue and green each have one job. One rounded typeface carries everything, numbers included, and no text is smaller than 15px.
+Quiet ground, rounded type, a little color. lichen is a general-purpose interface system, dark or light, for apps, sites, dashboards and tools. The chrome stays neutral so the content is what people see; yellow, blue and green each have a set job. One rounded typeface carries everything, numbers included, and no text is smaller than 15px.
 
 ## Principles
 
 - **The content is the loudest thing on screen.** Grounds, cards and controls stay neutral. If a screen looks colorful before the user's own material is on it, take color out.
-- **Each color has one job.** `yellow` is what is active or needs attention now. `blue` is what is selected, and information. `green` is what is saved or confirmed. `red` is what failed or will be deleted. Never use one for decoration.
+- **Each color has a set job.** `yellow` is what is active or needs attention now. `blue` is what is selected, and information, and never the fill of a Button. `green` is a useful second action, and what is saved or confirmed. `red` is what failed or will be deleted. Never use one for decoration.
+- **Saved says so.** Because `green` is also a button color, a saved or confirmed state always has the check icon or a word like "Saved". A green button without them is an action.
 - **Fills, not outlines.** No button, chip, segment, tab or toggle has a border. A selected item shows by its fill and by weight 600, together.
 - **Everything can be read.** Text is 15px or larger and at least 4.5:1 on every ground its token names. Quiet text is `text-secondary` at weight 500, never a paler gray.
 - **Unavailable means dimmed, not hidden.** A control that can't be used stays in place in `disabled`, with the reason nearby.
@@ -38,7 +39,7 @@ Dark is the first theme; Light is the same system on warm paper. Follow the devi
 | `yellow` | #EAB53B | #EAB53B | The one active color, under `on-yellow` |
 | `gold` | #AD8320 | #BA7C03 | Second yellow, for lines and marks only |
 | `blue` | #4A6B9B | #BBD3F6 | Selected, information |
-| `green` | #567246 | #C7E1B9 | Saved, confirmed |
+| `green` | #567246 | #C7E1B9 | Second action, saved, confirmed |
 | `red` | #C35335 | #FFCBC4 | Failed, destructive, under `on-red` |
 | `on-red` | #FFFFFF | #1C1B19 | Text and icons on `red` |
 
@@ -85,6 +86,7 @@ Everything that can be pressed is at least 44px tall to touch, even where it loo
 | --- | --- |
 | Hover | Neutral fills step up to `line` or `raised`; colored fills get `veil` on top |
 | Selected | `blue` fill and weight 600 |
+| Saved | `green` fill with the check icon or a word like "Saved" |
 | On | `yellow` fill with `on-yellow` |
 | Keyboard focus | A 2px ring in `focus`, 2px away from the control |
 | Unavailable | `disabled` text and icon; colored fills turn `raised` |
@@ -118,4 +120,4 @@ Everything is a token: `var(--blue)`, `var(--space-4)`, `var(--radius-md)`. `tok
 
 ## License
 
-lichen 1.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+lichen 1.1.1 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-23T09:20:48Z",
+    "at": "2026-12-23T11:04:12Z",
     "via": "Claude Duet",
-    "note": "1.1.0: new red with on-red, brighter gold and deeper green marks in Light, and the token ink is now ground."
+    "note": "1.1.1: the second-action button is green instead of blue. Blue stays for what is selected and for information."
   }
 }

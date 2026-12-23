@@ -32,14 +32,13 @@
 .lc-button::after, .lc-icon-button::after { content: ""; position: absolute; top: -4px; right: 0; bottom: -4px; left: 0; }
 .lc-button .lc-icon { margin: -2px 0 -2px -4px; }
 .lc-button-yellow { background-color: var(--yellow); color: var(--on-yellow); }
-.lc-button-blue { background-color: var(--blue); }
-.lc-button-green { background-color: var(--green); }
+/* There is no blue button. The old blue class is kept so that older code still works, and it draws green. */
+.lc-button-green, .lc-button-blue { background-color: var(--green); }
 .lc-button-red { background-color: var(--red); color: var(--on-red); }
 .lc-button-quiet { background-color: transparent; }
 .lc-button:not(:disabled):hover { background-color: var(--line); }
 .lc-button-yellow:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--yellow); }
-.lc-button-blue:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--blue); }
-.lc-button-green:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--green); }
+.lc-button-green:not(:disabled):hover, .lc-button-blue:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--green); }
 .lc-button-red:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--red); }
 .lc-button:disabled { background: var(--raised); color: var(--disabled); }
 .lc-button-quiet:disabled { background: transparent; }

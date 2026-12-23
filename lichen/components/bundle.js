@@ -1,5 +1,5 @@
 /* @ds-bundle: {"format":4,"namespace":"Lichen","components":[{"name":"Button"},{"name":"IconButton"},{"name":"ValueChip"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"Toggle"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Slider"},{"name":"TextField"},{"name":"Select"},{"name":"Card"},{"name":"ListRow"},{"name":"Table"},{"name":"Dialog"},{"name":"Banner"},{"name":"StatusPill"},{"name":"ProgressBar"},{"name":"LineChart"},{"name":"BarChart"},{"name":"Icon"}]} */
-/* lichen 1.1.0 | MIT | Copyright (c) 2026 Rhosiqs. Needs window.React and window.ReactDOM (18), tokens.css and bundle.css. */
+/* lichen 1.1.1 | MIT | Copyright (c) 2026 Rhosiqs. Needs window.React and window.ReactDOM (18), tokens.css and bundle.css. */
 (function () {
   'use strict';
   var R = window.React, h = R.createElement;
