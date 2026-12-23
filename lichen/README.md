@@ -2,7 +2,10 @@
 
 <h1>lichen</h1>
 
-<p><strong>Version 1.1.0</strong> &nbsp;·&nbsp; <a href="LICENSE">MIT License</a></p>
+<p>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.1.0"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
 
 <img src="preview.png" width="840" alt="A greenhouse control card in lichen, shown in Dark and Light">
 

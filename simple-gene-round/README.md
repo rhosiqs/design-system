@@ -2,7 +2,10 @@
 
 <h1>simple gene</h1>
 
-<p><strong>版本 1.0.0</strong> &nbsp;·&nbsp; <a href="LICENSE">MIT 授權</a></p>
+<p>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/simple-gene-round-v1.0.0"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
 
 <img src="preview.png" width="840" alt="用 simple gene 排的溫室週報：折線圖、三線表與兩個重點框">
 

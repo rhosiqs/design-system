@@ -2,7 +2,10 @@
 
 <h1>composed</h1>
 
-<p><strong>Version 1.0.0</strong> &nbsp;·&nbsp; <a href="LICENSE">MIT License</a></p>
+<p>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/composed-v1.0.0"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
 
 <img src="preview.png" width="840" alt="A greenhouse control card in composed, shown in Dark and Light">
 

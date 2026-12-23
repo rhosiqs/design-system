@@ -10,7 +10,10 @@
 
 <h2><a href="lichen">lichen</a></h2>
 
-<p><strong>Version 1.1.0</strong> &nbsp;·&nbsp; <a href="lichen/LICENSE">MIT License</a></p>
+<p>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.1.0"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
+<a href="lichen/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
 
 <p>A quiet, rounded interface system for apps, sites, dashboards and tools. Neutral ground, one typeface, and a little yellow, blue and green.</p>
 
@@ -22,7 +25,10 @@
 
 <h2><a href="composed">composed</a></h2>
 
-<p><strong>Version 1.0.0</strong> &nbsp;·&nbsp; <a href="composed/LICENSE">MIT License</a></p>
+<p>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/composed-v1.0.0"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="composed/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
 
 <p>A restrained interface system for tools where your own photos, documents and data carry the color. One muted amber, numbers in mono.</p>
 
@@ -34,7 +40,10 @@
 
 <h2><a href="simple-gene-round">simple gene</a></h2>
 
-<p><strong>Version 1.0.0</strong> &nbsp;·&nbsp; <a href="simple-gene-round/LICENSE">MIT License</a></p>
+<p>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/simple-gene-round-v1.0.0"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="simple-gene-round/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
 
 <p>An academic visual system for A4 documents and slides, marked by a four-color ATCG stripe. Its README is in Traditional Chinese.</p>
 
