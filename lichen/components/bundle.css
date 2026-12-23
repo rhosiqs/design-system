@@ -32,7 +32,7 @@
 .lc-button::after, .lc-icon-button::after { content: ""; position: absolute; top: -4px; right: 0; bottom: -4px; left: 0; }
 .lc-button .lc-icon { margin: -2px 0 -2px -4px; }
 .lc-button-yellow { background-color: var(--yellow); color: var(--on-yellow); }
-/* There is no blue button. The old blue class is kept so that older code still works, and it draws green. */
+/* Nothing that can be pressed is blue. The old blue class is kept so that older code still works, and it draws green. */
 .lc-button-green, .lc-button-blue { background-color: var(--green); }
 .lc-button-red { background-color: var(--red); color: var(--on-red); }
 .lc-button-quiet { background-color: transparent; }
@@ -54,7 +54,7 @@
 .lc-chip-label { font: var(--lc-label); color: var(--text-secondary); }
 .lc-chip-value { font: var(--lc-value); }
 .lc-chip:not(:disabled):hover { background: var(--raised); }
-.lc-chip-on, .lc-chip-on:not(:disabled):hover { background: var(--blue); }
+.lc-chip-on, .lc-chip-on:not(:disabled):hover { background: var(--green); }
 .lc-chip-on .lc-chip-label { color: var(--text); font-weight: 600; }
 .lc-chip:disabled, .lc-chip:disabled .lc-chip-label { color: var(--disabled); }
 
@@ -66,7 +66,7 @@
 .lc-tab { min-height: 44px; padding: 12px 16px; border-radius: var(--radius-md); background: transparent; color: var(--text-secondary); font: var(--lc-label); }
 .lc-tab:not(:disabled):hover { background: var(--raised); }
 .lc-tabpanel { padding-top: var(--space-4); font: var(--lc-body); color: var(--text); }
-.lc-segment-on, .lc-segment-on:not(:disabled):hover, .lc-tab-on, .lc-tab-on:not(:disabled):hover { background: var(--blue); color: var(--text); font-weight: 600; }
+.lc-segment-on, .lc-segment-on:not(:disabled):hover, .lc-tab-on, .lc-tab-on:not(:disabled):hover { background: var(--green); color: var(--text); font-weight: 600; }
 .lc-segment:disabled, .lc-tab:disabled { color: var(--disabled); }
 /* Reserve the width of the 600 label, so nothing shifts when it is selected. */
 .lc-hold { display: inline-grid; justify-items: center; }
@@ -142,7 +142,7 @@ textarea.lc-input { min-height: 92px; resize: vertical; display: block; }
 .lc-row-detail { display: block; font: var(--lc-secondary); color: var(--text-secondary); }
 .lc-row-value { font-weight: 600; white-space: nowrap; }
 button.lc-row:not(:disabled):hover { background: var(--raised); }
-.lc-row-on, button.lc-row-on:not(:disabled):hover { background: var(--blue); }
+.lc-row-on, button.lc-row-on:not(:disabled):hover { background: var(--green); }
 .lc-row-on .lc-row-title { font-weight: 600; }
 .lc-row-on .lc-row-detail { color: var(--text); }
 .lc-row:disabled, .lc-row:disabled .lc-row-detail { color: var(--disabled); }
@@ -154,7 +154,7 @@ button.lc-row:not(:disabled):hover { background: var(--raised); }
 .lc-table td { padding: 10px var(--space-3); border-top: 1px solid var(--line); vertical-align: top; }
 .lc-table .lc-num { text-align: right; white-space: nowrap; }
 .lc-table td.lc-num { font-weight: 600; }
-.lc-table tr.lc-tr-on td { background: var(--blue); font-weight: 600; }
+.lc-table tr.lc-tr-on td { background: var(--green); font-weight: 600; }
 
 /* Feedback ---------------------------------------------------------------- */
 .lc-banner { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--raised); color: var(--text); font: var(--lc-body); }

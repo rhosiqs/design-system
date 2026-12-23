@@ -8,6 +8,8 @@ Starts an action. The fill says which kind of action it is, and no button has a 
 
 You provide the label as children, `onClick`, and optionally `icon` (an Icon name). The label is one or two words and starts with a verb. The button is 36px tall to look at and 44px tall to touch, so leave `space-2` between rows of buttons.
 
-There is no blue button: `blue` is for what is selected, and for information. Code that still passes `blue` gets the `green` button.
+A selected chip, segment or tab is `green` too. It has squarer corners and sits in a group of its own kind, so keep Buttons out of those groups.
+
+There is no blue button: `blue` is only for information. Code that still passes `blue` gets the `green` button.
 
 Unavailable: set `disabled`. The fill turns `raised` and the label `disabled`. Say why nearby.

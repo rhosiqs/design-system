@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-23T11:04:12Z",
+    "at": "2026-12-23T11:09:20Z",
     "via": "Claude Duet",
-    "note": "1.1.1: the second-action button is green instead of blue. Blue stays for what is selected and for information."
+    "note": "1.1.1: buttons and everything selected are green instead of blue. Blue is only for information."
   }
 }
