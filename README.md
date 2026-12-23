@@ -11,11 +11,11 @@
 <h2><a href="lichen">lichen</a></h2>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.1.1"><img src="https://img.shields.io/badge/version-v1.1.1-2680c2" alt="Version 1.1.1"></a>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.2.0"><img src="https://img.shields.io/badge/version-v1.2.0-2680c2" alt="Version 1.2.0"></a>
 <a href="lichen/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<p>A quiet, rounded interface system for apps, sites, dashboards and tools. Neutral ground, one typeface, and a little yellow, blue and green.</p>
+<p>A quiet, rounded interface system for apps, sites, dashboards and tools. Neutral ground, one typeface, and a little yellow, clay and green.</p>
 
 <a href="lichen"><img src="lichen/preview.png" width="720" alt="A greenhouse control card in lichen, shown in Dark and Light"></a>
 

@@ -3,7 +3,7 @@
 <h1>lichen</h1>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.1.1"><img src="https://img.shields.io/badge/version-v1.1.1-2680c2" alt="Version 1.1.1"></a>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.2.0"><img src="https://img.shields.io/badge/version-v1.2.0-2680c2" alt="Version 1.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -11,13 +11,13 @@
 
 </div>
 
-Quiet ground, rounded type, a little color. lichen is a general-purpose interface system, dark or light, for apps, sites, dashboards and tools. The chrome stays neutral so the content is what people see; yellow, blue and green each have a set job. One rounded typeface carries everything, numbers included, and no text is smaller than 15px.
+Quiet ground, rounded type, a little color. lichen is a general-purpose interface system, dark or light, for apps, sites, dashboards and tools. The chrome stays neutral so the content is what people see; yellow, clay, green and blue each have one job. One rounded typeface carries everything, numbers included, and no text is smaller than 15px.
 
 ## Principles
 
 - **The content is the loudest thing on screen.** Grounds, cards and controls stay neutral. If a screen looks colorful before the user's own material is on it, take color out.
-- **Each color has a set job.** `yellow` is what is active or needs attention now. `green` is a useful second action, what is selected, and what is saved or confirmed. `blue` is information only, and never the fill of anything that can be pressed. `red` is what failed or will be deleted. Never use one for decoration.
-- **Three greens, told apart by form.** Selected is the one filled item in a group of the same kind, at weight 600, and its corners are never fully round. A second action is a pill-shaped button whose label starts with a verb. Saved or confirmed always has the check icon or a word like "Saved".
+- **Each color has one job.** `yellow` is the main action, and what is on or needs attention now. `clay` is what you can press or have picked: a useful second action, and whatever is selected. `green` is only what is saved or confirmed. `blue` is only information, and never the fill of anything that can be pressed. `red` is what failed or will be deleted. Never use one for decoration.
+- **Picked or pressed, told apart by form.** Both are `clay`. A selected item is the one filled item in a group of the same kind, at weight 600, and its corners are never fully round. A second action is a pill-shaped button whose label starts with a verb.
 - **Fills, not outlines.** No button, chip, segment, tab or toggle has a border. A selected item shows by its fill and by weight 600, together.
 - **Everything can be read.** Text is 15px or larger and at least 4.5:1 on every ground its token names. Quiet text is `text-secondary` at weight 500, never a paler gray.
 - **Unavailable means dimmed, not hidden.** A control that can't be used stays in place in `disabled`, with the reason nearby.
@@ -38,18 +38,20 @@ Dark is the first theme; Light is the same system on warm paper. Follow the devi
 | `disabled` | #928F88 | #66635D | Unavailable controls only |
 | `yellow` | #EAB53B | #EAB53B | The one active color, under `on-yellow` |
 | `gold` | #AD8320 | #BA7C03 | Second yellow, for lines and marks only |
-| `blue` | #4A6B9B | #BBD3F6 | Information, never pressed |
-| `green` | #567246 | #C7E1B9 | Second action, selected, saved, confirmed |
+| `clay` | #8F6547 | #7A5234 | Second action, selected, under `on-clay` |
+| `on-clay` | #FFFFFF | #FFFFFF | Text and icons on `clay` |
+| `blue` | #4A6B9B | #BBD3F6 | Information only, never pressed |
+| `green` | #567246 | #C7E1B9 | Saved, confirmed |
 | `red` | #C35335 | #FFCBC4 | Failed, destructive, under `on-red` |
 | `on-red` | #FFFFFF | #1C1B19 | Text and icons on `red` |
 
-- Put `text` on `blue` and `green`, `on-yellow` on `yellow`, and `on-red` on `red`. Never put `text-secondary` on a colored fill.
+- Put `text` on `blue` and `green`, `on-yellow` on `yellow`, `on-clay` on `clay`, and `on-red` on `red`. Never put `text-secondary` on a colored fill.
 - `yellow-mark`, `blue-mark`, `green-mark` and `red-mark` are the same colors as thin things: chart lines, slider fills, icons, error text. `yellow-mark` is bright yellow in Dark and `gold` in Light, because bright yellow is only 1.7:1 on paper.
 - In Light, `gold` is 3.1:1 on `ground` and 3.5:1 on `surface`, just enough for a mark. Draw it 2px thick or more, only on those two, and never as text.
 - `overlay` with `on-overlay` is for labels on top of the user's own pictures. It is the same in both themes.
 - `disabled` still reads at 4.5:1, but it is for controls, not for quiet text.
 
-**Pale fills in Light are a choice, not a mistake.** In Light, `blue`, `green` and `red` are only about 1.1:1 to 1.5:1 against what they sit on, and `yellow` is 1.7:1 on `ground`. They look soft and their edges are faint. So a fill never carries meaning alone: selection adds weight 600, state adds an icon or a word, and toggles add the thumb's position. Do not add a border to make up for it.
+**Pale fills in Light are a choice, not a mistake.** In Light, `blue`, `green` and `red` are only about 1.2:1 to 1.5:1 against the grounds, and `yellow` is 1.7:1 on `ground`. They look soft and their edges are faint. So a fill never carries meaning alone: selection adds weight 600, state adds an icon or a word, and toggles add the thumb's position. Do not add a border to make up for it. `clay` is the exception: it is a deep fill in both themes, so what is selected stands out from the items beside it.
 
 ## Type
 
@@ -85,7 +87,7 @@ Everything that can be pressed is at least 44px tall to touch, even where it loo
 | state | what changes |
 | --- | --- |
 | Hover | Neutral fills step up to `line` or `raised`; colored fills get `veil` on top |
-| Selected | `green` fill and weight 600 |
+| Selected | `clay` fill with `on-clay`, and weight 600 |
 | Saved | `green` fill with the check icon or a word like "Saved" |
 | On | `yellow` fill with `on-yellow` |
 | Keyboard focus | A 2px ring in `focus`, 2px away from the control |
@@ -120,4 +122,4 @@ Everything is a token: `var(--blue)`, `var(--space-4)`, `var(--radius-md)`. `tok
 
 ## License
 
-lichen 1.1.1 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+lichen 1.2.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
