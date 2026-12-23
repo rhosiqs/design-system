@@ -1,7 +1,216 @@
-/* @ds-bundle: {"format":4,"namespace":"Lichen","components":[{"name":"Button"},{"name":"IconButton"},{"name":"ValueChip"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"Toggle"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Slider"},{"name":"TextField"},{"name":"Select"},{"name":"Card"},{"name":"ListRow"},{"name":"Table"},{"name":"Dialog"},{"name":"Banner"},{"name":"StatusPill"},{"name":"ProgressBar"},{"name":"LineChart"},{"name":"BarChart"},{"name":"Icon"}]} */
-/* lichen 1.2.0 | MIT | Copyright (c) 2026 Rhosiqs. Needs window.React and window.ReactDOM (18), tokens.css and bundle.css. */
+/* @ds-bundle: {"format":4,"namespace":"Lichen","components":[{"name":"Button"},{"name":"IconButton"},{"name":"ValueChip"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"Toggle"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Slider"},{"name":"TextField"},{"name":"Select"},{"name":"Card"},{"name":"ListRow"},{"name":"Table"},{"name":"Dialog"},{"name":"Banner"},{"name":"StatusPill"},{"name":"ProgressBar"},{"name":"LineChart"},{"name":"BarChart"},{"name":"Icon"},{"name":"FloatingHeader"},{"name":"ScrollSpy"}]} */
+/* lichen 1.3.0 | MIT | Copyright (c) 2026 Rhosiqs. Needs tokens.css and bundle.css. The components need window.React and window.ReactDOM (18); Lichen.spy() does not. */
+/* Scroll spy (optional). Works without React: Lichen.spy(document.querySelector('.lc-spy')).
+   It marks the link of the section being read, and turns the arc. It does nothing until it is called. */
 (function () {
   'use strict';
+  var SVG = 'http://www.w3.org/2000/svg', count = 0;
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function el(tag, cls, parent) {
+    var n = parent && parent.namespaceURI === SVG || tag === 'svg' ? document.createElementNS(SVG, tag) : document.createElement(tag);
+    n.setAttribute('class', cls);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function spy(root, options) {
+    var o = options || {}, scope = root.getRootNode(), list = root.querySelector('.lc-spy-list');
+    var links = Array.prototype.slice.call(root.querySelectorAll('.lc-spy-link')), n = links.length;
+    var isArc = root.classList.contains('lc-spy-arc'), still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 767px)');
+    var target = function (i) { return links[i] ? scope.getElementById(decodeURIComponent(links[i].getAttribute('href').split('#')[1] || '')) : null; };
+
+    /* What scrolls: the nearest scrolling box around the first section, or the page. */
+    var page = document.scrollingElement || document.documentElement, box = o.scroller;
+    for (var up = target(0); !box && up; up = up.parentNode || up.host)
+      if (up.nodeType === 1 && up !== target(0) && up !== page && up !== document.body && /auto|scroll/.test(getComputedStyle(up).overflowY)) box = up;
+    box = box || page;
+    var heard = box === page ? window : box;
+
+    var active = -1, held = -1, peek = -1, settled = true, timer = 0, frame = 0, last = 0, dirty = true;
+    var want = 0, at = null, geo = null, off = [];
+    var on = function (t, type, fn, opt) { t.addEventListener(type, fn, opt); off.push(function () { t.removeEventListener(type, fn, opt); }); };
+    var next = function () { if (!frame) frame = requestAnimationFrame(tick); };
+    var top = function (e) { return e.getBoundingClientRect().top + box.scrollTop - (box === page ? 0 : box.getBoundingClientRect().top + box.clientTop); };
+    /* Room to leave above a section: the scroller's own scroll-padding-top, so that plain links land in the same place. */
+    var room = function () { return o.offset === undefined ? parseFloat(getComputedStyle(box).scrollPaddingTop) || 24 : o.offset; };
+
+    /* The section being read is the last one whose top has passed a line a quarter of the way down. The line starts at the
+       first section, and over the last screen it moves faster, just enough to get into the last one before the page ends,
+       so that short sections at either end are marked too.
+       `pos` is the same thing as a number that never jumps: 2 is the middle of the third section. */
+    function read() {
+      var view = box.clientHeight, y = box.scrollTop, max = box.scrollHeight - view, tops = [];
+      for (var i = 0; i < n; i++) { var e = target(i); if (e) tops.push([i, top(e)]); }
+      if (!tops.length || max <= 0) return { now: -1, pos: 0 };
+      var rest = view / 4, start = clamp(tops[0][1], 0, rest), extra = Math.max(0, tops[tops.length - 1][1] + 48 - max - rest), zone = Math.min(view, max);
+      var line = y + start + (rest - start) * clamp(y / Math.min(rest, max), 0, 1) + extra * clamp(1 - (max - y) / zone, 0, 1), k = -1;
+      while (k + 1 < tops.length && tops[k + 1][1] <= line + 2) k++;
+      if (k < 0) return { now: -1, pos: 0 };
+      var from = tops[k][1], to = k + 1 < tops.length ? tops[k + 1][1] : max + rest + extra;
+      var part = to - from < 1 ? 0 : clamp((line - from) / (to - from), 0, 1), now = tops[k][0];
+      return { now: now, pos: n < 2 ? 0 : now === 0 ? part / 2 : now === n - 1 ? now - 0.5 + part / 2 : now - 0.5 + part };
+    }
+
+    function mark(i) {
+      if (i === active) return;
+      if (links[active]) links[active].removeAttribute('aria-current');
+      active = i;
+      if (links[i]) links[i].setAttribute('aria-current', 'location');
+      now.textContent = links[i] ? links[i].textContent : name;
+      if (geo) paint();
+      show();
+      if (o.onChange) o.onChange(links[i] ? links[i].getAttribute('href').split('#')[1] : null);
+    }
+    /* Keeps the marked link in view when the list itself scrolls. */
+    function show() {
+      if (geo || !links[active] || list.scrollHeight <= list.clientHeight) return;
+      var a = links[active].getBoundingClientRect(), b = list.getBoundingClientRect();
+      if (a.top < b.top + 40) list.scrollTop -= b.top + 40 - a.top; else if (a.bottom > b.bottom - 40) list.scrollTop += a.bottom - b.bottom + 40;
+    }
+
+    /* All reading of the page comes first in a frame and all writing after it. The arc follows the page a moment behind,
+       toward wherever it is now, so there is no animation for the next scroll step to cut off. */
+    function tick(time) {
+      frame = 0;
+      if (dirty) { dirty = false; var r = read(); if (held < 0) { mark(r.now); want = r.pos; } }
+      if (geo) {
+        var goal = peek >= 0 ? peek : held >= 0 ? held : want, gap = goal - (at === null ? goal : at);
+        at = at === null || still.matches || Math.abs(gap) < 0.003 ? goal : at + gap * (1 - Math.exp(-clamp(time - last, 8, 50) / 70));
+        turn(at === goal);
+        if (at !== goal) next();
+      }
+      last = time;
+    }
+
+    /* The arc. Sections sit `step` apart along it, whatever their length on the page. */
+    function shape() {
+      var W = root.clientWidth, H = root.clientHeight;
+      if (!W || !H) return;
+      if (geo && geo.W === W && geo.H === H) return;
+      var Rad = Math.max(900, H * 2.5), cy = H / 2, sag = Rad - Math.sqrt(Rad * Rad - cy * cy), apex = Math.round(Math.max(sag + 30, Math.min(W * 0.22, 96)));
+      var step = 56 / Rad, reach = Math.asin(cy / (Rad + 18)), a0 = -0.5 * step - reach - 0.05, a1 = (n - 0.5) * step + reach + 0.05;
+      var pt = function (a, r) { return (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); };
+      var arc = function (a, b) { return 'M' + pt(a, Rad) + 'A' + Rad + ' ' + Rad + ' 0 ' + (b - a > Math.PI ? 1 : 0) + ' 1 ' + pt(b, Rad); };
+      if (geo) geo.art.remove();
+      var art = el('div', 'lc-arc'), x0 = Rad, x1 = 0, y0 = 0, y1 = 0;
+      art.setAttribute('aria-hidden', 'true');
+      for (var a = a0; ; a = Math.min(a1, a + 0.05)) { x0 = Math.min(x0, Rad * Math.cos(a)); x1 = Math.max(x1, Rad * Math.cos(a)); y0 = Math.min(y0, Rad * Math.sin(a)); y1 = Math.max(y1, Rad * Math.sin(a)); if (a >= a1) break; }
+      x0 = Math.floor(x0 - 24); y0 = Math.floor(y0 - 24); x1 = Math.ceil(Math.max(x1, Rad) + 24); y1 = Math.ceil(y1 + 24);
+      var base = el('svg', 'lc-arc-base', art), wheel = el('svg', 'lc-arc-wheel', art), cx = apex - Rad;
+      base.setAttribute('width', W); base.setAttribute('height', H); base.style.left = base.style.top = 0;
+      el('path', 'lc-arc-disc', base).setAttribute('d', 'M0 0L' + (apex - sag).toFixed(1) + ' 0A' + Rad + ' ' + Rad + ' 0 0 1 ' + (apex - sag).toFixed(1) + ' ' + H + 'L0 ' + H + 'z');
+      wheel.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].join(' '));
+      wheel.setAttribute('width', x1 - x0); wheel.setAttribute('height', y1 - y0);
+      wheel.style.left = cx + x0 + 'px'; wheel.style.top = cy + y0 + 'px'; wheel.style.transformOrigin = -x0 + 'px ' + -y0 + 'px';
+      var minor = '', major = '';
+      for (var k = 0; k <= n * 4; k++) { var t = (k / 4 - 0.5) * step, long = k % 4 === 0; var d = 'M' + pt(t, Rad - 5) + 'L' + pt(t, Rad - (long ? 18 : 12)); if (long) major += d; else minor += d; }
+      el('path', 'lc-arc-tick', wheel).setAttribute('d', minor);
+      el('path', 'lc-arc-major', wheel).setAttribute('d', major);
+      el('path', 'lc-arc-ahead', wheel).setAttribute('d', arc(a0, a1));
+      geo = { W: W, H: H, Rad: Rad, cx: cx, cy: cy, step: step, reach: reach, arc: arc, art: art, wheel: wheel, past: el('path', 'lc-arc-past', wheel), now: el('path', 'lc-arc-now', wheel),
+        dots: links.map(function (link, i) { var c = el('circle', 'lc-arc-dot', wheel), p = pt(i * step, Rad).split(' '); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); return c; }) };
+      root.style.setProperty('--lc-arc-label', Math.max(80, W - apex - 18) + 'px');
+      root.insertBefore(art, list);
+      paint();
+      if (at !== null) turn(true);
+    }
+    /* Colors change only when the section does. */
+    function paint() {
+      var s = geo.step, i = active;
+      geo.past.setAttribute('d', i > 0 ? geo.arc(-0.5 * s, (i - 0.5) * s) : '');
+      geo.now.setAttribute('d', i >= 0 ? geo.arc((i - 0.5) * s, (i + 0.5) * s) : '');
+      geo.dots.forEach(function (c, k) {
+        c.setAttribute('class', 'lc-arc-dot' + (k === i ? ' lc-arc-dot-now' : k < i ? ' lc-arc-dot-past' : ''));
+        c.setAttribute('r', k === i ? 11 : links[k].classList.contains('lc-spy-sub') ? 6 : 8);
+      });
+    }
+    function turn(rest) {
+      geo.wheel.style.transform = 'rotate(' + (-at * geo.step).toFixed(5) + 'rad)';
+      links.forEach(function (link, i) {
+        /* Labels past the ends wait at the edge, unseen, so that moving the focus to one never scrolls the page. */
+        var a = clamp((i - at) * geo.step, -geo.reach, geo.reach), r = geo.Rad + 18, x = geo.cx + r * Math.cos(a), y = geo.cy + r * Math.sin(a), up = i === active;
+        var seen = clamp((geo.cy - Math.abs(y - geo.cy) - 8) / 32, 0, 1).toFixed(2);
+        if (up && rest) { x = Math.round(x); y = Math.round(y); }
+        link.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) translateY(-50%) rotate(' + (up ? 0 : a).toFixed(4) + 'rad)';
+        if (link.style.opacity !== seen) { link.style.opacity = seen; link.style.pointerEvents = seen < 0.2 ? 'none' : ''; }
+      });
+    }
+    function flat() {
+      if (!geo) return;
+      geo.art.remove(); geo = null; at = null;
+      root.style.removeProperty('--lc-arc-label');
+      links.forEach(function (link) { link.style.transform = link.style.opacity = link.style.pointerEvents = ''; });
+    }
+
+    function fit() {
+      var small = o.compact === undefined ? phone.matches : !!o.compact, gap = room();
+      root.toggleAttribute('data-compact', small);
+      if (!small) open(false);
+      root.style.setProperty('--lc-spy-top', gap + 'px');
+      root.style.setProperty('--lc-spy-room', Math.max(160, box.clientHeight - gap - 24) + 'px');
+      if (isArc && !small) shape(); else flat();
+      dirty = true; next();
+    }
+
+    /* After a click the chosen section stays marked until the next scroll, even if the page ends before it gets to the top. */
+    function settle() { clearTimeout(timer); timer = setTimeout(function () { settled = true; }, 160); }
+    function go(i) {
+      var e = target(i);
+      if (!e) return false;
+      held = i; settled = false; settle(); mark(i); open(false); next();
+      box.scrollTo({ top: top(e) - room() - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0), behavior: still.matches ? 'instant' : 'smooth' });
+      if (!e.hasAttribute('tabindex')) e.setAttribute('tabindex', '-1');
+      e.focus({ preventScroll: true });
+      return true;
+    }
+    function free() { if (held >= 0) { held = -1; dirty = true; next(); } }
+
+    /* The phone's button. */
+    var name = root.getAttribute('aria-label') || 'On this page', button = el('button', 'lc-spy-button');
+    button.type = 'button';
+    button.innerHTML = '<svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span class="lc-sr"></span>';
+    button.lastChild.textContent = name + ': ';
+    var now = el('span', 'lc-spy-now', button);
+    now.textContent = name;
+    if (!list.id) list.id = 'lc-spy-' + ++count;
+    button.setAttribute('aria-controls', list.id);
+    function open(yes) { root.toggleAttribute('data-open', yes); button.setAttribute('aria-expanded', String(yes)); if (yes) show(); }
+    root.insertBefore(button, list);
+
+    on(button, 'click', function () { open(!root.hasAttribute('data-open')); });
+    on(root, 'keydown', function (e) { if (e.key === 'Escape' && root.hasAttribute('data-open')) { e.stopPropagation(); open(false); button.focus(); } });
+    on(window, 'pointerdown', function (e) { if (root.hasAttribute('data-open') && e.composedPath().indexOf(root) < 0) open(false); });
+    on(root, 'focusin', function (e) { var i = links.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) { peek = i; next(); } });
+    on(root, 'focusout', function (e) { peek = -1; if (e.relatedTarget && !root.contains(e.relatedTarget)) open(false); next(); });
+    links.forEach(function (link, i) { on(link, 'click', function (e) { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && go(i)) e.preventDefault(); }); });
+    on(heard, 'scroll', function () { if (held >= 0) { if (!settled) { settle(); return; } held = -1; } dirty = true; next(); }, { passive: true });
+    on(heard, 'wheel', free, { passive: true });
+    on(heard, 'touchmove', free, { passive: true });
+    on(window, 'resize', fit);
+    on(phone, 'change', fit);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(fit);
+      ro.observe(root); if (box !== page) ro.observe(box);
+      off.push(function () { ro.disconnect(); });
+    }
+    root.setAttribute('data-ready', '');
+    open(false);
+    fit();
+
+    return { refresh: function () { fit(); }, destroy: function () {
+      off.forEach(function (f) { f(); }); cancelAnimationFrame(frame); clearTimeout(timer); flat(); button.remove();
+      if (links[active]) links[active].removeAttribute('aria-current');
+      ['data-ready', 'data-compact', 'data-open'].forEach(function (k) { root.removeAttribute(k); });
+      ['--lc-spy-top', '--lc-spy-room'].forEach(function (k) { root.style.removeProperty(k); });
+    } };
+  }
+  window.Lichen = Object.assign(window.Lichen || {}, { spy: spy });
+})();
+
+/* The React components. */
+(function () {
+  'use strict';
+  if (!window.React) return;
   var R = window.React, h = R.createElement;
   var useState = R.useState, useRef = R.useRef, useEffect = R.useEffect, useId = R.useId;
 
@@ -176,7 +385,7 @@
 
   /* ── Containers ─────────────────────────────────────────────────────── */
   function Card(p) {
-    return h('section', { className: cx('lc-card', p.className), style: p.style },
+    return h('section', { className: cx('lc-card', p.shadow && 'lc-shadow', p.className), style: p.style },
       (p.title || p.aside) && h('div', { className: 'lc-card-head' },
         h('div', null, p.title && h('h3', { className: 'lc-card-title' }, p.title), p.note && h('p', { className: 'lc-card-note' }, p.note)), p.aside),
       p.children && h('div', { className: p.title ? 'lc-card-body' : undefined }, p.children),
@@ -338,7 +547,33 @@
       h(DataTable, { title: p.title, categories: p.categories, series: series, unit: p.unit }));
   }
 
-  window.Lichen = { Button: Button, IconButton: IconButton, ValueChip: ValueChip, SegmentedControl: SegmentedControl, Tabs: Tabs, Toggle: Toggle, Checkbox: Checkbox, RadioGroup: RadioGroup,
+  /* ── Optional parts ─────────────────────────────────────────────────── */
+  function FloatingHeader(p) {
+    return h('header', { className: cx('lc-header', p.strong && 'lc-header-strong', p.className), style: p.style }, h('div', { className: 'lc-header-bar' },
+      h('div', { className: 'lc-header-brand' }, p.brand),
+      p.items && h('nav', { className: 'lc-header-nav', 'aria-label': p.label || 'Main' }, p.items.map(function (i) {
+        var id = i.value === undefined ? i.href : i.value;
+        return h('a', { key: id, className: 'lc-header-link', href: i.href, 'aria-current': p.current !== undefined && id === p.current ? 'page' : undefined, onClick: i.onClick }, i.label);
+      })),
+      p.actions && h('div', { className: 'lc-header-actions' }, p.actions)));
+  }
+  /* React draws the list once. Lichen.spy() moves the marks by itself, so scrolling never renders the page again. */
+  function ScrollSpy(p) {
+    var ref = useRef(null), told = useRef(null), label = p.label || 'On this page', arc = p.kind === 'arc';
+    told.current = p.onChange;
+    useEffect(function () {
+      var s = p.scroller, one = window.Lichen.spy(ref.current, { compact: p.compact, offset: p.offset, scroller: s && 'current' in s ? s.current : s, onChange: function (id) { if (told.current) told.current(id); } });
+      return one.destroy;
+    }, [arc, p.compact, p.offset, p.scroller, label, JSON.stringify(p.items)]);
+    return h('nav', { ref: ref, className: cx('lc-spy', arc ? 'lc-spy-arc' : 'lc-spy-line', p.className), style: p.style, 'aria-label': label },
+      h('p', { className: 'lc-spy-title' }, label),
+      h('ol', { className: 'lc-spy-list' }, p.items.map(function (i) {
+        return h('li', { key: i.id }, h('a', { className: cx('lc-spy-link', i.level === 2 && 'lc-spy-sub'), href: '#' + i.id }, i.label));
+      })));
+  }
+
+  window.Lichen = Object.assign(window.Lichen || {}, { Button: Button, IconButton: IconButton, ValueChip: ValueChip, SegmentedControl: SegmentedControl, Tabs: Tabs, Toggle: Toggle, Checkbox: Checkbox, RadioGroup: RadioGroup,
     Slider: Slider, TextField: TextField, Select: Select, Card: Card, ListRow: ListRow, Table: Table, Dialog: Dialog, Banner: Banner, StatusPill: StatusPill, ProgressBar: ProgressBar,
-    LineChart: LineChart, BarChart: BarChart, Icon: Icon };
+    LineChart: LineChart, BarChart: BarChart, Icon: Icon,
+    FloatingHeader: FloatingHeader, ScrollSpy: ScrollSpy });
 })();

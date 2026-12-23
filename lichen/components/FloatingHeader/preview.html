@@ -1,0 +1,16 @@
+<!-- @dsCard group="Optional" height=300 subtitle="A glass capsule over the page" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FloatingHeader</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}.view{height:260px;margin:calc(-1*var(--space-4));overflow-y:auto;background:var(--ground);scroll-padding-top:80px}.text{max-width:560px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--space-6)}.text h2{margin:0;font:var(--lc-title)}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'view',tabIndex:0,role:'region','aria-label':'Sample page'},
+  h(L.FloatingHeader,{brand:'Fieldbook',current:'#samples',items:[{label:'Samples',href:'#samples'},{label:'Reports',href:'#reports'},{label:'Team',href:'#team'}],actions:h(L.IconButton,{icon:'search',label:'Search'})}),
+  h('div',{className:'text'},h('h2',null,'Samples'),['Scroll this page. The words pass behind the capsule and can no longer be read once they reach it.','Each tray holds twelve samples, counted twice and logged by hand before noon.','Rows are named by bed, then by number, so a label can be read from the aisle.'].map(function(t,i){return h('p',{key:i},t)}),h(L.Banner,{tone:'green',title:'Count saved'},'All twelve trays are in.'),['Trays that fail the first count are set aside and counted again the next day.','A tray is closed when both counts agree.'].map(function(t,i){return h('p',{key:i},t)}))));
+</script>
+</body>
+</html>

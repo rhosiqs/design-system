@@ -1,0 +1,17 @@
+<!-- @dsCard group="Optional" height=250 subtitle="Off by default. Cards, and a lift for links" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shadow</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'grid'},
+  h(L.Card,{title:'No shadow',note:'The default'},'The ground does the work.'),
+  h(L.Card,{title:'Shadow',note:'shadow, or lc-shadow',shadow:true},'A little above the page.'),
+  h('a',{className:'lc-card lc-shadow lc-shadow-lift',href:'#root'},h('h3',{className:'lc-card-title'},'Lift'),h('p',{className:'lc-card-note'},'A card that is a link'),h('div',{className:'lc-card-body'},'Rises 3px under the pointer.'))));
+</script>
+</body>
+</html>
