@@ -1,0 +1,14 @@
+<!-- @dsCard group="簡報" height=330 subtitle="單欄／雙欄" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><title>ContentSlide</title>
+<style>body{margin:0;padding:16px;background:var(--neutral-200);font-family:var(--font-sans);color:var(--ink)} .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap} .lbl{font-size:12px;color:var(--neutral-700);margin:0 0 6px;letter-spacing:.04em} .pad{background:var(--bg);padding:24px;border-radius:6px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.SimpleGene, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'row'},h('div',{style:{width:480}},h('p',{className:'lbl'},'16:9 單欄'),h(S.ContentSlide,{title:'投影片標題',kicker:'KICKER',footer:{running:'簡報名稱',page:5}},h('ul',null,h('li',null,'第一個重點'),h('li',null,'第二個重點'),h('li',null,'第三個重點')))),h('div',{style:{width:360}},h('p',{className:'lbl'},'4:3 雙欄'),h(S.ContentSlide,{ratio:'4:3',title:'投影片標題',kicker:'KICKER',footer:{running:'簡報名稱',page:6},columns:[h('ul',{key:1},h('li',null,'重點一'),h('li',null,'重點二')),h(S.Callout,{key:2,title:'重點'},'一句話說明結論。')]}))));
+</script>
+</body>
+</html>

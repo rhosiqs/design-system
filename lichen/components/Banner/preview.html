@@ -1,0 +1,14 @@
+<!-- @dsCard group="Feedback" height=430 subtitle="Information, success, attention, error, neutral" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Banner</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'col fill'},h(L.Banner,{tone:'blue',title:'New export format',onClose:function(){}},'CSV files now include units in the header.'),h(L.Banner,{tone:'green',title:'Changes saved'},'Everyone in the project can see them.'),h(L.Banner,{tone:'yellow',title:'Storage is almost full'},'0.8 GB of 15 GB left.'),h(L.Banner,{tone:'red',title:'Upload failed',action:h(L.Button,null,'Try again')},'The file is larger than 50 MB.'),h(L.Banner,null,'You are viewing an older version.')));
+</script>
+</body>
+</html>

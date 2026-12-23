@@ -1,0 +1,9 @@
+<!-- @dsCard group="學術元件" height=320 -->
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>LineChart</title>
+<style>body{margin:0;padding:24px;background:var(--bg)} .c{height:260px;width:520px;display:flex;--u:.8px}</style></head>
+<body><div id="root"></div>
+<script>
+  var S = window.SimpleGene, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'c' }, h(S.LineChart, { categories: ['0','7','14','21','28'], series: [{ name: '組別 A', values: [10,18,26,31,34] }, { name: '組別 B', values: [10,14,17,22,24] }], label: '圖 2.', caption: '圖說文字（天）' })));
+</script></body></html>

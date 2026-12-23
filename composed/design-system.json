@@ -1,0 +1,25 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T12:26:00Z"
+  },
+  "title": "composed",
+  "namespace": "Composed",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Rhosiqs",
+    "at": "2026-12-20T00:00:00Z",
+    "via": "Claude chat",
+    "note": "Generalised the README, token usage notes and cover tagline for a reusable system; values unchanged."
+  }
+}

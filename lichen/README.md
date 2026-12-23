@@ -1,0 +1,118 @@
+<div align="center">
+
+<h1>lichen</h1>
+
+<p><strong>Version 1.1.0</strong> &nbsp;·&nbsp; <a href="LICENSE">MIT License</a></p>
+
+<img src="preview.png" width="840" alt="A greenhouse control card in lichen, shown in Dark and Light">
+
+</div>
+
+Quiet ground, rounded type, a little color. lichen is a general-purpose interface system, dark or light, for apps, sites, dashboards and tools. The chrome stays neutral so the content is what people see; yellow, blue and green each have one job. One rounded typeface carries everything, numbers included, and no text is smaller than 15px.
+
+## Principles
+
+- **The content is the loudest thing on screen.** Grounds, cards and controls stay neutral. If a screen looks colorful before the user's own material is on it, take color out.
+- **Each color has one job.** `yellow` is what is active or needs attention now. `blue` is what is selected, and information. `green` is what is saved or confirmed. `red` is what failed or will be deleted. Never use one for decoration.
+- **Fills, not outlines.** No button, chip, segment, tab or toggle has a border. A selected item shows by its fill and by weight 600, together.
+- **Everything can be read.** Text is 15px or larger and at least 4.5:1 on every ground its token names. Quiet text is `text-secondary` at weight 500, never a paler gray.
+- **Unavailable means dimmed, not hidden.** A control that can't be used stays in place in `disabled`, with the reason nearby.
+
+## Color
+
+Dark is the first theme; Light is the same system on warm paper. Follow the device's setting, and offer a manual choice.
+
+| token | dark | light | job |
+| --- | --- | --- | --- |
+| `ground` | #121213 | #F3F1ED | Page ground |
+| `surface` | #1C1C1E | #FFFFFF | Cards, dialogs, idle chips, fields |
+| `raised` | #27272A | #E7E4DE | Neutral buttons, segmented track, tooltips |
+| `line` | #353538 | #D2CEC6 | Dividers, gridlines, empty tracks |
+| `outline` | #7C7973 | #7F7B74 | Edge of fields, checkboxes and radios only |
+| `text` | #EDEBE7 | #1C1B19 | Text and icons, also on `blue` and `green` |
+| `text-secondary` | #C4C0B8 | #45423D | Supporting text, at weight 500 or more |
+| `disabled` | #928F88 | #66635D | Unavailable controls only |
+| `yellow` | #EAB53B | #EAB53B | The one active color, under `on-yellow` |
+| `gold` | #AD8320 | #BA7C03 | Second yellow, for lines and marks only |
+| `blue` | #4A6B9B | #BBD3F6 | Selected, information |
+| `green` | #567246 | #C7E1B9 | Saved, confirmed |
+| `red` | #C35335 | #FFCBC4 | Failed, destructive, under `on-red` |
+| `on-red` | #FFFFFF | #1C1B19 | Text and icons on `red` |
+
+- Put `text` on `blue` and `green`, `on-yellow` on `yellow`, and `on-red` on `red`. Never put `text-secondary` on a colored fill.
+- `yellow-mark`, `blue-mark`, `green-mark` and `red-mark` are the same colors as thin things: chart lines, slider fills, icons, error text. `yellow-mark` is bright yellow in Dark and `gold` in Light, because bright yellow is only 1.7:1 on paper.
+- In Light, `gold` is 3.1:1 on `ground` and 3.5:1 on `surface`, just enough for a mark. Draw it 2px thick or more, only on those two, and never as text.
+- `overlay` with `on-overlay` is for labels on top of the user's own pictures. It is the same in both themes.
+- `disabled` still reads at 4.5:1, but it is for controls, not for quiet text.
+
+**Pale fills in Light are a choice, not a mistake.** In Light, `blue`, `green` and `red` are only about 1.2:1 to 1.5:1 against the grounds, and `yellow` is 1.7:1 on `ground`. They look soft and their edges are faint. So a fill never carries meaning alone: selection adds weight 600, state adds an icon or a word, and toggles add the thumb's position. Do not add a border to make up for it.
+
+## Type
+
+Chiron GoRound TC, from Google Fonts, for everything: Latin, Traditional Chinese and numbers. It is a variable font from 200 to 900; lichen uses 400, 500 and 600.
+
+| style | size / line | weight | use |
+| --- | --- | --- | --- |
+| `display` | 28 / 35 | 600 | Page title |
+| `title` | 20 / 30 | 600 | Section, card and dialog titles |
+| `body` | 16 / 25 | 400 | Running text, rows, table cells |
+| `secondary` | 16 / 25 | 500 | Supporting text, in `text-secondary` |
+| `label` | 15 / 20 | 500 | Names, captions, hints, chart labels |
+| `button` | 15 / 20 | 600 | Buttons and selected labels |
+| `value` | 21 / 27 | 600 | Values and counters |
+
+- Nothing is smaller than 15px. That includes captions, chart labels and legal lines. If it doesn't fit, cut words.
+- Every digit has the same width, so numbers line up in columns and don't jump as they change. Don't bring in a mono font for them.
+- Sentence case everywhere. No all-capitals labels, no letter-spacing.
+- Set `lang="zh-Hant"` on Traditional Chinese text.
+
+## Spacing and shape
+
+Spacing is a 4px grid, `space-1` to `space-6`: 8 between buttons and chips, 12 between blocks in a card, 16 inside cards and at the screen edge, 48 around large pages.
+
+Corners follow size. `radius-sm` for checkboxes and tooltips, `radius-md` for chips, fields and rows, `radius-lg` for cards and dialogs, `radius-pill` for buttons, status pills and tracks.
+
+Cards sit on `ground` by their `surface` fill, with no border or shadow. `shadow-float` is only for what floats over the page: dialogs, menus, tooltips. Behind a dialog, lay `scrim`.
+
+Everything that can be pressed is at least 44px tall to touch, even where it looks smaller. The exception is a segment, which is 36px inside a 44px track.
+
+## States
+
+| state | what changes |
+| --- | --- |
+| Hover | Neutral fills step up to `line` or `raised`; colored fills get `veil` on top |
+| Selected | `blue` fill and weight 600 |
+| On | `yellow` fill with `on-yellow` |
+| Keyboard focus | A 2px ring in `focus`, 2px away from the control |
+| Unavailable | `disabled` text and icon; colored fills turn `raised` |
+| Error | `red-mark` edge on the field, with an icon and a message |
+
+The focus ring appears only for the keyboard (`:focus-visible`), never on a click or tap. It is not a button border and must not be removed: without it, keyboard users can't see where they are. It is `yellow` in Dark and `text` in Light, so it is well over 3:1 on every ground.
+
+Motion is one short slide on the toggle, and none when the device asks for reduced motion.
+
+## Charts
+
+Series take `blue-mark`, `green-mark` and `gold`, in that order, three at most. Blue and green are close in lightness, so each line series also has its own marker shape, and names are always written out. `yellow-mark` points out one bar. `red-mark` marks a value out of range and is never a series.
+
+Gridlines are 1px in `line`, data lines 2px. Labels are the `label` style in `text-secondary`; never color the text to match the series. Put charts on `surface`.
+
+## Icons
+
+Line icons on a 24px grid: 1.75 stroke, round ends, no fill, in the color of the text beside them. The set is in the Icon component. No emoji and no filled icons. An icon with no word next to it needs a label for screen readers.
+
+## Voice
+
+Short, literal, sentence case. Buttons start with a verb: "Export", "Keep it". Errors say what to do: "Enter 0 or more." Say what is unavailable and why: "Unavailable offline". No exclamation marks.
+
+## Using it
+
+Everything is a token: `var(--blue)`, `var(--space-4)`, `var(--radius-md)`. `tokens.json` holds the values. Set `data-theme="dark"` or `data-theme="light"` on the root; Dark is the default.
+
+- **Any page:** load `tokens.css`, then `components/bundle.css`, and use the `lc-` classes in plain HTML.
+- **React 18:** also load `components/bundle.js` after React and ReactDOM. The components are on `window.Lichen`; props are in `components/index.d.ts`.
+- The font loads from Google Fonts through `bundle.css`. To host it yourself, take it from the font's own project and keep its license with it.
+
+## License
+
+lichen 1.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

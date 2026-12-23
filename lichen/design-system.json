@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T08:57:57Z"
+  },
+  "title": "lichen",
+  "namespace": "Lichen",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Rhosiqs",
+    "at": "2026-12-23T09:20:48Z",
+    "via": "Claude Duet",
+    "note": "1.1.0: new red with on-red, brighter gold and deeper green marks in Light, and the token ink is now ground."
+  }
+}

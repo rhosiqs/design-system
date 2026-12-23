@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Fill says the role. No borders." -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'col'},
+  h('div',{className:'row'},h(L.Button,{tone:'yellow'},'Start'),h(L.Button,{tone:'blue'},'Details'),h(L.Button,{tone:'green',icon:'check'},'Saved'),h(L.Button,null,'Export'),h(L.Button,{tone:'quiet'},'Cancel'),h(L.Button,{tone:'red',icon:'trash'},'Delete')),
+  h('div',{className:'row'},h(L.Button,{tone:'yellow',disabled:true},'Start'),h(L.Button,{disabled:true},'Export'),h(L.Button,{tone:'quiet',disabled:true},'Cancel'))));
+</script>
+</body>
+</html>

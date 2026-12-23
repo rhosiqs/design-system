@@ -1,0 +1,14 @@
+<!-- @dsCard group="學術元件" height=220 subtitle="綠：重點／米：附註" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><title>Callout</title>
+<style>body{margin:0;padding:16px;background:var(--neutral-200);font-family:var(--font-sans);color:var(--ink)} .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap} .lbl{font-size:12px;color:var(--neutral-700);margin:0 0 6px;letter-spacing:.04em} .pad{background:var(--bg);padding:24px;border-radius:6px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.SimpleGene, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'pad',style:{display:'flex',flexDirection:'column',gap:16,maxWidth:560}},h(S.Callout,{title:'重點'},'以一句話說明一個發現或結論。'),h(S.Callout,{tone:'beige',title:'附註'},'米色用於補充說明或提醒。')));
+</script>
+</body>
+</html>

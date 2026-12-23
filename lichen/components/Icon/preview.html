@@ -1,0 +1,14 @@
+<!-- @dsCard group="Foundations" height=150 subtitle="24px grid, 1.75 stroke, round ends" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Icon</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}.icons{gap:var(--space-5)}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'row icons'},L.Icon.names.map(function(n){return h('span',{key:n,title:n},h(L.Icon,{name:n,size:24,label:n}))})));
+</script>
+</body>
+</html>

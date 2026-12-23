@@ -1,0 +1,14 @@
+<!-- @dsCard group="學術元件" height=300 subtitle="三線表" -->
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><title>DataTable</title>
+<style>body{margin:0;padding:16px;background:var(--neutral-200);font-family:var(--font-sans);color:var(--ink)} .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap} .lbl{font-size:12px;color:var(--neutral-700);margin:0 0 6px;letter-spacing:.04em} .pad{background:var(--bg);padding:24px;border-radius:6px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.SimpleGene, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'pad',style:{maxWidth:560}},h(S.DataTable,{label:'表 1.',caption:'表格標題',columns:[{key:'t',label:'項目'},{key:'h',label:'指標一',align:'right'},{key:'w',label:'指標二',align:'right'}],rows:[{t:'組別 A',h:'24.1',w:'12.8'},{t:'組別 B',h:'27.6',w:'14.2'},{t:'組別 C',h:'31.3',w:'16.9'}],note:'註：表格註解。'})));
+</script>
+</body>
+</html>

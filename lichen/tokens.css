@@ -1,0 +1,77 @@
+/* lichen — generated from tokens.json */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121213;
+  --surface: #1c1c1e;
+  --raised: #27272a;
+  --line: #353538;
+  --outline: #7c7973;
+  --text: #edebe7;
+  --text-secondary: #c4c0b8;
+  --disabled: #928f88;
+  --yellow: #eab53b;
+  --on-yellow: #1c1b19;
+  --gold: #ad8320;
+  --yellow-mark: var(--yellow);
+  --blue: #4a6b9b;
+  --green: #567246;
+  --red: #c35335;
+  --on-red: #ffffff;
+  --blue-mark: #88ade0;
+  --green-mark: #98be84;
+  --red-mark: #f08e74;
+  --focus: var(--yellow);
+  --veil: #0000002e;
+  --scrim: #000000a6;
+  --overlay: #121213d9;
+  --on-overlay: #edebe7;
+  --shadow-float: 0 12px 40px #00000099;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f3f1ed;
+  --surface: #ffffff;
+  --raised: #e7e4de;
+  --line: #d2cec6;
+  --outline: #7f7b74;
+  --text: #1c1b19;
+  --text-secondary: #45423d;
+  --disabled: #66635d;
+  --yellow: #eab53b;
+  --on-yellow: #1c1b19;
+  --gold: #ba7c03;
+  --yellow-mark: var(--gold);
+  --blue: #bbd3f6;
+  --green: #c7e1b9;
+  --red: #ffcbc4;
+  --on-red: #1c1b19;
+  --blue-mark: #4a6b9b;
+  --green-mark: #516c40;
+  --red-mark: #bf2524;
+  --focus: var(--text);
+  --veil: #0000000f;
+  --scrim: #1c1b1966;
+  --overlay: #121213d9;
+  --on-overlay: #edebe7;
+  --shadow-float: 0 12px 40px #1c1b1933;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --font-sans: "Chiron GoRound TC", system-ui, sans-serif;
+}
+.display { font-family: var(--font-sans); font-size: 28px; line-height: 35px; font-weight: 600; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 25px; font-weight: 400; }
+.secondary { font-family: var(--font-sans); font-size: 16px; line-height: 25px; font-weight: 500; }
+.label { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; }
+.button { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.value { font-family: var(--font-sans); font-size: 21px; line-height: 27px; font-weight: 600; }

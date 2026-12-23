@@ -1,0 +1,51 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lichen</title>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; height: 288px; background: var(--ground); overflow: hidden; }
+.cover { position: relative; width: 960px; height: 288px; }
+.art { position: absolute; inset: 0; }
+.blue { fill: var(--blue); }
+.green { fill: var(--green); }
+.yellow { fill: var(--yellow); }
+.stone { fill: var(--line); }
+.moss { fill: var(--green-mark); }
+.sky { fill: var(--blue-mark); }
+.slab { rx: var(--radius-lg); }
+.words { position: absolute; left: 40px; bottom: 32px; max-width: 440px; font-family: var(--font-sans); }
+.name { margin: 0; font-size: 112px; line-height: 0.95; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+.tagline { margin: 16px 0 0; font-size: 16px; line-height: 25px; font-weight: 500; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <svg class="art" width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks: blue slab 256x320 (radius-lg, bleeds top, right and bottom), green slab 144x152 (radius-lg, bleeds bottom), yellow disc r48, line-gray pill 64x32
+      arrangement: one tall slab of rock with two smaller stones beside it, all right of x = 480
+      pattern: the literal motif, a lichen colony: round lobes (radius-pill) growing outward in rings from a yellow centre, in green-mark and blue-mark
+      steps and radii: ring radii 44/84/118, lobes 16/12/8 (space-4/space-3/space-2), gap space-4 between blocks
+    -->
+    <rect class="blue slab" x="720" y="-16" width="256" height="320"></rect>
+    <rect class="green slab" x="560" y="152" width="144" height="152"></rect>
+    <circle class="yellow" cx="656" cy="88" r="48"></circle>
+    <rect class="stone" x="528" y="104" width="64" height="32" rx="16"></rect>
+    <circle class="moss" cx="892.0" cy="144.0" r="16"></circle><circle class="moss" cx="870.0" cy="182.1" r="16"></circle><circle class="moss" cx="826.0" cy="182.1" r="16"></circle><circle class="moss" cx="804.0" cy="144.0" r="16"></circle><circle class="moss" cx="826.0" cy="105.9" r="16"></circle><circle class="moss" cx="870.0" cy="105.9" r="16"></circle>
+    <circle class="sky" cx="929.1" cy="165.7" r="12"></circle><circle class="sky" cx="907.4" cy="203.4" r="12"></circle><circle class="sky" cx="869.7" cy="225.1" r="12"></circle><circle class="sky" cx="826.3" cy="225.1" r="12"></circle><circle class="sky" cx="788.6" cy="203.4" r="12"></circle><circle class="sky" cx="766.9" cy="165.7" r="12"></circle>
+    <circle class="sky" cx="766.9" cy="122.3" r="12"></circle><circle class="sky" cx="788.6" cy="84.6" r="12"></circle><circle class="sky" cx="826.3" cy="62.9" r="12"></circle><circle class="sky" cx="869.7" cy="62.9" r="12"></circle><circle class="sky" cx="907.4" cy="84.6" r="12"></circle><circle class="sky" cx="929.1" cy="122.3" r="12"></circle>
+    <circle class="moss" cx="966.0" cy="144.0" r="8"></circle><circle class="moss" cx="958.9" cy="184.4" r="8"></circle><circle class="moss" cx="938.4" cy="219.8" r="8"></circle><circle class="moss" cx="907.0" cy="246.2" r="8"></circle><circle class="moss" cx="868.5" cy="260.2" r="8"></circle><circle class="moss" cx="827.5" cy="260.2" r="8"></circle>
+    <circle class="moss" cx="789.0" cy="246.2" r="8"></circle><circle class="moss" cx="757.6" cy="219.8" r="8"></circle><circle class="moss" cx="737.1" cy="184.4" r="8"></circle><circle class="moss" cx="730.0" cy="144.0" r="8"></circle><circle class="moss" cx="737.1" cy="103.6" r="8"></circle><circle class="moss" cx="757.6" cy="68.2" r="8"></circle>
+    <circle class="moss" cx="789.0" cy="41.8" r="8"></circle><circle class="moss" cx="827.5" cy="27.8" r="8"></circle><circle class="moss" cx="868.5" cy="27.8" r="8"></circle><circle class="moss" cx="907.0" cy="41.8" r="8"></circle><circle class="moss" cx="938.4" cy="68.2" r="8"></circle><circle class="moss" cx="958.9" cy="103.6" r="8"></circle>
+    <circle class="yellow" cx="848" cy="144" r="20"></circle>
+  </svg>
+  <div class="words">
+    <h1 class="name">lichen</h1>
+    <p class="tagline">Quiet ground, rounded type, a little color.</p>
+  </div>
+</div>
+</body>
+</html>

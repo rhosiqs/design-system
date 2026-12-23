@@ -1,0 +1,14 @@
+<!-- @dsCard group="Data" height=370 subtitle="Up to three series, each with its own shape" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LineChart</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(L.Card,null,h(L.LineChart,{title:'Plant height',unit:' cm',min:0,categories:['Week 1','Week 3','Week 5','Week 7','Week 9','Week 11'],series:[{name:'Control',values:[4,9,15,22,28,33]},{name:'Shade',values:[4,7,11,15,18,21]},{name:'Drought',values:[4,6,8,9,9.5,10]}]})));
+</script>
+</body>
+</html>

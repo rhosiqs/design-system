@@ -1,0 +1,16 @@
+<!-- @dsCard group="Containers" height=300 subtitle="One question, one main action" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialog</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}.stage{display:flex;justify-content:center;margin:calc(-1*var(--space-4));padding:var(--space-6) var(--space-4);background:linear-gradient(var(--scrim),var(--scrim)) var(--ground)}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(function(){var s=React.useState(false),shut=function(){s[1](false)};var body={title:'Delete this report?',children:'The 18 samples stay in the project. The report cannot be brought back.'};
+  return h('div',{className:'stage'},h(L.Dialog,Object.assign({inline:true,actions:[h(L.Button,{key:1},'Keep it'),h(L.Button,{key:2,tone:'red',onClick:function(){s[1](true)}},'Delete')]},body)),
+    h(L.Dialog,Object.assign({open:s[0],onClose:shut,dismissable:true,actions:[h(L.Button,{key:1,onClick:shut},'Keep it'),h(L.Button,{key:2,tone:'red',onClick:shut},'Delete')]},body)))}));
+</script>
+</body>
+</html>

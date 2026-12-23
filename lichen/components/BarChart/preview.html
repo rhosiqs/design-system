@@ -1,0 +1,14 @@
+<!-- @dsCard group="Data" height=430 subtitle="One series with a highlight, or two compared" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>BarChart</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'grid'},h(L.Card,null,h(L.BarChart,{title:'Samples by site',highlight:1,categories:['North','Ridge','Lake','Valley'],series:[{name:'Samples',values:[42,68,35,51]}]})),h(L.Card,null,h(L.BarChart,{title:'Leaves by week',categories:['Week 4','Week 8','Week 12'],series:[{name:'Control',values:[6,12,18]},{name:'Shade',values:[5,9,11]}]}))));
+</script>
+</body>
+</html>

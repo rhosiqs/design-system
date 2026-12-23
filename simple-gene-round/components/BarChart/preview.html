@@ -1,0 +1,9 @@
+<!-- @dsCard group="學術元件" height=320 -->
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>BarChart</title>
+<style>body{margin:0;padding:24px;background:var(--bg)} .c{height:260px;width:520px;display:flex;--u:.8px}</style></head>
+<body><div id="root"></div>
+<script>
+  var S = window.SimpleGene, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'c' }, h(S.BarChart, { categories: ['A','B','C','D'], series: [{ name: '處理前', values: [24,31,28,35] }, { name: '處理後', values: [30,38,33,46] }], label: '圖 1.', caption: '圖說文字' })));
+</script></body></html>

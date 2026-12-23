@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>simple gene</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; }
+  .art svg { display:block; width:480px; height:288px; }
+  .g300 { fill:var(--green-300); } .a200 { fill:var(--accent-200); }
+  .g400 { fill:var(--green-400); } .a300 { fill:var(--accent-300); }
+  .A { fill:var(--gene-a); } .T { fill:var(--gene-t); } .C { fill:var(--gene-c); } .G { fill:var(--gene-g); }
+  .stripe { opacity:.75; }
+  .sa { stroke:var(--gene-a); } .sg { stroke:var(--gene-g); } .rung { stroke:var(--neutral-300); }
+  .words { position:absolute; left:40px; bottom:40px; max-width:440px; }
+  .name { margin:0; font-size:100px; line-height:.95; font-weight:700; letter-spacing:.01em; color:var(--ink); }
+  .tag { margin:18px 0 0 4px; font-size:14px; line-height:20px; color:var(--neutral-700); letter-spacing:.04em; }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288">
+<!--
+  blocks      green-300 disc 280 bled off top-right; accent-200 disc 180 bled off bottom; green-400 disc 18, accent-300 disc 14 (radius = half side)
+  arrangement one tall disc with satellites, blocks sit right of x=480, stripe along the top at the source's 9mm inset
+  pattern     literal motif: the double helix (gene-a / gene-g strands, neutral-300 rungs) — the brand is DNA; plus the ATCG stripe ATGGCTTCCAAGGTAC
+  scales      stripe 8px tall = space-1+2, radius-xs ends; helix pitch 100px; offsets space-6 (40) / space-5 (24)
+-->
+  <circle class="g300" cx="440" cy="20" r="140"/>
+  <circle class="a200" cx="120" cy="330" r="90"/>
+  <circle class="g400" cx="300" cy="200" r="9"/>
+  <circle class="a300" cx="232" cy="248" r="7"/>
+  <g class="stripe" transform="translate(24 34)">
+    <rect class="A" x="0" y="0" width="26" height="8"/><rect class="T" x="26" y="0" width="26" height="8"/>
+    <rect class="G" x="52" y="0" width="52" height="8"/><rect class="C" x="104" y="0" width="26" height="8"/>
+    <rect class="T" x="130" y="0" width="52" height="8"/><rect class="C" x="182" y="0" width="52" height="8"/>
+    <rect class="A" x="234" y="0" width="52" height="8"/><rect class="G" x="286" y="0" width="52" height="8"/>
+    <rect class="T" x="338" y="0" width="26" height="8"/><rect class="A" x="364" y="0" width="26" height="8"/>
+    <rect class="C" x="390" y="0" width="26" height="8"/>
+  </g>
+  <g transform="translate(40 110)" fill="none" stroke-width="4" stroke-linecap="round">
+    <g class="rung" stroke-width="3"><line x1="50" y1="8" x2="50" y2="48"/><line x1="150" y1="8" x2="150" y2="48"/><line x1="250" y1="8" x2="250" y2="48"/><line x1="350" y1="8" x2="350" y2="48"/></g>
+    <path class="sa" d="M0 28 C25 0 75 0 100 28 S175 56 200 28 S275 0 300 28 S375 56 400 28"/>
+    <path class="sg" d="M0 28 C25 56 75 56 100 28 S175 0 200 28 S275 56 300 28 S375 0 400 28"/>
+  </g>
+</svg>
+</div>
+<div class="words">
+  <h1 class="name">simple<br>gene</h1>
+  <p class="tag">簡潔有力，輕微點綴的學術文件與簡報系統。</p>
+</div>
+</div>
+</body>
+</html>

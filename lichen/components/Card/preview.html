@@ -1,0 +1,14 @@
+<!-- @dsCard group="Containers" height=250 subtitle="Title, note, content, actions" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'narrow'},h(L.Card,{title:'Growth report',note:'Week 12, 18 samples',aside:h(L.StatusPill,{tone:'green',icon:'check'},'Saved'),actions:[h(L.Button,{key:1,tone:'yellow'},'Open'),h(L.Button,{key:2},'Share')]},'Height rose in every group. Leaf count held steady after week 9.')));
+</script>
+</body>
+</html>

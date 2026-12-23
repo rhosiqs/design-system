@@ -1,0 +1,14 @@
+<!-- @dsCard group="學術元件" height=200 -->
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><title>References</title>
+<style>body{margin:0;padding:16px;background:var(--neutral-200);font-family:var(--font-sans);color:var(--ink)} .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap} .lbl{font-size:12px;color:var(--neutral-700);margin:0 0 6px;letter-spacing:.04em} .pad{background:var(--bg);padding:24px;border-radius:6px} </style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var S = window.SimpleGene, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'pad',style:{maxWidth:620}},h(S.References,{items:['Author, A., & Author, B. (2024). Title of the article. ',h('span',{key:1},'作者（2023）。論文標題。',h('i',null,'期刊名稱'),'，12(3)，45–67。')]})));
+</script>
+</body>
+</html>
