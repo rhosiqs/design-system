@@ -3,7 +3,7 @@
 <h1>lichen</h1>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.2.0"><img src="https://img.shields.io/badge/version-v1.2.0-2680c2" alt="Version 1.2.0"></a>
+<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.3.0"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="Version 1.3.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -44,6 +44,8 @@ Dark is the first theme; Light is the same system on warm paper. Follow the devi
 | `green` | #567246 | #C7E1B9 | Saved, confirmed |
 | `red` | #C35335 | #FFCBC4 | Failed, destructive, under `on-red` |
 | `on-red` | #FFFFFF | #1C1B19 | Text and icons on `red` |
+| `glass` | #1C1C1E, 70% | #FFFFFF, 30% | Optional: the floating header |
+| `glass-strong` | #1C1C1E, 85% | #FFFFFF, 65% | Optional: the same, over photos and near-black blocks |
 
 - Put `text` on `blue` and `green`, `on-yellow` on `yellow`, `on-clay` on `clay`, and `on-red` on `red`. Never put `text-secondary` on a colored fill.
 - `yellow-mark`, `blue-mark`, `green-mark` and `red-mark` are the same colors as thin things: chart lines, slider fills, icons, error text. `yellow-mark` is bright yellow in Dark and `gold` in Light, because bright yellow is only 1.7:1 on paper.
@@ -78,7 +80,7 @@ Spacing is a 4px grid, `space-1` to `space-6`: 8 between buttons and chips, 12 b
 
 Corners follow size. `radius-sm` for checkboxes and tooltips, `radius-md` for chips, fields and rows, `radius-lg` for cards and dialogs, `radius-pill` for buttons, status pills and tracks.
 
-Cards sit on `ground` by their `surface` fill, with no border or shadow. `shadow-float` is only for what floats over the page: dialogs, menus, tooltips. Behind a dialog, lay `scrim`.
+Cards sit on `ground` by their `surface` fill, with no border, and no shadow unless you turn on the optional one. `shadow-float` is only for what floats over the page: dialogs, menus, tooltips. Behind a dialog, lay `scrim`.
 
 Everything that can be pressed is at least 44px tall to touch, even where it looks smaller. The exception is a segment, which is 36px inside a 44px track.
 
@@ -96,7 +98,26 @@ Everything that can be pressed is at least 44px tall to touch, even where it loo
 
 The focus ring appears only for the keyboard (`:focus-visible`), never on a click or tap. It is not a button border and must not be removed: without it, keyboard users can't see where they are. It is `yellow` in Dark and `text` in Light, so it is well over 3:1 on every ground.
 
-Motion is one short slide on the toggle, and none when the device asks for reduced motion.
+Motion is one short slide on the toggle, and none when the device asks for reduced motion. The optional parts add two movements: a card that lifts 3px on hover, and the arc that turns with the page.
+
+## Optional parts
+
+These are off until you ask for them. A page that doesn't use their classes or props looks and works as it did before.
+
+| part | what it does | plain HTML | React |
+| --- | --- | --- | --- |
+| Shadow | Lifts cards a little above the page | `lc-shadow` on a card, or `lc-shadows` around many | `shadow` on Card |
+| Lift | Raises a card that is a link, on hover | `lc-shadow-lift`, with `lc-shadow` | the same classes |
+| Floating header | A glass capsule that stays on top | `lc-header` | `FloatingHeader` |
+| Scroll spy, line | Marks the section being read on a rail | `lc-spy lc-spy-line`, then `Lichen.spy(nav)` | `ScrollSpy` |
+| Scroll spy, arc | The same on a big arc that turns | `lc-spy lc-spy-arc`, then `Lichen.spy(nav)` | `ScrollSpy kind="arc"` |
+
+- Use the shadow on every card of a page or on none.
+- One floating header and one scroll spy a page, at most. With the header, set `scroll-padding-top: 80px` on what scrolls; the scroll spy reads it too.
+- The header's `glass` is made for lichen's own colors. If photos or near-black blocks scroll behind it, use the `strong` fill.
+- On a phone both kinds of scroll spy become the same button, which opens the list.
+
+Each part's own README has the markup and the limits.
 
 ## Charts
 
@@ -118,8 +139,9 @@ Everything is a token: `var(--blue)`, `var(--space-4)`, `var(--radius-md)`. `tok
 
 - **Any page:** load `tokens.css`, then `components/bundle.css`, and use the `lc-` classes in plain HTML.
 - **React 18:** also load `components/bundle.js` after React and ReactDOM. The components are on `window.Lichen`; props are in `components/index.d.ts`.
+- **Scroll spy without React:** load `components/bundle.js` alone and call `Lichen.spy(nav)`.
 - The font loads from Google Fonts through `bundle.css`. To host it yourself, take it from the font's own project and keep its license with it.
 
 ## License
 
-lichen 1.2.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+lichen 1.3.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Optional" height=400 subtitle="Arc or straight line, marks the section being read" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ScrollSpy</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:var(--space-4);color:var(--text);font:var(--lc-body)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3)}.fill{align-items:stretch}.narrow{max-width:400px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);align-items:start}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:var(--space-4)}.view{height:360px;overflow-y:auto;border-radius:var(--radius-lg);outline-offset:-2px}.page{display:grid;grid-template-columns:210px minmax(0,1fr);gap:var(--space-4)}.text section{min-height:170px}.text h3{margin:0;padding-top:var(--space-4);font:var(--lc-title)}.text p{margin:var(--space-2) 0 0}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var L = window.Lichen, h = React.createElement;
+  var items = [['a','Overview'],['b','Collect'],['c','Label'],['d','Store',2],['e','Count'],['f','Report'],['g','Notes']].map(function(s){return {id:s[0],label:s[1],level:s[2]}});
+  var text = ['Start here if this is your first week.','Walk the beds in order and take one leaf from each plant on the list.','Write the bed, the number and the day. Pencil lasts longer than ink in the damp.','Trays go on the second shelf, lid closed.','Count twice. If the two counts differ, count again tomorrow.','Send the totals before noon on Friday.','Spare lids are in the blue box.'];
+  function Page(p){return h('div',{className:'view',tabIndex:0,role:'region','aria-label':p.title},h('div',{className:'page'},
+    h(L.ScrollSpy,{kind:p.kind,items:items.map(function(i){return Object.assign({},i,{id:p.kind+'-'+i.id})}),label:'On this page, '+p.kind,compact:false}),
+    h('div',{className:'text'},items.map(function(i,n){return h('section',{key:i.id,id:p.kind+'-'+i.id},h('h3',null,i.label),h('p',null,text[n]))}))))}
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'two'},h(Page,{kind:'arc',title:'Arc'}),h(Page,{kind:'line',title:'Straight line'})));
+</script>
+</body>
+</html>

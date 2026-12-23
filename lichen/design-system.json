@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-23T11:17:27Z",
+    "at": "2026-12-23T15:19:56Z",
     "via": "Claude Duet",
-    "note": "1.2.0: new clay and on-clay tokens for the second-action button and everything selected. Green is only for saved or confirmed."
+    "note": "1.3.0: optional parts, off by default: a card shadow, a floating glass header, and a scroll spy as an arc or a straight line."
   }
 }
