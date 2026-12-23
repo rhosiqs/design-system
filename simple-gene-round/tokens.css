@@ -1,0 +1,74 @@
+/* simple gene — generated from tokens.json */
+:root {
+  color-scheme: light;
+  --bg: #f3f2f2;
+  --surface: #eae9e9;
+  --ink: #201f1d;
+  --divider: #201f1d29;
+  --neutral-100: #f8f4f4;
+  --neutral-200: #eae7e7;
+  --neutral-300: #d7d3d3;
+  --neutral-400: #bab6b6;
+  --neutral-500: #9b9797;
+  --neutral-600: #7d7979;
+  --neutral-700: #605d5d;
+  --neutral-800: #444141;
+  --neutral-900: #2d2b2b;
+  --accent: #b68235;
+  --accent-100: #fff3e4;
+  --accent-200: #ffe3bf;
+  --accent-300: #facb8d;
+  --accent-400: #e1ad66;
+  --accent-500: #c28d41;
+  --accent-600: #a06f24;
+  --accent-700: #7d5411;
+  --accent-800: #5a3b0a;
+  --accent-900: #3a270d;
+  --frame: #ac803e;
+  --green-100: oklch(0.95 0.025 150);
+  --green-200: oklch(0.93 0.035 150);
+  --green-300: oklch(0.91 0.04 150);
+  --green-400: oklch(0.8 0.06 150);
+  --green-500: oklch(0.7 0.07 150);
+  --green-600: oklch(0.68 0.07 150);
+  --green-700: oklch(0.5 0.1 150);
+  --green-800: oklch(0.38 0.07 150);
+  --gene-a: oklch(0.64 0.12 150);
+  --gene-t: oklch(0.62 0.12 30);
+  --gene-c: oklch(0.58 0.09 235);
+  --gene-g: var(--accent);
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 18px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --page-margin: 68px;
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-frame: 18px;
+  --radius-pill: 999px;
+  --font-sans: "Nunito", "Noto Sans TC", sans-serif;
+}
+.doc-display { font-family: var(--font-sans); font-size: 64px; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; }
+.doc-name { font-family: var(--font-sans); font-size: 48px; line-height: 1.2; font-weight: 700; letter-spacing: 0.2em; }
+.doc-number { font-family: var(--font-sans); font-size: 56px; line-height: 1; font-weight: 700; }
+.doc-section { font-family: var(--font-sans); font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; }
+.doc-subtitle { font-family: var(--font-sans); font-size: 28px; line-height: 1.4; font-weight: 700; letter-spacing: 0.08em; }
+.doc-toc { font-family: var(--font-sans); font-size: 26px; line-height: 1.3; font-weight: 700; letter-spacing: 0.08em; }
+.doc-lead { font-family: var(--font-sans); font-size: 24px; line-height: 1.5; font-weight: 700; letter-spacing: 0.08em; }
+.doc-latin { font-family: var(--font-sans); font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: 0.06em; }
+.doc-h3 { font-family: var(--font-sans); font-size: 20px; line-height: 1.5; font-weight: 700; letter-spacing: 0.04em; }
+.doc-kicker { font-family: var(--font-sans); font-size: 16px; line-height: 1.3; font-weight: 700; letter-spacing: 0.2em; }
+.doc-body { font-family: var(--font-sans); font-size: 14px; line-height: 1.8; font-weight: 400; letter-spacing: 0.02em; }
+.doc-caption { font-family: var(--font-sans); font-size: 12px; line-height: 1.6; font-weight: 400; }
+.slide-display { font-family: var(--font-sans); font-size: 120px; line-height: 1.2; font-weight: 700; letter-spacing: 0.08em; }
+.slide-section { font-family: var(--font-sans); font-size: 112px; line-height: 1.2; font-weight: 700; letter-spacing: 0.12em; }
+.slide-title { font-family: var(--font-sans); font-size: 80px; line-height: 1.25; font-weight: 700; letter-spacing: 0.06em; }
+.slide-h3 { font-family: var(--font-sans); font-size: 64px; line-height: 1.35; font-weight: 700; letter-spacing: 0.04em; }
+.slide-body { font-family: var(--font-sans); font-size: 56px; line-height: 1.45; font-weight: 400; letter-spacing: 0.02em; }
+.slide-caption { font-family: var(--font-sans); font-size: 44px; line-height: 1.45; font-weight: 400; }
+.slide-kicker { font-family: var(--font-sans); font-size: 32px; line-height: 1.3; font-weight: 700; letter-spacing: 0.2em; }
+.slide-footer { font-family: var(--font-sans); font-size: 28px; line-height: 1.3; font-weight: 400; }

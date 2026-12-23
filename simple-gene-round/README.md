@@ -85,6 +85,12 @@ simple gene 是一套簡潔、有力、輕微點綴的學術視覺系統。淺�
 - 本系統不含圖示組，也不含標誌。機構或單位標誌放進 `Emblem`，只能使用實際的圖檔，不可自行繪製或仿製。
 - 需要圖示時，使用單色線性圖示，顏色用 `ink` 或 `green-700`，線寬與文字筆畫接近。
 
+## 使用方式
+
+- `tokens.css` 由 `tokens.json` 產生，提供所有色彩、間距、圓角與字級。先載入 `tokens.css`，再載入 `components/bundle.css`；少了它，元件不會有顏色。
+- 元件需要 React 18：在 React 與 ReactDOM 之後載入 `components/bundle.js`，元件就在 `window.SimpleGene` 上，屬性寫在 `components/index.d.ts`。
+- 只需要文字樣式時，載入 `tokens.css` 就能直接用 `doc-body`、`slide-title` 等 class。字型是由 `bundle.css` 載入的，這時要自己從 Google Fonts 載入。
+
 ## 注意事項
 
 - 字型採用 Google Fonts 線上載入（Nunito、Noto Sans TC），沒有附字型檔。離線使用或匯出 PDF 前，請先確認字型已經載入。
