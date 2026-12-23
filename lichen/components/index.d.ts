@@ -8,6 +8,7 @@ export interface Series { name: string; values: number[] }
 
 export interface IconProps { name: IconName; size?: number; label?: string; className?: string }
 
+/** A Button has no blue: 'blue' is accepted for older code and draws the green button. Use 'green'. */
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> { tone?: Tone | 'quiet'; icon?: IconName | ReactNode }
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> { icon: IconName | ReactNode; label: string; active?: boolean }
 
