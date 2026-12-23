@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-23T11:09:20Z",
+    "at": "2026-12-23T11:17:27Z",
     "via": "Claude Duet",
-    "note": "1.1.1: buttons and everything selected are green instead of blue. Blue is only for information."
+    "note": "1.2.0: new clay and on-clay tokens for the second-action button and everything selected. Green is only for saved or confirmed."
   }
 }

@@ -8,8 +8,8 @@ export interface Series { name: string; values: number[] }
 
 export interface IconProps { name: IconName; size?: number; label?: string; className?: string }
 
-/** A Button has no blue: 'blue' is accepted for older code and draws the green button. Use 'green'. */
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> { tone?: Tone | 'quiet'; icon?: IconName | ReactNode }
+/** 'clay' is the second action; 'green' is only for saved or confirmed. A Button has no blue: 'blue' is accepted for older code and draws the clay button. */
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> { tone?: Tone | 'clay' | 'quiet'; icon?: IconName | ReactNode }
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> { icon: IconName | ReactNode; label: string; active?: boolean }
 
 export interface ValueChipProps extends ButtonHTMLAttributes<HTMLButtonElement> { label: string; value: ReactNode; selected?: boolean }

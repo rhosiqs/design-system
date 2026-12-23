@@ -13,6 +13,8 @@
   --on-yellow: #1c1b19;
   --gold: #ad8320;
   --yellow-mark: var(--yellow);
+  --clay: #8f6547;
+  --on-clay: #ffffff;
   --blue: #4a6b9b;
   --green: #567246;
   --red: #c35335;
@@ -41,6 +43,8 @@
   --on-yellow: #1c1b19;
   --gold: #ba7c03;
   --yellow-mark: var(--gold);
+  --clay: #7a5234;
+  --on-clay: #ffffff;
   --blue: #bbd3f6;
   --green: #c7e1b9;
   --red: #ffcbc4;
