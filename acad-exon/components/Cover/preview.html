@@ -1,0 +1,22 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>acad-exon</title>
+<style>
+html,body{margin:0;height:100%}body{background:var(--ground);overflow:hidden}
+.cover{position:relative;width:960px;height:288px;overflow:hidden}.art{position:absolute;left:480px;top:0;width:480px;height:288px;display:block}
+.title{fill:var(--title)}.callout{fill:var(--callout)}.mid{fill:var(--fill-mid)}.light{fill:var(--fill-light)}.bar{fill:var(--name-bar)}.a{fill:var(--fill-pale)}.b{fill:var(--title)}.c{fill:var(--callout)}.ex{stroke:var(--ground);stroke-width:5}.line{stroke:var(--ground);stroke-width:5}
+.words{position:absolute;left:40px;bottom:36px;width:430px}.name{margin:0;font:700 92px/.95 var(--font-title);color:var(--title)}.tag{margin:16px 0 0 3px;font:400 14px/20px var(--font-body);color:var(--text-small)}
+</style>
+</head>
+<body>
+<div class="cover">
+<svg class="art" viewBox="0 0 480 288" aria-hidden="true">
+<!-- blocks title 200x288, callout 280x150, fill-mid 120x138, fill-light 160x138; a flush modular grid; pattern: one gene, three exons on a line, because exon boxes are this system's mark; radius-name 12 -->
+  <rect class="title" x="0" y="0" width="200" height="288"/><rect class="callout" x="200" y="0" width="280" height="150"/><rect class="mid" x="200" y="150" width="120" height="138"/><rect class="light" x="320" y="150" width="160" height="138"/>
+  <path class="line" d="M0 150H480"/><rect class="ex a" x="40" y="117" width="120" height="66" rx="12"/><rect class="ex b" x="236" y="117" width="92" height="66" rx="12"/><rect class="ex c" x="368" y="117" width="56" height="66" rx="12"/>
+</svg>
+<div class="words"><h1 class="name">acad-<br>exon</h1><p class="tag">Academic slides and papers, blue ink on cream paper.</p></div>
+</div>
+</body>
+</html>

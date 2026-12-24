@@ -1,0 +1,14 @@
+<!-- @dsCard group="Charts and tables" height=240 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>BarChart</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.edge{outline:1px solid var(--rule)}.half{--u:.5px}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadHelix, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:620}},h(A.BarChart,{label:'log2 fold change of four genes',items:[{name:'RD29A',value:2.66},{name:'RAB18',value:3.42},{name:'NHX1',value:2.14},{name:'ACT2',value:0.38,muted:true}]})));
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Charts and tables" height=320 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DataTable</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.edge{outline:1px solid var(--rule)}.half{--u:.5px}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadHelix, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'half',style:{maxWidth:900}},h(A.DataTable,{columns:[{key:'g',label:'Gene'},{key:'l',label:'log2FC',align:'right'},{key:'q',label:'FDR',align:'right'}],rows:[{g:h('i',null,'RAB18'),l:'3.42',q:'< 0.001'},{g:h('i',null,'NHX1'),l:'2.14',q:'< 0.001'},{g:h('i',null,'ACT2'),l:'0.38',q:'0.21'}]})));
+</script>
+</body>
+</html>

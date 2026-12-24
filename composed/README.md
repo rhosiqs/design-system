@@ -3,7 +3,7 @@
 <h1>composed</h1>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/composed-v1.0.0"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/composed-v1.0.0/composed"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
