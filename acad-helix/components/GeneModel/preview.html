@@ -1,0 +1,14 @@
+<!-- @dsCard group="Charts and tables" height=200 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>GeneModel</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.edge{outline:1px solid var(--rule)}.half{--u:.5px}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadHelix, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:620}},h(A.GeneModel,{label:'Promoter, reporter and stop',parts:[{name:'Promoter',length:25},{name:'Reporter',length:26,highlight:true},{name:'Stop',length:13}],note:'Schematic, not to scale'})));
+</script>
+</body>
+</html>

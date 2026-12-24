@@ -1,0 +1,53 @@
+/* acad-exon — generated from tokens.json */
+:root {
+  color-scheme: light;
+  --ground: #F9F3E3;
+  --title: #2F3E94;
+  --text: #262C4A;
+  --text-small: #343A57;
+  --name-bar: #2F3E94;
+  --on-name-bar: #FDF6E3;
+  --callout: #F7DE9B;
+  --abstract: #FBEBB8;
+  --frame: #8E9FD7;
+  --rule: #DCD4C0;
+  --outline: #2F3E94;
+  --fill-light: #D5DEF6;
+  --fill-mid: #A9BAEA;
+  --fill-pale: #FDFAF1;
+  --series-1: #3F53BE;
+  --series-2: #B56A12;
+  --series-3: #83859A;
+  --axis: #8B8A93;
+  --grid: #E3DCCB;
+  --slide-margin: 96px;
+  --gap: 40px;
+  --callout-pad: 40px;
+  --doc-margin: 76px;
+  --radius-callout: 20px;
+  --radius-name: 12px;
+  --radius-doc: 10px;
+  --font-title: "Aleo", "Noto Sans TC", serif;
+  --font-body: "Source Sans 3", "Noto Sans TC", sans-serif;
+}
+.cover-1 { font-family: var(--font-title); font-size: 112px; line-height: 1.08; font-weight: 400; }
+.cover-2 { font-family: var(--font-title); font-size: 128px; line-height: 1.08; font-weight: 700; }
+.subtitle { font-family: var(--font-title); font-size: 56px; line-height: 1.25; font-weight: 400; }
+.name { font-family: var(--font-body); font-size: 48px; line-height: 1.75; font-weight: 600; }
+.section-number { font-family: var(--font-title); font-size: 200px; line-height: 1; font-weight: 400; }
+.section-title { font-family: var(--font-title); font-size: 136px; line-height: 1.1; font-weight: 700; }
+.slide-title { font-family: var(--font-title); font-size: 84px; line-height: 1.2; font-weight: 700; }
+.slide-title-long { font-family: var(--font-title); font-size: 64px; line-height: 1.14; font-weight: 700; }
+.slide-body { font-family: var(--font-body); font-size: 60px; line-height: 1.34; font-weight: 400; }
+.callout-title { font-family: var(--font-title); font-size: 56px; line-height: 1.3; font-weight: 700; }
+.slide-text { font-family: var(--font-body); font-size: 56px; line-height: 1.32; font-weight: 400; }
+.slide-small { font-family: var(--font-body); font-size: 48px; line-height: 1.28; font-weight: 400; }
+.slide-number { font-family: var(--font-body); font-size: 48px; line-height: 1.42; font-weight: 700; }
+.slide-source { font-family: var(--font-body); font-size: 24px; line-height: 1.3; font-weight: 400; }
+.doc-title { font-family: var(--font-title); font-size: 32px; line-height: 1.22; font-weight: 700; }
+.doc-heading { font-family: var(--font-title); font-size: 26.6667px; line-height: 1.3; font-weight: 700; }
+.abstract-title { font-family: var(--font-title); font-size: 20px; line-height: 1.35; font-weight: 700; }
+.doc-subheading { font-family: var(--font-title); font-size: 18.6667px; line-height: 1.35; font-weight: 700; }
+.doc-author { font-family: var(--font-body); font-size: 17.3333px; line-height: 1.45; font-weight: 600; }
+.doc-body { font-family: var(--font-body); font-size: 16px; line-height: 1.6; font-weight: 400; }
+.doc-small { font-family: var(--font-body); font-size: 14px; line-height: 1.45; font-weight: 400; }

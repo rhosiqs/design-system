@@ -4,6 +4,10 @@
 
 <p>Design systems by Rhosiqs. Each one has its own folder, its own version and its own license.</p>
 
+<p>
+<a href="https://github.com/rhosiqs/design-system/releases/latest"><img src="https://img.shields.io/github/v/release/rhosiqs/design-system?filter=v*&amp;label=release&amp;color=2680c2" alt="Latest release"></a>
+</p>
+
 </div>
 
 <div align="center">
@@ -11,7 +15,7 @@
 <h2><a href="lichen">lichen</a></h2>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/lichen-v1.3.0"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="Version 1.3.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.3.0/lichen"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="Version 1.3.0"></a>
 <a href="lichen/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -26,7 +30,7 @@
 <h2><a href="composed">composed</a></h2>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/composed-v1.0.0"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/composed-v1.0.0/composed"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="composed/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -41,7 +45,7 @@
 <h2><a href="simple-gene-round">simple gene</a></h2>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/releases/tag/simple-gene-round-v1.0.0"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/simple-gene-round-v1.0.0/simple-gene-round"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="simple-gene-round/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -51,11 +55,45 @@
 
 </div>
 
+<div align="center">
+
+<h2><a href="acad-exon">acad-exon</a></h2>
+
+<p>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.0.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="acad-exon/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
+
+<p>A system for academic slides and papers in plant genomics and bioinformatics. Blue ink on cream paper, with exon boxes and small plants at the edge.</p>
+
+<a href="acad-exon"><img src="acad-exon/preview.png" width="720" alt="Four slides in acad-exon: a cover, a chart, a table and a workflow, in blue on cream"></a>
+
+</div>
+
+<div align="center">
+
+<h2><a href="acad-helix">acad-helix</a></h2>
+
+<p>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.0.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="acad-helix/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
+
+<p>The same layouts and fonts as acad-exon, with indigo titles on pale lavender, and DNA, RNA and nucleosomes at the edge.</p>
+
+<a href="acad-helix"><img src="acad-helix/preview.png" width="720" alt="Four slides in acad-helix: a cover, a chart, a table and a workflow, in indigo and violet on lavender"></a>
+
+</div>
+
+## Versions
+
+Each system has its own version, marked by a tag such as `lichen-v1.3.0`. A release covers the whole repo and lists the version of every system in it.
+
 ## Licenses
 
 There is no single license for the whole repo. Each system is covered by the `LICENSE` file in its own folder.
 
-The fonts and other third-party work are not part of those licenses, and no font files are included here. All the fonts are under the SIL Open Font License 1.1 and are credited in each folder: [lichen](lichen/THIRD-PARTY.md), [composed](composed/THIRD-PARTY.md), [simple gene](simple-gene-round/THIRD-PARTY.md).
+The fonts and other third-party work are not part of those licenses, and no font files are included here. All the fonts are under the SIL Open Font License 1.1 and are credited in each folder: [lichen](lichen/THIRD-PARTY.md), [composed](composed/THIRD-PARTY.md), [simple gene](simple-gene-round/THIRD-PARTY.md), [acad-exon](acad-exon/THIRD-PARTY.md), [acad-helix](acad-helix/THIRD-PARTY.md).
 
 ## Contributions
 

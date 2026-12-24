@@ -1,0 +1,14 @@
+<!-- @dsCard group="Parts" height=180 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Callout</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.edge{outline:1px solid var(--rule)}.half{--u:.5px}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadExon, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'half',style:{maxWidth:420}},h(A.Callout,{title:'8.4-fold at 12 h'},'It then falls to 3.9-fold by 48 h.')));
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+The references of a talk, at 24 pt.
+
+You provide `items`, four to five for a slide, already written in the style your field uses. A reference on the slide it belongs to goes in `source` instead, at 12 pt.
