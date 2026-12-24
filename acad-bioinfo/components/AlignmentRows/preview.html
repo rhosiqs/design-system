@@ -1,0 +1,14 @@
+<!-- @dsCard group="Charts and tables" height=180 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>AlignmentRows</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.half,.half>*{--u:.5px!important}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadBioinfo, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{maxWidth:560}},h(A.AlignmentRows,{a:'GATTCA',b:'GTTACA',label:'GATT, gap, CA against G, gap, TTACA'})));
+</script>
+</body>
+</html>

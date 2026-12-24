@@ -1,0 +1,14 @@
+<!-- @dsCard group="Slides" height=300 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CoverSlide</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.half,.half>*{--u:.5px!important}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadBioinfo, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:20}},h(A.CoverSlide,{title:['Aligning sequences with','dynamic programming'],subtitle:'Scoring, traceback and gap penalties',presenter:'Presenter name',affiliation:'Department or institute',date:'December 2026'}),h(A.CoverSlide,{title:['Banded dynamic','programming for aligning','long sequences with many','short gaps'],subtitle:'How wide a band has to be',presenter:'Presenter name',affiliation:'Department or institute',date:'December 2026'})));
+</script>
+</body>
+</html>

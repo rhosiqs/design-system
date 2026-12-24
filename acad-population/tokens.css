@@ -1,0 +1,50 @@
+/* acad-population — generated from tokens.json */
+:root {
+  color-scheme: light;
+  --ground: #F8F8F5;
+  --box: #E5E8D2;
+  --box-dark: #C9D5A8;
+  --title: #26261F;
+  --text: #26261F;
+  --text-small: #45423A;
+  --outline: #4B5C2F;
+  --grid: #E0E0D8;
+  --rule: #C9CBBA;
+  --leaf: #C3D19F;
+  --series-1: #2B6CA3;
+  --series-2: #B8741A;
+  --series-3: #4B5C2F;
+  --series-1-fill: #7DA6CC;
+  --series-2-fill: #DDAA58;
+  --series-3-fill: #90A568;
+  --series-1-tint: #C9DCEE;
+  --series-2-tint: #EBCF9E;
+  --series-2-text: #8A5310;
+  --slide-margin: 56px;
+  --slide-top: 150px;
+  --slide-bottom: 1004px;
+  --box-pad: 28px;
+  --doc-margin: 68px;
+  --font-title: "Source Serif 4", "LXGW WenKai Medium", "LXGW WenKai", "Kaiti TC", "DFKai-SB", "PingFang TC", "Microsoft JhengHei", serif;
+  --font-body: "Source Serif 4", "LXGW WenKai", "Kaiti TC", "DFKai-SB", "PingFang TC", "Microsoft JhengHei", serif;
+}
+.cover-title { font-family: var(--font-title); font-size: 160px; line-height: 1.13; font-weight: 600; }
+.cover-title-long { font-family: var(--font-title); font-size: 120px; line-height: 1.16; font-weight: 600; }
+.subtitle { font-family: var(--font-body); font-size: 76px; line-height: 1.26; font-weight: 400; }
+.name { font-family: var(--font-body); font-size: 64px; line-height: 1; font-weight: 400; }
+.section-number { font-family: var(--font-title); font-size: 288px; line-height: 1; font-weight: 600; }
+.section-title { font-family: var(--font-title); font-size: 216px; line-height: 1.08; font-weight: 600; }
+.message { font-family: var(--font-title); font-size: 160px; line-height: 1.125; font-weight: 600; }
+.slide-title { font-family: var(--font-title); font-size: 84px; line-height: 1.2; font-weight: 600; }
+.slide-title-long { font-family: var(--font-title); font-size: 68px; line-height: 1.0882; font-weight: 600; }
+.slide-body { font-family: var(--font-body); font-size: 64px; line-height: 1.2; font-weight: 400; }
+.slide-small { font-family: var(--font-body); font-size: 52px; line-height: 1.28; font-weight: 400; }
+.slide-number { font-family: var(--font-body); font-size: 52px; line-height: 1; font-weight: 700; }
+.slide-source { font-family: var(--font-body); font-size: 24px; line-height: 1.3; font-weight: 400; }
+.doc-title { font-family: var(--font-title); font-size: 32px; line-height: 1.25; font-weight: 600; }
+.doc-heading { font-family: var(--font-title); font-size: 26.6667px; line-height: 1.275; font-weight: 600; }
+.abstract-title { font-family: var(--font-title); font-size: 20px; line-height: 1.2; font-weight: 600; }
+.doc-subheading { font-family: var(--font-title); font-size: 18.6667px; line-height: 1.4; font-weight: 600; }
+.doc-author { font-family: var(--font-body); font-size: 17.3333px; line-height: 1.385; font-weight: 700; }
+.doc-body { font-family: var(--font-body); font-size: 16px; line-height: 1.52; font-weight: 400; }
+.doc-small { font-family: var(--font-body); font-size: 14px; line-height: 1.45; font-weight: 400; }
