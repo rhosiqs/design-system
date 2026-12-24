@@ -1,0 +1,14 @@
+<!-- @dsCard group="Parts" height=240 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Leaf</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.half,.half>*{--u:.5px!important}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadPopulation, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'row half'},h(A.Leaf,{length:10.2,width:3.1,series:1,size:360,label:'Narrow leaf'}),h(A.Leaf,{length:9.2,width:3.7,series:2,size:360,label:'Medium leaf'}),h(A.Leaf,{length:8.2,width:3.6,series:3,size:360,label:'Wide leaf'})));
+</script>
+</body>
+</html>

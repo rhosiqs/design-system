@@ -1,0 +1,14 @@
+<!-- @dsCard group="Charts and tables" height=340 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>DataTable</title>
+<style>html,body{margin:0;background:var(--ground)}body{padding:20px;color:var(--text)}.half,.half>*{--u:.5px!important}.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var A = window.AcadBioinfo, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div',{className:'ab-slide half',style:{maxWidth:900,aspectRatio:'auto'}},h(A.DataTable,{columns:[{key:'a',label:'Method'},{key:'b',label:'Time',align:'right'},{key:'c',label:'Memory',align:'right'}],rows:[{a:'Global',b:h('span',null,h('i',null,'O'),'(',h('i',null,'mn'),')'),c:h('span',null,h('i',null,'O'),'(',h('i',null,'mn'),')')},{a:'Linear space',b:h('span',null,h('i',null,'O'),'(',h('i',null,'mn'),')'),c:h('span',null,h('i',null,'O'),'(',h('i',null,'m'),' + ',h('i',null,'n'),')')},{a:'Banded',b:h('span',null,h('i',null,'O'),'(',h('i',null,'kn'),')'),c:h('span',null,h('i',null,'O'),'(',h('i',null,'kn'),')')}],highlight:3})));
+</script>
+</body>
+</html>

@@ -85,6 +85,36 @@
 
 </div>
 
+<div align="center">
+
+<h2><a href="acad-population">acad-population</a></h2>
+
+<p>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.0.0/acad-population"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="acad-population/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
+
+<p>A system for academic slides and papers in population taxonomy. Near-black serif type on off-white, with leaves, maps and one color for each population.</p>
+
+<a href="acad-population"><img src="acad-population/preview.png" width="720" alt="Four slides in acad-population: a cover, a scatter chart with three leaves, a map with ancestry, and a table, in near-black on off-white"></a>
+
+</div>
+
+<div align="center">
+
+<h2><a href="acad-bioinfo">acad-bioinfo</a></h2>
+
+<p>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-bioinfo-v1.0.0/acad-bioinfo"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="acad-bioinfo/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
+</p>
+
+<p>A system for academic slides and papers in bioinformatics, on the computing side. Navy type on near-white, built from the cells of a scoring matrix.</p>
+
+<a href="acad-bioinfo"><img src="acad-bioinfo/preview.png" width="720" alt="Four slides in acad-bioinfo: a cover, a worked scoring matrix, a line chart and a workflow, in navy and teal on near-white"></a>
+
+</div>
+
 ## Versions
 
 Each system has its own version, marked by a tag such as `lichen-v1.3.0`. A release covers the whole repo and lists the version of every system in it.
@@ -93,7 +123,7 @@ Each system has its own version, marked by a tag such as `lichen-v1.3.0`. A rele
 
 There is no single license for the whole repo. Each system is covered by the `LICENSE` file in its own folder.
 
-The fonts and other third-party work are not part of those licenses, and no font files are included here. All the fonts are under the SIL Open Font License 1.1 and are credited in each folder: [lichen](lichen/THIRD-PARTY.md), [composed](composed/THIRD-PARTY.md), [simple gene](simple-gene-round/THIRD-PARTY.md), [acad-exon](acad-exon/THIRD-PARTY.md), [acad-helix](acad-helix/THIRD-PARTY.md).
+The fonts and other third-party work are not part of those licenses, and no font files are included here. All the fonts are under the SIL Open Font License 1.1 and are credited in each folder: [lichen](lichen/THIRD-PARTY.md), [composed](composed/THIRD-PARTY.md), [simple gene](simple-gene-round/THIRD-PARTY.md), [acad-exon](acad-exon/THIRD-PARTY.md), [acad-helix](acad-helix/THIRD-PARTY.md), [acad-population](acad-population/THIRD-PARTY.md), [acad-bioinfo](acad-bioinfo/THIRD-PARTY.md).
 
 ## Contributions
 
