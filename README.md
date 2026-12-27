@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Design systems</h1>
+<h1>design-system</h1>
 
 <p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
 
