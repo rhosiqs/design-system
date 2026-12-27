@@ -2,102 +2,105 @@
 
 <h1>simple gene</h1>
 
+<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/simple-gene-round-v1.0.0/simple-gene-round"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="用 simple gene 排的溫室週報：折線圖、三線表與兩個重點框">
+<img src="preview.png" width="840" alt="A weekly greenhouse report in simple gene, with a line chart, a three-line table and two callouts">
 
 </div>
 
-simple gene 是一套簡潔、有力、輕微點綴的學術視覺系統。淺灰米底、深墨文字，以代表 A／T／C／G 四種鹼基的色條和雙螺旋作為識別。其餘裝飾只用淺綠與米色。文件、4:3 學術簡報、16:9 標準簡報，以及任何其他格式，都沿用同一套規則。
+simple gene is a clean, confident visual system for academic work, with light accents. Dark ink on a pale gray and beige ground, recognized by a color stripe for the four bases A, T, C and G, and by a double helix. All other decoration uses only light green and beige. Documents, 4:3 academic slides, 16:9 standard slides and any other format follow the same rules.
 
-## 核心原則
+## Principles
 
-- **內容優先**：裝飾全部放在 `Decor` 層、在內容之下，不承載任何資訊。移除裝飾後，版面仍然要能成立。
-- **輕點綴**：大面積色塊只用 `green-300`、`green-200`、`accent-200`（淺綠、米）。實心小圓點用 `green-400`、`accent-300`，圓環用 `green-600`、`accent-400`。每頁裝飾不超過 8 個元素，四角最多占兩角。
-- **ATCG 只出現一次**：`gene-a`（綠）、`gene-t`（紅）、`gene-c`（藍）、`gene-g`（金）只用在 `GeneStripe` 與 `Helix`，每頁最多一條色條。紅和藍不可當文字色、底色或強調色。
-- **一頁一件事**：一頁文件只開一個章節；一張投影片只講一個重點。
+- **Content first.** All decoration sits in the `Decor` layer, under the content, and carries no information. The layout must still hold when the decoration is removed.
+- **Light accents.** Large areas of color use only `green-300`, `green-200` and `accent-200` (light green, beige). Small solid dots use `green-400` and `accent-300`, rings use `green-600` and `accent-400`. At most 8 decorative elements on a page, in at most two of the four corners.
+- **ATCG appears once.** `gene-a` (green), `gene-t` (red), `gene-c` (blue) and `gene-g` (gold) are used only in `GeneStripe` and `Helix`, with at most one stripe on a page. Red and blue are never a text color, a ground or an accent.
+- **One thing per page.** A document page opens only one section; a slide makes only one point.
 
-## 內容與語氣
+## Content and voice
 
-- 中文用全形標點；中英混排時，英文與數字前後不另外加空格，交給字型處理。
-- 標題是名詞片語，例如「研究經歷」「實驗設計」，不用問句或驚嘆號。英文副標（kicker）全大寫，例如 `SECTION TITLE`、`METHODS`。
-- 目錄序號用國字加頓號（一、二、三、）；章節大編號用兩位阿拉伯數字（01、02）。
-- 圖表編號全文統一：中文文件用「圖 1.」「表 1.」，英文或學術簡報用「Fig. 1.」「Table 1.」。表號在表上方，圖號在圖下方。
-- 不用 emoji；不用裝飾性圖示。
+- Chinese uses full-width punctuation. In mixed Chinese and English text, add no extra spaces around English words and numbers; leave that to the font.
+- Titles are noun phrases, such as 「研究經歷」 (research experience) or 「實驗設計」 (experimental design), without question marks or exclamation marks. English subtitles (kickers) are all capitals, such as `SECTION TITLE` or `METHODS`.
+- Numbers in a table of contents are Chinese numerals with an enumeration comma (一、二、三、). Large section numbers are two Arabic digits (01, 02).
+- Figure and table numbers are the same throughout a document: 「圖 1.」 and 「表 1.」 in Chinese documents, "Fig. 1." and "Table 1." in English or academic slides. Table numbers go above the table, figure numbers below the figure.
+- No emoji, and no decorative icons.
 
-## 色彩
+## Color
 
-- 底色一律 `bg`。次一層（圖片佔位、程式碼區塊）用 `surface`。不使用白底卡片。
-- 文字色：主文 `ink`；次要文字與頁碼用 `neutral-700`；學校、系所等次標題用 `neutral-800`。
-- 強調文字只有兩個：綠 `green-700`（章節編號、奇數目錄序號、圖表編號）與棕 `accent-700`（小節標題、偶數目錄序號、連結）。
-- 英文副標（kicker）用 `neutral-700`（5.8:1）。`neutral-600` 在 `bg` 上只有 3.85:1，不可用於文字。
-- `accent`（金）在 `bg` 上對比 3:1，只當圖形、圓點或外框使用，不當內文色。
-- 外框 `frame`（2px、`radius-frame`）只用在封面、目錄與標題投影片。
+- The ground is always `bg`. The next level (image placeholders, code blocks) uses `surface`. No white cards.
+- Text colors: `ink` for body text, `neutral-700` for secondary text and page numbers, `neutral-800` for secondary titles such as a school or department.
+- There are only two colors for emphasized text: green `green-700` (section numbers, odd numbers in a table of contents, figure and table numbers) and brown `accent-700` (subheadings, even numbers in a table of contents, links).
+- English subtitles (kickers) use `neutral-700` (5.8:1). `neutral-600` is only 3.85:1 on `bg` and can't be used for text.
+- `accent` (gold) is 3:1 on `bg`. Use it only for shapes, dots or frames, never for body text.
+- The frame `frame` (2px, `radius-frame`) is used only on covers, tables of contents and title slides.
 
-## 字型
+## Type
 
-- 字族 `sans`：Nunito（拉丁字母與數字）→ Noto Sans TC（思源黑體，繁體中文）。兩者都在 Google Fonts 上，Canva 也內建，所以網頁、Canva、Word 都能做出同樣的版面。
-- 在 Canva 製作時：英文與數字用 **Nunito**，中文用 **Noto Sans TC**。想要圓一點的中文，可以改用 Canva 內建的 **源泉丸ゴシック**（源泉圓體）。它同樣以思源字形為基礎，字寬相近，換字型後版面大致不變。
-- 字重規則：**只用兩個字重，而且標題的筆畫一定比內文粗**。內文、圖說、頁尾、小標籤用 Regular（400）；所有標題、小節標題、目錄項目、表頭、圖表編號、英文副標用 Bold（700）。在 Canva 就是按 **B** 或不按 **B**，不需要找中間字重。
-- 中文標題字距放寬：一般標題 0.08–0.12em，置中大標 0.2em，目錄大標 0.4em。內文字距 0.02em。
-- **A4 文件**（畫布 794×1123，與 Canva A4 相同）：`doc-display` 64、`doc-name` 48、`doc-section` 36、`doc-toc` 26、`doc-h3` 20（棕色 `accent-700`）、**`doc-body` 14**／行高 1.8、`doc-caption` 12。
-- **簡報**（16:9 為 1920×1080，4:3 為 1440×1080；兩者同高、字級共用。畫布 1080 高等於 PowerPoint 的 540pt，所以 px ÷ 2 ＝ pt，數值也與 Canva 1920×1080 簡報相同）：`slide-display` 120（60pt；4:3 為 104）、`slide-section` 112（56pt）、`slide-title` 80（40pt）、`slide-h3` 64（32pt）、**`slide-body` 56（28pt）**、`slide-caption` 44（22pt）、`slide-kicker` 32（16pt）、`slide-footer` 28（14pt）。
-- 簡報字級以大教室後排可讀為準：觀眾必須讀的文字（內文、圖說、表格、參考文獻）不可小於 `slide-caption`（22pt）。只有英文副標和頁尾這類輔助資訊可以更小。
+- The `sans` family is Nunito (Latin letters and numbers), then Noto Sans TC (Traditional Chinese). Both are on Google Fonts and built into Canva, so web pages, Canva and Word can all produce the same layout.
+- In Canva, use **Nunito** for English and numbers, and **Noto Sans TC** for Chinese. For rounder Chinese, use Canva's built-in **源泉丸ゴシック** (GenSen Rounded) instead. It is also based on the Source Han letterforms and has similar widths, so the layout stays much the same after the change.
+- Weights: **only two, and a title is always heavier than body text**. Regular (400) for body text, captions, footers and small labels. Bold (700) for all titles, subheadings, table of contents entries, table heads, figure and table numbers and English subtitles. In Canva that means pressing **B** or not pressing **B**; there is no need to look for a weight in between.
+- Chinese titles have wider letter-spacing: 0.08–0.12em for ordinary titles, 0.2em for large centered titles, 0.4em for the title of a table of contents. Body text has 0.02em.
+- **A4 documents** (canvas 794×1123, the same as Canva's A4): `doc-display` 64, `doc-name` 48, `doc-section` 36, `doc-toc` 26, `doc-h3` 20 (brown `accent-700`), **`doc-body` 14** with line height 1.8, `doc-caption` 12.
+- **Slides** (1920×1080 for 16:9, 1440×1080 for 4:3; both have the same height and share their sizes. A canvas 1080 high equals 540pt in PowerPoint, so px ÷ 2 = pt, and the values are also the same as in a 1920×1080 Canva presentation): `slide-display` 120 (60pt; 104 for 4:3), `slide-section` 112 (56pt), `slide-title` 80 (40pt), `slide-h3` 64 (32pt), **`slide-body` 56 (28pt)**, `slide-caption` 44 (22pt), `slide-kicker` 32 (16pt), `slide-footer` 28 (14pt).
+- Slide sizes are set to be readable from the back of a large lecture room. Text the audience has to read (body text, captions, tables, references) can't be smaller than `slide-caption` (22pt). Only supporting information, such as English subtitles and footers, may be smaller.
 
-## 間距與圓角
+## Spacing and corners
 
-- 間距階：`space-1` 6 → `space-2` 10 → `space-3` 14 → `space-4` 18 → `space-5` 24 → `space-6` 40 → `space-7` 56 → `space-8` 64。A4 頁邊距為 `page-margin`（18mm）。
-- 圓角：色條 `radius-xs`、重點框與圖片 `radius-sm`、外框 `radius-frame`、標籤 `radius-pill`。其他地方都是直角。
-- 不使用陰影。層次靠底色（`bg`／`surface`／`green-100`／`accent-100`）與 1px `divider` 區分。
+- Spacing steps: `space-1` 6 → `space-2` 10 → `space-3` 14 → `space-4` 18 → `space-5` 24 → `space-6` 40 → `space-7` 56 → `space-8` 64. The A4 page margin is `page-margin` (18mm).
+- Corners: `radius-xs` for the color stripe, `radius-sm` for callouts and images, `radius-frame` for frames, `radius-pill` for labels. Everything else has square corners.
+- No shadows. Levels are told apart by ground color (`bg`, `surface`, `green-100`, `accent-100`) and a 1px `divider`.
 
-## 三種主要用途
+## Three main uses
 
-### 1. 文件（A4）
+### 1. Documents (A4)
 
-- 頁序：`DocCover` → `Toc` → 內文頁 `DocPage`。
-- 內文頁的裝飾 `decor` 在 `a`、`b`、`c` 之間輪替，並搭配同字母的 `SectionTitle`（A 用編號版、B 用圓點版、C 用置中版）。
-- 內文頁不加外框；頁尾用 `PageFooter`，內容為文件名稱加頁碼。
+- Page order: `DocCover` → `Toc` → body pages `DocPage`.
+- The decoration of body pages, `decor`, rotates between `a`, `b` and `c`, paired with the `SectionTitle` of the same letter (A is numbered, B has a dot, C is centered).
+- Body pages have no frame. The footer is `PageFooter`, with the document's name and the page number.
 
-### 2. 學術簡報（4:3）
+### 2. Academic slides (4:3)
 
-- 比例 `ratio="4:3"`（1440×1080）。內文 56px（28pt），每行約 22 個全形字，條列不超過 5 點。
-- 常用頁：`TitleSlide` → `SectionSlide` → `ContentSlide`、`FigureSlide` → 參考文獻（在 `ContentSlide` 內放 `References`）→ 結尾 `TitleSlide`。
-- 數據一律用 `DataTable`（三線表）與 `Figure`。投影片上的表格以 4 欄 5 列為上限，完整數據請放在講義或附錄。
+- Ratio `ratio="4:3"` (1440×1080). Body text is 56px (28pt), about 22 full-width characters a line, with at most 5 bullets.
+- Common pages: `TitleSlide` → `SectionSlide` → `ContentSlide`, `FigureSlide` → references (`References` inside `ContentSlide`) → a closing `TitleSlide`.
+- Data always go in `DataTable` (a three-line table) and `Figure`. A table on a slide has at most 4 columns and 5 rows; put the full data in a handout or an appendix.
 
-### 3. 標準簡報（16:9）
+### 3. Standard slides (16:9)
 
-- 比例 `ratio="16:9"`（1920×1080）。內文 56px（28pt），條列不超過 5 點；優先用雙欄 `columns` 或 `FigureSlide`，少用整頁文字。
-- 裝飾以 `quiet` 為預設；章節頁用 `a` 或 `c`。`b` 的點陣會壓到左上角標題，投影片不使用。
+- Ratio `ratio="16:9"` (1920×1080). Body text is 56px (28pt), with at most 5 bullets. Prefer two columns with `columns`, or `FigureSlide`, over a full page of text.
+- The default decoration is `quiet`; section pages use `a` or `c`. The dot pattern of `b` would run into the title at the top left, so slides don't use it.
 
-### 簡報範本
+### Slide template
 
-- `DeckTemplate` 是完整的 18 頁範本，頁序為：封面、目錄、章節頁、單欄、雙欄、三欄、四象限、資料表、長條圖、折線圖、時間軸、滿版圖、圖＋重點、兩圖比較、引言、重點結論、參考文獻、結尾。4:3 與 16:9 版面相同。
-- 新增投影片時，複製範本中最接近的那一頁再改內容，不要從空白頁重新排版。
+- `DeckTemplate` is a complete template of 18 slides, in this order: cover, table of contents, section page, one column, two columns, three columns, four quadrants, data table, bar chart, line chart, timeline, full-bleed image, image with key points, comparison of two images, quote, key conclusion, references, closing. The layouts are the same in 4:3 and 16:9.
+- To add a slide, copy the closest one in the template and change its content. Don't start from a blank page.
 
-### 4. 其他格式（海報、履歷、證書、名片等）
+### 4. Other formats (posters, résumés, certificates, business cards and so on)
 
-- 沿用同一組 token：`bg` 底、`ink` 字、`sans` 字族，強調色只用 `green-700`／`accent-700`。
-- 識別只保留一個 `GeneStripe`，可視需要加一個 `Helix`；裝飾挑一組 `Decor` 預設。`Decor` 的尺寸以短邊的 1/210 為單位，所以在任何比例下都能維持同樣的比例感。
-- 大尺寸版面（例如 A1 海報）直接等比放大字級，行高與字距比例不變。
+- Use the same tokens: `bg` for the ground, `ink` for text, the `sans` family, and only `green-700` and `accent-700` as accents.
+- Keep only one `GeneStripe` as the identifying mark, and add one `Helix` if needed. Pick one `Decor` preset for decoration. `Decor` is measured in units of 1/210 of the short side, so its proportions hold at any ratio.
+- For large formats, such as an A1 poster, scale the type sizes up evenly and keep the line heights and letter-spacing in proportion.
 
-## 圖示與標誌
+## Icons and logos
 
-- 本系統不含圖示組，也不含標誌。機構或單位標誌放進 `Emblem`，只能使用實際的圖檔，不可自行繪製或仿製。
-- 需要圖示時，使用單色線性圖示，顏色用 `ink` 或 `green-700`，線寬與文字筆畫接近。
+- The system has no icon set and no logos. An institution's logo goes in `Emblem`, using only the real image file; never draw or imitate one.
+- When an icon is needed, use a single-color line icon in `ink` or `green-700`, with a line weight close to that of the text.
 
-## 使用方式
+## Using it
 
-- `tokens.css` 由 `tokens.json` 產生，提供所有色彩、間距、圓角與字級。先載入 `tokens.css`，再載入 `components/bundle.css`；少了它，元件不會有顏色。
-- 元件需要 React 18：在 React 與 ReactDOM 之後載入 `components/bundle.js`，元件就在 `window.SimpleGene` 上，屬性寫在 `components/index.d.ts`。
-- 只需要文字樣式時，載入 `tokens.css` 就能直接用 `doc-body`、`slide-title` 等 class。字型是由 `bundle.css` 載入的，這時要自己從 Google Fonts 載入。
+- `tokens.css` is generated from `tokens.json` and holds every color, space, corner and type size. Load `tokens.css` first, then `components/bundle.css`; without it, the components have no colors.
+- The components need React 18: load `components/bundle.js` after React and ReactDOM. The components are on `window.SimpleGene`, and their props are in `components/index.d.ts`.
+- For the text styles alone, load `tokens.css` and use classes such as `doc-body` and `slide-title` directly. The fonts are loaded by `bundle.css`, so in this case load them from Google Fonts yourself.
+- The components' notes and sample text are in Traditional Chinese.
 
-## 注意事項
+## Notes
 
-- 字型採用 Google Fonts 線上載入（Nunito、Noto Sans TC），沒有附字型檔。離線使用或匯出 PDF 前，請先確認字型已經載入。
+- The fonts (Nunito, Noto Sans TC) load online from Google Fonts, and no font files are included. Before working offline or exporting a PDF, check that the fonts have loaded.
 
-## 授權
+## License
 
-MIT，© 2026 Rhosiqs，全文見 [`LICENSE`](LICENSE)。字型沿用各自的授權，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+MIT, © 2026 Rhosiqs. See [`LICENSE`](LICENSE). The fonts keep their own licenses, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
