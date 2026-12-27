@@ -3,7 +3,7 @@
   "layout": "files",
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-27T16:20:30Z"
+    "at": "2026-12-27T16:24:28Z"
   },
   "title": "acad-bioinfo",
   "namespace": "AcadBioinfo",
@@ -27,7 +27,7 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-27T16:20:30Z",
+    "at": "2026-12-27T16:24:28Z",
     "via": "Claude Duet",
     "note": "1.1.0: PowerPoint template with and without fonts. Centered section, key message and closing slides, a plain closing slide, smaller names on the cover."
   }

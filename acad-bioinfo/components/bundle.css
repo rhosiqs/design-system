@@ -209,5 +209,7 @@
 .ab-slide .ab-close-col h3 { margin-bottom: calc(52 * var(--u)); }
 .ab-ask { background: var(--callout); font-size: calc(112 * var(--u)); }
 
+.ab-credit { top: calc(1040 * var(--u)); }
+
 /* A4 */
 .ab-page .ab-abstract { background: var(--panel); }
