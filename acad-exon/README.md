@@ -2,14 +2,14 @@
 
 <h1>acad-exon</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.0.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="Four slides in acad-exon: a cover, a chart, a table and a workflow, in blue on cream">
+<p><img src="preview.png" width="840" alt="Four slides in acad-exon: a cover, a chart, a table and a workflow, in blue on cream"></p>
 
 </div>
 
@@ -18,6 +18,12 @@ Blue ink on cream paper, with exon boxes and small plants at the edge. acad-exon
 **The name:** `acad` marks the systems made for academic work, and an exon is the part of a gene that is kept in the finished message; exon boxes carry the page numbers and the cover frame here.
 
 [acad-helix](../acad-helix) is its sister system: the same layouts and fonts, with other colors and drawings. Each works without the other.
+
+## Every slide
+
+The sample deck, `DeckTemplate`: one slide of each layout, then the icons, type sizes and colors.
+
+<img src="overview.png" alt="All 21 slides of the sample deck in acad-exon, from the cover to the pages with icons, type sizes and colors, in blue on cream">
 
 ## Principles
 

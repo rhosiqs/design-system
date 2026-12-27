@@ -2,14 +2,14 @@
 
 <h1>acad-helix</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.0.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="Four slides in acad-helix: a cover, a chart, a table and a workflow, in indigo and violet on lavender">
+<p><img src="preview.png" width="840" alt="Four slides in acad-helix: a cover, a chart, a table and a workflow, in indigo and violet on lavender"></p>
 
 </div>
 
@@ -18,6 +18,12 @@ Indigo titles on pale lavender, with DNA, RNA and nucleosomes at the edge. acad-
 **The name:** `acad` marks the systems made for academic work, and the helix is the shape of DNA; strands, nucleosomes and an RNA hairpin are the drawings here.
 
 [acad-exon](../acad-exon) is its sister system: the same layouts and fonts, with other colors and drawings. Each works without the other.
+
+## Every slide
+
+The sample deck, `DeckTemplate`: one slide of each layout, then the icons, type sizes and colors.
+
+<img src="overview.png" alt="All 21 slides of the sample deck in acad-helix, from the cover to the pages with icons, type sizes and colors, in indigo and violet on lavender">
 
 ## Principles
 

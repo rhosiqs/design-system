@@ -2,14 +2,14 @@
 
 <h1>simple gene</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/simple-gene-round-v1.0.0/simple-gene-round"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="A weekly greenhouse report in simple gene, with a line chart, a three-line table and two callouts">
+<p><img src="preview.png" width="840" alt="A weekly greenhouse report in simple gene, with a line chart, a three-line table and two callouts"></p>
 
 </div>
 

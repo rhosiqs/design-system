@@ -2,14 +2,14 @@
 
 <h1>lichen</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.3.0/lichen"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="Version 1.3.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="A greenhouse control card in lichen, shown in Dark and Light">
+<p><img src="preview.png" width="840" alt="A greenhouse control card in lichen, shown in Dark and Light"></p>
 
 </div>
 

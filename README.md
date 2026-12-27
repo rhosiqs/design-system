@@ -2,13 +2,7 @@
 
 <h1>design-system</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
-
-<p>
-<a href="https://github.com/rhosiqs/design-system/releases/latest"><img src="https://img.shields.io/github/v/release/rhosiqs/design-system?filter=v*&amp;label=release&amp;color=2680c2" alt="Latest release"></a>
-</p>
-
-<p>Design systems by Rhosiqs. Click a picture to open the one you like.</p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> &nbsp; <a href="https://github.com/rhosiqs/design-system/releases/latest"><img src="https://img.shields.io/github/v/release/rhosiqs/design-system?filter=v*&amp;label=release&amp;color=2680c2" alt="Latest release" align="absmiddle"></a></p>
 
 <h3>Interfaces</h3>
 
@@ -23,7 +17,7 @@
 <a href="simple-gene-round"><img src=".github/gallery/simple-gene-round.png" width="400" alt="simple gene: a slide with a line chart and two callouts, under a four-color stripe"></a>
 <a href="acad-exon"><img src=".github/gallery/acad-exon.png" width="400" alt="acad-exon: a slide with a line chart and a callout, blue on cream"></a>
 <a href="acad-helix"><img src=".github/gallery/acad-helix.png" width="400" alt="acad-helix: a slide with four small charts, indigo and violet on lavender"></a>
-<a href="acad-population"><img src=".github/gallery/acad-population.png" width="400" alt="acad-population: a slide with a scatter chart and three leaves, near-black on off-white"></a>
+<a href="acad-population"><img src=".github/gallery/acad-population.png" width="400" alt="acad-population: a slide with a scatter chart and three leaves, dark teal and near-black on off-white"></a>
 <a href="acad-bioinfo"><img src=".github/gallery/acad-bioinfo.png" width="400" alt="acad-bioinfo: a slide with a worked scoring matrix, navy and teal on near-white"></a>
 </p>
 
@@ -38,12 +32,12 @@
 | [simple gene](simple-gene-round) | Academic documents and slides on any subject | <a href="https://github.com/rhosiqs/design-system/tree/simple-gene-round-v1.0.0/simple-gene-round"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a> <a href="simple-gene-round/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a> |
 | [acad-exon](acad-exon) | Plant genomics and bioinformatics | <a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.0.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a> <a href="acad-exon/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a> |
 | [acad-helix](acad-helix) | Plant genomics and bioinformatics | <a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.0.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a> <a href="acad-helix/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a> |
-| [acad-population](acad-population) | Population taxonomy | <a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.0.0/acad-population"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a> <a href="acad-population/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a> |
-| [acad-bioinfo](acad-bioinfo) | Bioinformatics, on the computing side | <a href="https://github.com/rhosiqs/design-system/tree/acad-bioinfo-v1.0.0/acad-bioinfo"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a> <a href="acad-bioinfo/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a> |
+| [acad-population](acad-population) | Population taxonomy | <a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.1.0/acad-population"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a> <a href="acad-population/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a> |
+| [acad-bioinfo](acad-bioinfo) | Bioinformatics, on the computing side | <a href="https://github.com/rhosiqs/design-system/tree/acad-bioinfo-v1.1.0/acad-bioinfo"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a> <a href="acad-bioinfo/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a> |
 
 Each system has its own version, marked by a tag such as `lichen-v1.3.0`. A release covers the whole repo and lists the version of every system in it.
 
-There is no single license for the whole repo. Each system is covered by the `LICENSE` file in its own folder. The fonts and other third-party work are not part of those licenses, and no font files are included here. All the fonts are under the SIL Open Font License 1.1 and are credited in each folder: [lichen](lichen/THIRD-PARTY.md), [composed](composed/THIRD-PARTY.md), [simple gene](simple-gene-round/THIRD-PARTY.md), [acad-exon](acad-exon/THIRD-PARTY.md), [acad-helix](acad-helix/THIRD-PARTY.md), [acad-population](acad-population/THIRD-PARTY.md), [acad-bioinfo](acad-bioinfo/THIRD-PARTY.md).
+There is no single license for the whole repo. Each system is covered by the `LICENSE` file in its own folder. The fonts and other third-party work are not part of those licenses, and no font files are included here, except the ones inside two PowerPoint templates, `acad-population.pptx` and `acad-bioinfo.pptx`. All the fonts are under the SIL Open Font License 1.1 and are credited in each folder: [lichen](lichen/THIRD-PARTY.md), [composed](composed/THIRD-PARTY.md), [simple gene](simple-gene-round/THIRD-PARTY.md), [acad-exon](acad-exon/THIRD-PARTY.md), [acad-helix](acad-helix/THIRD-PARTY.md), [acad-population](acad-population/THIRD-PARTY.md), [acad-bioinfo](acad-bioinfo/THIRD-PARTY.md).
 
 ## Contributions
 

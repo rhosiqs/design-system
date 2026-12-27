@@ -2,13 +2,7 @@
 
 <h1>design-system</h1>
 
-<p><a href="README.md">English</a> · <b>繁體中文</b></p>
-
-<p>
-<a href="https://github.com/rhosiqs/design-system/releases/latest"><img src="https://img.shields.io/github/v/release/rhosiqs/design-system?filter=v*&amp;label=release&amp;color=2680c2" alt="最新 release"></a>
-</p>
-
-<p>Rhosiqs 的設計系統。看到喜歡的，點圖片就能打開。</p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> &nbsp; <a href="https://github.com/rhosiqs/design-system/releases/latest"><img src="https://img.shields.io/github/v/release/rhosiqs/design-system?filter=v*&amp;label=release&amp;color=2680c2" alt="最新 release" align="absmiddle"></a></p>
 
 <h3>介面</h3>
 
@@ -23,7 +17,7 @@
 <a href="simple-gene-round/README.zh-TW.md"><img src=".github/gallery/simple-gene-round.png" width="400" alt="simple gene：四色色條下的一張投影片，有折線圖與兩個重點框"></a>
 <a href="acad-exon/README.zh-TW.md"><img src=".github/gallery/acad-exon.png" width="400" alt="acad-exon：米黃底、藍色字的投影片，有折線圖與重點框"></a>
 <a href="acad-helix/README.zh-TW.md"><img src=".github/gallery/acad-helix.png" width="400" alt="acad-helix：淡紫底、靛藍與紫色的投影片，有四張小圖"></a>
-<a href="acad-population/README.zh-TW.md"><img src=".github/gallery/acad-population.png" width="400" alt="acad-population：米白底、近黑色字的投影片，有散布圖與三片葉子"></a>
+<a href="acad-population/README.zh-TW.md"><img src=".github/gallery/acad-population.png" width="400" alt="acad-population：米白底、深青綠標題與近黑色字的投影片，有散布圖與三片葉子"></a>
 <a href="acad-bioinfo/README.zh-TW.md"><img src=".github/gallery/acad-bioinfo.png" width="400" alt="acad-bioinfo：近白底、藏青與藍綠色的投影片，有完整的計分矩陣"></a>
 </p>
 
@@ -38,12 +32,12 @@
 | [simple gene](simple-gene-round/README.zh-TW.md) | 不限主題的學術文件與簡報 | <a href="https://github.com/rhosiqs/design-system/tree/simple-gene-round-v1.0.0/simple-gene-round"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a> <a href="simple-gene-round/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
 | [acad-exon](acad-exon/README.zh-TW.md) | 植物基因體學與生物資訊 | <a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.0.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a> <a href="acad-exon/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
 | [acad-helix](acad-helix/README.zh-TW.md) | 植物基因體學與生物資訊 | <a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.0.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a> <a href="acad-helix/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
-| [acad-population](acad-population/README.zh-TW.md) | 族群分類學 | <a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.0.0/acad-population"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a> <a href="acad-population/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
-| [acad-bioinfo](acad-bioinfo/README.zh-TW.md) | 偏資訊的生物資訊學 | <a href="https://github.com/rhosiqs/design-system/tree/acad-bioinfo-v1.0.0/acad-bioinfo"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a> <a href="acad-bioinfo/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
+| [acad-population](acad-population/README.zh-TW.md) | 族群分類學 | <a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.1.0/acad-population"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a> <a href="acad-population/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
+| [acad-bioinfo](acad-bioinfo/README.zh-TW.md) | 偏資訊的生物資訊學 | <a href="https://github.com/rhosiqs/design-system/tree/acad-bioinfo-v1.1.0/acad-bioinfo"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a> <a href="acad-bioinfo/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
 
 每套系統各有自己的版本，以 `lichen-v1.3.0` 這類標籤（tag）標示。Release 則涵蓋整個 repo，並列出其中每套系統的版本。
 
-整個 repo 沒有共用的授權，每套系統以自己資料夾裡的 `LICENSE` 為準。字型與其他第三方作品不在這些授權範圍內，這裡也沒有附上任何字型檔。所有字型都採用 SIL Open Font License 1.1，出處列在各資料夾：[lichen](lichen/THIRD-PARTY.md)、[composed](composed/THIRD-PARTY.md)、[simple gene](simple-gene-round/THIRD-PARTY.md)、[acad-exon](acad-exon/THIRD-PARTY.md)、[acad-helix](acad-helix/THIRD-PARTY.md)、[acad-population](acad-population/THIRD-PARTY.md)、[acad-bioinfo](acad-bioinfo/THIRD-PARTY.md)。
+整個 repo 沒有共用的授權，每套系統以自己資料夾裡的 `LICENSE` 為準。字型與其他第三方作品不在這些授權範圍內，這裡也沒有附上字型檔，只有 `acad-population.pptx` 與 `acad-bioinfo.pptx` 兩份 PowerPoint 範本內嵌了字型。所有字型都採用 SIL Open Font License 1.1，出處列在各資料夾：[lichen](lichen/THIRD-PARTY.md)、[composed](composed/THIRD-PARTY.md)、[simple gene](simple-gene-round/THIRD-PARTY.md)、[acad-exon](acad-exon/THIRD-PARTY.md)、[acad-helix](acad-helix/THIRD-PARTY.md)、[acad-population](acad-population/THIRD-PARTY.md)、[acad-bioinfo](acad-bioinfo/THIRD-PARTY.md)。
 
 ## 貢獻
 

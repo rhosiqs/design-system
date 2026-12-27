@@ -2,14 +2,14 @@
 
 <h1>composed</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/composed-v1.0.0/composed"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="A greenhouse control card in composed, shown in Dark and Light">
+<p><img src="preview.png" width="840" alt="A greenhouse control card in composed, shown in Dark and Light"></p>
 
 </div>
 

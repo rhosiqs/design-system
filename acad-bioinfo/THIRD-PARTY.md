@@ -18,7 +18,7 @@ Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.o
 
 ## About the fonts
 
-acad-bioinfo names these fonts and loads them from Google Fonts. No font files are included here. The fonts may be used freely, in commercial work too. Anyone who ships the font files must include each font's copyright notice and license with them, and the font files may not be sold on their own. A changed version of a font may not use a reserved name.
+`acad-bioinfo.pptx` contains unchanged copies of these fonts: DM Sans in Regular, Italic, Bold and Bold Italic, and Noto Sans TC in Regular and Bold. They stay under the SIL Open Font License, not the MIT License of the template, and its full text is in [`OFL.txt`](OFL.txt). No other file here includes a font. For web pages, both are loaded from Google Fonts. The fonts may be used freely, in commercial work too. Anyone who ships the font files must include each font's copyright notice and license with them, and the font files may not be sold on their own. A changed version of a font may not use a reserved name.
 
 ## React
 

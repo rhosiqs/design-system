@@ -2,14 +2,14 @@
 
 <h1>acad-exon</h1>
 
-<p><a href="README.md">English</a> · <b>繁體中文</b></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.0.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="acad-exon 的四張投影片：封面、圖表、表格與流程，米黃底藍色字">
+<p><img src="preview.png" width="840" alt="acad-exon 的四張投影片：封面、圖表、表格與流程，米黃底藍色字"></p>
 
 </div>
 
@@ -18,6 +18,12 @@
 **名稱：** `acad` 代表為學術工作做的系統；exon（外顯子）是基因中會保留在最終訊息裡的部分。在這裡，頁碼與封面外框都用上了外顯子方框。
 
 [acad-helix](../acad-helix/README.zh-TW.md) 是它的姊妹系統：版面與字型相同，顏色與圖案不同。兩者可以各自獨立使用。
+
+## 所有投影片
+
+範例簡報 `DeckTemplate`：每種版面一張，最後是圖示、字級與顏色。
+
+<img src="overview.png" alt="acad-exon 範例簡報的全部 21 張投影片，從封面到圖示、字級與顏色頁，米黃底藍色字">
 
 ## 原則
 
