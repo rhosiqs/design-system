@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.0.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.1.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -19,11 +19,21 @@ Blue ink on cream paper, with exon boxes and small plants at the edge. acad-exon
 
 [acad-helix](../acad-helix) is its sister system: the same layouts and fonts, with other colors and drawings. Each works without the other.
 
-## Every slide
+## PowerPoint template
 
-The sample deck, `DeckTemplate`: one slide of each layout, then the icons, type sizes and colors.
+A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, tables and drawings are PowerPoint's own, so all of them can be edited. The same template comes as two files:
 
-<img src="overview.png" alt="All 21 slides of the sample deck in acad-exon, from the cover to the pages with icons, type sizes and colors, in blue on cream">
+| file | size | take it when |
+| --- | --- | --- |
+| [`acad-exon.pptx`](acad-exon.pptx) | 9.3&nbsp;MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
+| [`acad-exon-no-fonts.pptx`](acad-exon-no-fonts.pptx) | 0.2&nbsp;MB | You have the fonts installed, need a small file, or use a program that ignores fonts inside a file, such as Google Slides, Canva or PowerPoint on a phone. See [Installing the fonts](#installing-the-fonts). |
+
+<img src="overview.png" alt="All 23 slides of the acad-exon template, from the cover to the pages with icons, type sizes and colors, in blue on cream">
+
+- **Layouts:** Cover, Outline, Section, Text, Chart and notes, Large figure, Comparison, Workflow, Closing, and Title only. For a volcano plot, four panels, a table, a schedule or a key message, copy the sample slide and replace what is on it.
+- **Colors:** the theme holds the ground, callout, title and text colors, the three chart series, and a red, green and blue for anything else. Fills and lines are PowerPoint's own tints of these, so a few differ slightly from the tokens below.
+- **Fonts inside the file:** they are whole and unchanged, under the SIL Open Font License 1.1, with its text in [`OFL.txt`](OFL.txt). Some versions of PowerPoint leave them out when they save, so keep the original file. Where the tables below say semibold, the template uses bold.
+- **The last five slides** list the icons, type sizes and colors. Delete them when your talk is done.
 
 ## Principles
 
@@ -81,6 +91,7 @@ Slides are drawn on 1920 by 1080. PowerPoint sizes are for its standard 13.33 by
 | `name` | Source Sans 3 SemiBold | 24 | 36 | Presenter's name |
 | `section-number` | Aleo Regular | 100 | 150 | Number of a section |
 | `section-title` | Aleo Bold | 68 | 102 | Title of a section |
+| `closing-title` | Aleo Bold | 100 | 150 | The words on the closing slide |
 | `slide-title` | Aleo Bold | 42 | 63 | Title on one line |
 | `slide-title-long` | Aleo Bold | 32 | 48 | Title on two lines |
 | `slide-body` | Source Sans 3 Regular | 30 | 45 | Bullets |
@@ -96,9 +107,17 @@ On A4, in points: paper title 24, section heading 20, abstract title 15, subhead
 - Gene names are italic. Sentence case everywhere.
 - Superscripts and subscripts are the only other thing under 24 pt.
 
+### Installing the fonts
+
+Not needed for the PowerPoint template that has the fonts inside.
+
+- **PowerPoint:** install [Aleo](https://fonts.google.com/specimen/Aleo), [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) and [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) from Google Fonts. Bold is the real Bold of each family, so pressing B is fine.
+- **Canva:** Aleo and Source Sans 3 are there under their own names. Noto Sans TC is called 思源黑体.
+- **On a web page:** `bundle.css` loads all three from Google Fonts.
+
 ## Layout
 
-- **Slides:** 96 from the left and right edge. Content sits between 190 and 940 from the top of a 1080 canvas. Only covers and sections are centered.
+- **Slides:** 96 from the left and right edge. Content sits between 190 and 940 from the top of a 1080 canvas. Text is set from the left, except on covers, sections, key messages and closing slides, which are centered.
 - **Page number:** bottom right on a slide, bold, in an exon box. Bottom center on A4. Nothing else goes in that corner.
 - **Cover frame:** a thin line with three exon boxes, or the plain line. Covers only.
 - **Ground line:** a thin strip along the bottom edge of some slides. It is optional, and nothing moves when it is off. Tables, large figures, references and A4 pages have none.
@@ -114,7 +133,8 @@ Plain and exact. Titles are full findings, captions say what was measured, in wh
 
 ## Using it
 
-- **PowerPoint, Google Slides or Canva:** set the fonts and sizes in the table above and the colors from `tokens.json`. Install the fonts from Google Fonts for PowerPoint.
+- **PowerPoint:** use the [PowerPoint template](#powerpoint-template).
+- **Google Slides or Canva:** set the fonts and sizes in the table above and the colors from `tokens.json`. The template is made for PowerPoint and hasn't been tried in either.
 - **Any page:** load `tokens.css` for the colors and the type classes, such as `slide-title`.
 - **React 18:** load React and ReactDOM, then `tokens.css`, `components/bundle.css` and `components/bundle.js`. The components are on `window.AcadExon`; their props are in `components/index.d.ts`. A slide fills the width it is given and keeps its proportions.
 - **PDF:** print the page at 100% with backgrounds on. Each slide and each A4 page becomes one sheet.
@@ -123,4 +143,4 @@ Start from `DeckTemplate` or `PaperTemplate`. All text, data and references in t
 
 ## License
 
-acad-exon 1.0.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Aleo, Source Sans 3 and Noto Sans TC are separate works under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+acad-exon 1.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it, also where they are inside the PowerPoint template: Aleo, Source Sans 3 and Noto Sans TC are separate works under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

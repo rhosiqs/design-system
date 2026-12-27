@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.0.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.1.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -19,11 +19,21 @@
 
 [acad-exon](../acad-exon/README.zh-TW.md) 是它的姊妹系統：版面與字型相同，顏色與圖案不同。兩者可以各自獨立使用。
 
-## 所有投影片
+## PowerPoint 範本
 
-範例簡報 `DeckTemplate`：每種版面一張，最後是圖示、字級與顏色。
+16:9 的投影片母片，有 10 種版面配置與 23 張可以複製的範例投影片。圖表、表格與圖案都是 PowerPoint 原生物件，全部可以編輯。同一份範本有兩個檔案：
 
-<img src="overview.png" alt="acad-helix 範例簡報的全部 21 張投影片，從封面到圖示、字級與顏色頁，淡紫底、靛藍與紫色">
+| 檔案 | 大小 | 適合的情況 |
+| --- | --- | --- |
+| [`acad-helix.pptx`](acad-helix.pptx) | 9.3&nbsp;MB | 在電腦上使用 PowerPoint。字型已內嵌在檔案裡，不必另外安裝。 |
+| [`acad-helix-no-fonts.pptx`](acad-helix-no-fonts.pptx) | 0.2&nbsp;MB | 已經安裝字型、需要小檔案，或使用的程式不讀取內嵌字型，例如 Google Slides、Canva 或手機版 PowerPoint。請見[安裝字型](#安裝字型)。 |
+
+<img src="overview.png" alt="acad-helix 範本的全部 23 張投影片，從封面到圖示、字級與顏色頁，淡紫底、靛藍與紫色">
+
+- **版面配置：** Cover、Outline、Section、Text、Chart and notes、Large figure、Comparison、Workflow、Closing 與 Title only。需要火山圖、四格小圖、表格、時程或關鍵訊息時，複製對應的範例投影片，再換掉內容。
+- **顏色：** 佈景主題包含底色、重點框、標題與文字的顏色、三個圖表系列的顏色，另外有紅、綠、藍供其他用途。填色與線條是 PowerPoint 依這些顏色產生的深淺色，所以有幾個和下表的 token 略有不同。
+- **內嵌的字型：** 完整且未經修改，採用 SIL Open Font License 1.1，全文在 [`OFL.txt`](OFL.txt)。有些版本的 PowerPoint 存檔時會拿掉內嵌字型，請保留原始檔。下表寫 SemiBold 的地方，範本用的是 Bold。
+- **最後五張投影片**列出圖示、字級與顏色，簡報完成後刪掉即可。
 
 ## 原則
 
@@ -81,6 +91,7 @@
 | `name` | Source Sans 3 SemiBold | 24 | 36 | 報告者姓名 |
 | `section-number` | Aleo Regular | 100 | 150 | 章節編號 |
 | `section-title` | Aleo Bold | 68 | 102 | 章節標題 |
+| `closing-title` | Aleo Bold | 100 | 150 | 結尾投影片的大字 |
 | `slide-title` | Aleo Bold | 42 | 63 | 單行標題 |
 | `slide-title-long` | Aleo Bold | 32 | 48 | 兩行標題 |
 | `slide-body` | Source Sans 3 Regular | 30 | 45 | 條列 |
@@ -96,9 +107,17 @@ A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、
 - 基因名稱用斜體。英文一律使用句首大寫（sentence case）。
 - 除此之外，只有上標與下標可以小於 24 pt。
 
+### 安裝字型
+
+使用內嵌字型的 PowerPoint 範本時，不需要安裝。
+
+- **PowerPoint：** 從 Google Fonts 安裝 [Aleo](https://fonts.google.com/specimen/Aleo)、[Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) 與 [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC)。三者的 Bold 都是字族裡真正的粗體，所以按 B 沒有問題。
+- **Canva：** Aleo 與 Source Sans 3 用的就是原名。Noto Sans TC 在那裡叫 思源黑体。
+- **在網頁上：** `bundle.css` 會從 Google Fonts 載入這三種字型。
+
 ## 版面
 
-- **投影片：** 左右邊緣各留 96。在高 1080 的畫布上，內容位於距離上緣 190 到 940 之間。只有封面與章節頁置中。
+- **投影片：** 左右邊緣各留 96。在高 1080 的畫布上，內容位於距離上緣 190 到 940 之間。文字靠左對齊；封面、章節、關鍵訊息與結尾投影片則置中。
 - **頁碼：** 投影片在右下角，粗體，放在RNA 髮夾裡。A4 在下方置中。那個角落不放其他東西。
 - **封面外框：** 帶有三個外顯子方框的細線，或單純的細線。只用在封面。
 - **邊緣：** 圖案沿著上緣排列，或從上緣延伸出去。不會有鬆散的末端垂進投影片裡。
@@ -114,7 +133,8 @@ A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、
 
 ## 使用方式
 
-- **PowerPoint、Google Slides 或 Canva：** 依上表設定字型與字級，顏色取自 `tokens.json`。使用 PowerPoint 時，請從 Google Fonts 安裝字型。
+- **PowerPoint：** 使用 [PowerPoint 範本](#powerpoint-範本)。
+- **Google Slides 或 Canva：** 依上表設定字型與字級，顏色取自 `tokens.json`。範本是為 PowerPoint 製作的，沒有在這兩個程式裡試過。
 - **任何頁面：** 載入 `tokens.css`，即可使用顏色與 `slide-title` 這類文字 class。
 - **React 18：** 先載入 React 與 ReactDOM，再載入 `tokens.css`、`components/bundle.css` 與 `components/bundle.js`。元件在 `window.AcadHelix` 上，props 寫在 `components/index.d.ts`。投影片會填滿所給的寬度，並維持比例。
 - **PDF：** 以 100% 列印頁面，並開啟背景。每張投影片與每個 A4 頁面各成一頁。
@@ -123,4 +143,4 @@ A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、
 
 ## 授權
 
-acad-helix 1.0.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Aleo、Source Sans 3 與 Noto Sans TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+acad-helix 1.1.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：Aleo、Source Sans 3 與 Noto Sans TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

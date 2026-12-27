@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-24T05:22:21Z",
+    "at": "2026-12-27T16:41:10Z",
     "via": "Claude Duet",
-    "note": "1.0.0: first version."
+    "note": "1.1.0: PowerPoint template with and without fonts. A plain, centered closing slide, a centered key message, and solid cut-off lines in the scatter chart."
   }
 }

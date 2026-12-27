@@ -19,7 +19,7 @@ export interface WorkflowSlideProps extends Common { title: ReactNode; steps: { 
 export interface ScheduleSlideProps extends Common { title: ReactNode; columns: ReactNode[]; rows: { label: ReactNode; start: number; end: number; now?: boolean | string }[]; note?: ReactNode }
 export interface MessageSlideProps extends Common { message: ReactNode; subtitle?: ReactNode }
 export interface ReferencesSlideProps extends Common { title?: ReactNode; items: ReactNode[] }
-export interface ClosingSlideProps extends Common { title?: ReactNode; acknowledgements?: ReactNode[]; contact?: ReactNode[]; questions?: ReactNode; leftTitle?: ReactNode; rightTitle?: ReactNode }
+export interface ClosingSlideProps extends Common { title?: ReactNode; acknowledgements?: ReactNode[]; contact?: ReactNode | ReactNode[]; questions?: ReactNode; leftTitle?: ReactNode; rightTitle?: ReactNode }
 
 export interface DocPageProps { number?: ReactNode; art?: boolean; lang?: string; children?: ReactNode; className?: string }
 export interface DocTitleProps { title: ReactNode; authors?: ReactNode; affiliations?: ReactNode }
