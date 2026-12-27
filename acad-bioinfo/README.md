@@ -38,7 +38,7 @@ A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, 
 ## Principles
 
 - **The finding is the title.** Write "A band fills far fewer cells", not "Results". One slide, one finding.
-- **Nothing to read is under 24 pt.** The page number is 24 pt and text starts at 26 pt. Only citations and source lines are smaller, at 12 pt. If it doesn't fit, cut words or split the slide.
+- **Nothing to read is under 24 pt.** The page number and the names on a cover are 24 pt, and text starts at 26 pt. Only citations and source lines are smaller, at 12 pt. If it doesn't fit, cut words or split the slide.
 - **Light ground, dark text.** Every page is on `ground`. Never pure white, black or a dark slide.
 - **One warm color.** Teal cells are the ground everything stands on. `active` and `callout` mark the step, row or path you are talking about, and nothing else.
 - **Cells, not lines.** Tables, steps, outlines and plans are built from the same flat cells with a gap of 4, so few lines are needed and no frames.

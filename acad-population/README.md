@@ -38,7 +38,7 @@ A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, 
 ## Principles
 
 - **The finding is the title.** Write "Leaves are narrowest in the north", not "Results". One slide, one finding.
-- **Nothing to read is under 24 pt.** Text starts at 26 pt. Only citations and source lines are smaller, at 12 pt. If it doesn't fit, cut words or split the slide.
+- **Nothing to read is under 24 pt.** The names on a cover are 24 pt and text starts at 26 pt. Only citations and source lines are smaller, at 12 pt. If it doesn't fit, cut words or split the slide.
 - **Light ground, dark text.** Every page is on `ground`. Never pure white, black or a dark slide.
 - **Three groups, three colors, three shapes.** A group keeps its color and its marker on every slide of a talk: circle, square, triangle. Its name stands beside its points, so nobody has to match a legend.
 - **Drawings carry information.** A leaf on a chart slide shows a proportion, a map shows where. What is only decoration stays at the edge of the cover.
