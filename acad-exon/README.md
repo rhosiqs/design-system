@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="Four slides in acad-exon: a cover, a chart, a table and a workflow, in blue on cream">
+<p><img src="preview.png" width="840" alt="Four slides in acad-exon: a cover, a chart, a table and a workflow, in blue on cream"></p>
 
 </div>
 

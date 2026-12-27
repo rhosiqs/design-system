@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="A greenhouse control card in composed, shown in Dark and Light">
+<p><img src="preview.png" width="840" alt="A greenhouse control card in composed, shown in Dark and Light"></p>
 
 </div>
 

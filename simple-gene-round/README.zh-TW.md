@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="用 simple gene 排的溫室週報：折線圖、三線表與兩個重點框">
+<p><img src="preview.png" width="840" alt="用 simple gene 排的溫室週報：折線圖、三線表與兩個重點框"></p>
 
 </div>
 

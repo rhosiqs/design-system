@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="A weekly greenhouse report in simple gene, with a line chart, a three-line table and two callouts">
+<p><img src="preview.png" width="840" alt="A weekly greenhouse report in simple gene, with a line chart, a three-line table and two callouts"></p>
 
 </div>
 

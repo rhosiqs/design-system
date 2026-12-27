@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="acad-exon 的四張投影片：封面、圖表、表格與流程，米黃底藍色字">
+<p><img src="preview.png" width="840" alt="acad-exon 的四張投影片：封面、圖表、表格與流程，米黃底藍色字"></p>
 
 </div>
 

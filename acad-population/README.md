@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="Four slides in acad-population: a cover, a scatter chart with three leaves, a map with ancestry, and a table, in dark teal and near-black on off-white">
+<p><img src="preview.png" width="840" alt="Four slides in acad-population: a cover, a scatter chart with three leaves, a map with ancestry, and a table, in dark teal and near-black on off-white"></p>
 
 </div>
 
@@ -25,8 +25,8 @@ A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, 
 
 | file | size | take it when |
 | --- | --- | --- |
-| [`acad-population.pptx`](acad-population.pptx) | 27 MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
-| [`acad-population-no-fonts.pptx`](acad-population-no-fonts.pptx) | 0.2 MB | You have the fonts installed, need a small file, or use a program that ignores fonts inside a file, such as Google Slides, Canva or PowerPoint on a phone. See [Installing the fonts](#installing-the-fonts). |
+| [`acad-population.pptx`](acad-population.pptx) | 27&nbsp;MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
+| [`acad-population-no-fonts.pptx`](acad-population-no-fonts.pptx) | 0.2&nbsp;MB | You have the fonts installed, need a small file, or use a program that ignores fonts inside a file, such as Google Slides, Canva or PowerPoint on a phone. See [Installing the fonts](#installing-the-fonts). |
 
 <img src="overview.png" alt="All 23 slides of the acad-population template, from the cover to the pages with icons, type sizes and colors, in dark teal and near-black on off-white">
 

@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="composed 的溫室控制卡片，深色與淺色並列">
+<p><img src="preview.png" width="840" alt="composed 的溫室控制卡片，深色與淺色並列"></p>
 
 </div>
 

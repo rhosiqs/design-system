@@ -9,7 +9,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="acad-population 的四張投影片：封面、附三片葉子的散布圖、附血統組成的地圖、表格，米白底、深青綠標題與近黑色字">
+<p><img src="preview.png" width="840" alt="acad-population 的四張投影片：封面、附三片葉子的散布圖、附血統組成的地圖、表格，米白底、深青綠標題與近黑色字"></p>
 
 </div>
 
@@ -25,8 +25,8 @@
 
 | 檔案 | 大小 | 適合的情況 |
 | --- | --- | --- |
-| [`acad-population.pptx`](acad-population.pptx) | 27 MB | 在電腦上使用 PowerPoint。字型已內嵌在檔案裡，不必另外安裝。 |
-| [`acad-population-no-fonts.pptx`](acad-population-no-fonts.pptx) | 0.2 MB | 已經安裝字型、需要小檔案，或使用的程式不讀取內嵌字型，例如 Google Slides、Canva 或手機版 PowerPoint。請見[安裝字型](#安裝字型)。 |
+| [`acad-population.pptx`](acad-population.pptx) | 27&nbsp;MB | 在電腦上使用 PowerPoint。字型已內嵌在檔案裡，不必另外安裝。 |
+| [`acad-population-no-fonts.pptx`](acad-population-no-fonts.pptx) | 0.2&nbsp;MB | 已經安裝字型、需要小檔案，或使用的程式不讀取內嵌字型，例如 Google Slides、Canva 或手機版 PowerPoint。請見[安裝字型](#安裝字型)。 |
 
 <img src="overview.png" alt="acad-population 範本的全部 23 張投影片，從封面到圖示、字級與顏色頁，米白底、深青綠標題與近黑色字">
 

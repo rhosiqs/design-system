@@ -2,7 +2,7 @@
 
 <h1>design-system</h1>
 
-<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> &nbsp; <a href="https://github.com/rhosiqs/design-system/releases/latest"><img src="https://img.shields.io/github/v/release/rhosiqs/design-system?filter=v*&amp;label=release&amp;color=2680c2" alt="Latest release" align="middle"></a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> &nbsp; <a href="https://github.com/rhosiqs/design-system/releases/latest"><img src="https://img.shields.io/github/v/release/rhosiqs/design-system?filter=v*&amp;label=release&amp;color=2680c2" alt="Latest release" align="absmiddle"></a></p>
 
 <h3>Interfaces</h3>
 
