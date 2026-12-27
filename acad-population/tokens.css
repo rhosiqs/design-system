@@ -4,7 +4,7 @@
   --ground: #F8F8F5;
   --box: #E5E8D2;
   --box-dark: #C9D5A8;
-  --title: #26261F;
+  --title: #083238;
   --text: #26261F;
   --text-small: #45423A;
   --outline: #4B5C2F;
@@ -31,7 +31,7 @@
 .cover-title { font-family: var(--font-title); font-size: 160px; line-height: 1.13; font-weight: 600; }
 .cover-title-long { font-family: var(--font-title); font-size: 120px; line-height: 1.16; font-weight: 600; }
 .subtitle { font-family: var(--font-body); font-size: 76px; line-height: 1.26; font-weight: 400; }
-.name { font-family: var(--font-body); font-size: 64px; line-height: 1; font-weight: 400; }
+.name { font-family: var(--font-body); font-size: 48px; line-height: 1; font-weight: 400; }
 .section-number { font-family: var(--font-title); font-size: 288px; line-height: 1; font-weight: 600; }
 .section-title { font-family: var(--font-title); font-size: 216px; line-height: 1.08; font-weight: 600; }
 .message { font-family: var(--font-title); font-size: 160px; line-height: 1.125; font-weight: 600; }

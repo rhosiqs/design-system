@@ -2,22 +2,38 @@
 
 <h1>acad-population</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.0.0/acad-population"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.1.0/acad-population"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
-<img src="preview.png" width="840" alt="Four slides in acad-population: a cover, a scatter chart with three leaves, a map with ancestry, and a table, in near-black on off-white">
+<img src="preview.png" width="840" alt="Four slides in acad-population: a cover, a scatter chart with three leaves, a map with ancestry, and a table, in dark teal and near-black on off-white">
 
 </div>
 
-Near-black serif type on off-white, with a line-drawn leaf where it helps and blue, ochre and green kept for the groups you compare. acad-population is a system for academic slides and papers in population taxonomy: how the populations of a species differ in shape, in place and in their genes. It has 15 slide layouts, A4 pages to match, and a sample deck of 22 slides that also shows the icons, type sizes and colors.
+Serif type on off-white, dark teal for titles and near-black for text, with a line-drawn leaf where it helps and blue, ochre and green kept for the groups you compare. acad-population is a system for academic slides and papers in population taxonomy: how the populations of a species differ in shape, in place and in their genes. It has 15 slide layouts, A4 pages to match, and a sample deck of 22 slides that also shows the icons, type sizes and colors.
 
 **The name:** `acad` marks the systems made for academic work, and a population is what this one is about: a group of individuals of one species that live and breed in one place.
 
 [acad-bioinfo](../acad-bioinfo) is its sister system: the same grid and the same kinds of slide, with other fonts, colors and drawings. Each works without the other. For genomics there are [acad-exon](../acad-exon) and [acad-helix](../acad-helix).
+
+## PowerPoint template
+
+A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, tables and drawings are PowerPoint's own, so all of them can be edited. The same template comes as two files:
+
+| file | size | take it when |
+| --- | --- | --- |
+| [`acad-population.pptx`](acad-population.pptx) | 27 MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
+| [`acad-population-no-fonts.pptx`](acad-population-no-fonts.pptx) | 0.2 MB | You have the fonts installed, need a small file, or use a program that ignores fonts inside a file, such as Google Slides, Canva or PowerPoint on a phone. See [Installing the fonts](#installing-the-fonts). |
+
+<img src="overview.png" alt="All 23 slides of the acad-population template, from the cover to the pages with icons, type sizes and colors, in dark teal and near-black on off-white">
+
+- **Layouts:** Cover, Outline, Section, Text, Chart and notes, Large figure, Comparison, Workflow, Closing, and Title only. For a map, four panels, a table, a schedule or a key message, copy the sample slide and replace what is on it.
+- **Colors:** the theme holds the ground, box, title and text colors, the three groups, and a red, green and blue for anything else. Lighter fills are PowerPoint's own tints of these, so a few differ slightly from the tokens below.
+- **Fonts inside the file:** they are whole and unchanged, under the SIL Open Font License 1.1, with its text in [`OFL.txt`](OFL.txt). Some versions of PowerPoint leave them out when they save, so keep the original file.
+- **The last five slides** list the icons, type sizes and colors. Delete them when your talk is done.
 
 ## Principles
 
@@ -35,7 +51,7 @@ Near-black serif type on off-white, with a line-drawn leaf where it helps and bl
 | `ground` | #F8F8F5 | Ground of every slide and page |
 | `box` | #E5E8D2 | Callouts, current rows, land, abstract box |
 | `box-dark` | #C9D5A8 | High values in a table of shades |
-| `title` | #26261F | Titles, headings, titles of boxes |
+| `title` | #083238 | Titles, headings, titles of boxes |
 | `text` | #26261F | Body text, captions, tables |
 | `text-small` | #45423A | Axis numbers, sources |
 | `outline` | #4B5C2F | Leaves, icons, heavy table lines, bullets |
@@ -55,7 +71,7 @@ Near-black serif type on off-white, with a line-drawn leaf where it helps and bl
 - `title` and `text` are at least 9:1 on every fill they are used on, and `text-small` is at least 8:1 on `ground` and `box`.
 - Groups are told apart by marker shape and by their written names as well as by color. Three at most.
 - The name of the second group is set in `series-2-text`, since `series-2` itself is only 3.6:1 on `ground`.
-- `grid`, `rule` and the fills are never used for text. `title` and `text` are the same near-black, and so are `outline` and `series-3` the same green; they are separate tokens so that each can change alone.
+- `grid`, `rule` and the fills are never used for text. `title` is a teal about as dark as `text`, so titles stand apart without a bright color. `outline` and `series-3` are the same green; they are separate tokens so that each can change alone.
 
 ## Type
 
@@ -71,7 +87,7 @@ Slides are drawn on 1920 by 1080. PowerPoint sizes are for its standard 13.33 by
 | `cover-title` | Source Serif 4 SemiBold | 80 | 120 | Cover, up to three lines |
 | `cover-title-long` | Source Serif 4 SemiBold | 60 | 90 | Cover, four lines |
 | `subtitle` | Source Serif 4 Regular | 38 | 57 | Under a cover, section or message |
-| `name` | Source Serif 4 Regular | 32 | 48 | Presenter, institute, date |
+| `name` | Source Serif 4 Regular | 24 | 36 | Presenter, institute, date |
 | `section-number` | Source Serif 4 SemiBold | 144 | 216 | Number of a section |
 | `section-title` | Source Serif 4 SemiBold | 108 | 162 | Title of a section |
 | `message` | Source Serif 4 SemiBold | 80 | 120 | Key message |
@@ -89,6 +105,8 @@ On A4, in points: paper title 24, section heading 20, abstract title 15, subhead
 
 ### Installing the fonts
 
+Not needed for the PowerPoint template that has the fonts inside.
+
 - **Source Serif 4:** take the files from [Google Fonts](https://fonts.google.com/specimen/Source+Serif+4), not the ones from Adobe's GitHub. Both carry the same name, but Adobe's are cut for another size and run about 6% narrower, so lines would break in other places.
 - **LXGW WenKai:** it is not on Google Fonts. Download `LXGWWenKai-Regular.ttf` and `LXGWWenKai-Medium.ttf` from its [author's releases](https://github.com/lxgw/LxgwWenKai/releases). "LXGW WenKai TC" on Google Fonts is a different build, with older forms of some characters.
 - **In PowerPoint, choose the weight by its name.** Pick `Source Serif 4 SemiBold` and `LXGW WenKai Medium` from the font list, and don't press B on them: that adds a fake bold. B is right only on `Source Serif 4` itself, for bold words in text. If the list also shows names with a size, such as `Source Serif 4 18pt`, leave those. On a Chinese Windows, WenKai is listed as 霞鶩文楷.
@@ -97,7 +115,7 @@ On A4, in points: paper title 24, section heading 20, abstract title 15, subhead
 
 ## Layout
 
-- **Slides:** 56 from the left and right edge. Content sits between 150 and 1004 from the top of a 1080 canvas. Everything is set from the left. There is no frame and no card around a page, so the room goes to larger text and figures.
+- **Slides:** 56 from the left and right edge. Content sits between 150 and 1004 from the top of a 1080 canvas. Text is set from the left, except on section, key message and closing slides, which are centered. There is no frame and no card around a page, so the room goes to larger text and figures.
 - **Page number:** bottom right on a slide, bold, beside the three population symbols. Bottom center on A4, plain. Nothing else goes in that corner.
 - **Cover:** a few contour lines, like a piece of a map, run out through the top right corner. They take about 1% of the slide and can be left out.
 - **Boxes:** square corners, one fill, no outline and no shadow.
@@ -113,7 +131,8 @@ Plain and exact. Titles are full findings, captions say what was measured, on ho
 
 ## Using it
 
-- **PowerPoint, Google Slides or Canva:** set the fonts and sizes in the table above and the colors from `tokens.json`. There is no ready-made template file.
+- **PowerPoint:** use the [PowerPoint template](#powerpoint-template).
+- **Google Slides or Canva:** set the fonts and sizes in the table above and the colors from `tokens.json`. The template is made for PowerPoint and hasn't been tried in either.
 - **Any page:** load `tokens.css` for the colors and the type classes, such as `slide-title`.
 - **React 18:** load React and ReactDOM, then `tokens.css`, `components/bundle.css` and `components/bundle.js`. The components are on `window.AcadPopulation`; their props are in `components/index.d.ts`. A slide fills the width it is given and keeps its proportions.
 - **PDF:** print the page at 100% with backgrounds on. Each slide and each A4 page becomes one sheet.
@@ -122,4 +141,4 @@ Start from `DeckTemplate` or `PaperTemplate`. All text, data and references in t
 
 ## License
 
-acad-population 1.0.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Source Serif 4 and LXGW WenKai are separate works under the SIL Open Font License 1.1, and the map outline is from Natural Earth, in the public domain. All are listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+acad-population 1.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it, also where they are inside the PowerPoint template: Source Serif 4 and LXGW WenKai are separate works under the SIL Open Font License 1.1, and the map outline is from Natural Earth, in the public domain. All are listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

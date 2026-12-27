@@ -21,7 +21,7 @@ export interface CompareSlideProps extends Common { title: Lines; left: { title:
 export interface ScheduleSlideProps extends Common { title: Lines; columns: ReactNode[]; rows: { label: ReactNode; start: number; end: number; now?: boolean | string }[]; note?: ReactNode }
 export interface MessageSlideProps extends Common { message: Lines; subtitle?: ReactNode }
 export interface ReferencesSlideProps extends Common { title?: Lines; items: ReactNode[] }
-export interface ClosingSlideProps extends Common { title?: Lines; acknowledgements?: ReactNode[]; contact?: ReactNode[]; questions?: ReactNode; leftTitle?: ReactNode; rightTitle?: ReactNode }
+export interface ClosingSlideProps extends Common { title?: Lines; acknowledgements?: ReactNode[]; contact?: ReactNode | ReactNode[]; questions?: ReactNode; leftTitle?: ReactNode; rightTitle?: ReactNode }
 
 export interface DocPageProps { number?: ReactNode; note?: ReactNode; top?: number; lang?: string; children?: ReactNode; className?: string }
 export interface DocTitleProps { title: Lines; authors?: ReactNode; affiliations?: ReactNode; contact?: ReactNode }

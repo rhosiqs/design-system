@@ -2,7 +2,7 @@
 
 <h1>lichen</h1>
 
-<p><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.3.0/lichen"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="Version 1.3.0"></a>

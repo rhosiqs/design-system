@@ -24,7 +24,7 @@ The outline in SiteMap is made from Natural Earth's 1:10m countries map, with ev
 
 ## About the fonts
 
-acad-population names these fonts and includes none of their files. Source Serif 4 is loaded from Google Fonts. LXGW WenKai is not loaded at all: it is a link to its author's release, see the README. The fonts may be used freely, in commercial work too. Anyone who ships the font files must include each font's copyright notice and license with them, and the font files may not be sold on their own. A changed version of a font may not use a reserved name.
+`acad-population.pptx` contains unchanged copies of these fonts: Source Serif 4 in Regular, Italic, Bold, Bold Italic, SemiBold and SemiBold Italic, and LXGW WenKai in Regular and Medium. They stay under the SIL Open Font License, not the MIT License of the template, and its full text is in [`OFL.txt`](OFL.txt). No other file here includes a font. For web pages, Source Serif 4 is loaded from Google Fonts. LXGW WenKai is not loaded at all: it is a link to its author's release, see the README. The fonts may be used freely, in commercial work too. Anyone who ships the font files must include each font's copyright notice and license with them, and the font files may not be sold on their own. A changed version of a font may not use a reserved name.
 
 ## React
 

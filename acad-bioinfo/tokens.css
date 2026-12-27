@@ -34,7 +34,7 @@
 .cover-title-short { font-family: var(--font-title); font-size: 164px; line-height: 1.12; font-weight: 700; }
 .cover-title-long { font-family: var(--font-title); font-size: 128px; line-height: 1.12; font-weight: 700; }
 .subtitle { font-family: var(--font-body); font-size: 72px; line-height: 1.26; font-weight: 400; }
-.name { font-family: var(--font-body); font-size: 52px; line-height: 1; font-weight: 400; }
+.name { font-family: var(--font-body); font-size: 48px; line-height: 1; font-weight: 400; }
 .section-number { font-family: var(--font-title); font-size: 176px; line-height: 1; font-weight: 700; }
 .section-title { font-family: var(--font-title); font-size: 200px; line-height: 1.08; font-weight: 700; }
 .message { font-family: var(--font-title); font-size: 144px; line-height: 1.2222; font-weight: 700; }

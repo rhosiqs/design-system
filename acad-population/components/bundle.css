@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
 
-/* acad-population 1.0.0. Every length is N x var(--u). On a slide 1u is 1px of a 1920 x 1080 canvas, so N / 2 is the size in points on a 13.33 in PowerPoint slide. On a page 1u is 1px of A4 at 96 dpi, so N x 0.75 is the size in points. */
+/* acad-population 1.1.0. Every length is N x var(--u). On a slide 1u is 1px of a 1920 x 1080 canvas, so N / 2 is the size in points on a 13.33 in PowerPoint slide. On a page 1u is 1px of A4 at 96 dpi, so N x 0.75 is the size in points. */
 :root { --u: 1px; }
 
 .ap-slide, .ap-page { position: relative; width: 100%; overflow: hidden; box-sizing: border-box; background: var(--ground); color: var(--text); font-family: var(--font-body); font-weight: 400; font-synthesis: none; text-align: left; container-type: inline-size; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -68,8 +68,11 @@
 .ap-slide .ap-close-col h3 { font-family: var(--font-title); font-weight: 600; font-size: calc(68 * var(--u)); line-height: 1; color: var(--title); }
 .ap-ask { left: calc(56 * var(--u)); top: calc(756 * var(--u)); width: calc(1808 * var(--u)); height: calc(248 * var(--u)); padding: 0 calc(28 * var(--u)); display: flex; align-items: center; font-family: var(--font-title); font-weight: 600; color: var(--title); }
 .ap-slide .ap-side { top: calc(152 * var(--u)); }
-.ap-slide .ap-section { left: calc(48 * var(--u)); width: calc(1780 * var(--u)); }
-.ap-names { left: calc(56 * var(--u)); top: calc(882 * var(--u)); height: calc(132 * var(--u)); display: flex; justify-content: space-between; align-items: center; line-height: 1; }
+.ap-slide .ap-section { left: calc(56 * var(--u)); width: calc(1808 * var(--u)); text-align: center; }
+.ap-thanks { left: calc(56 * var(--u)); top: calc(353 * var(--u)); width: calc(1808 * var(--u)); text-align: center; }
+.ap-slide .ap-thanks h2 { font-family: var(--font-title); font-weight: 600; color: var(--title); line-height: 1.08; }
+.ap-slide .ap-thanks p { line-height: 1.26; margin-top: calc(38 * var(--u)); }
+.ap-names { left: calc(56 * var(--u)); top: calc(904 * var(--u)); height: calc(112 * var(--u)); display: flex; justify-content: space-between; align-items: center; line-height: 1; }
 .ap-figure img { width: 100%; height: 100%; object-fit: contain; object-position: left center; display: block; }
 
 /* tables */
@@ -99,6 +102,8 @@
 .ap-page .ap-table th, .ap-page .ap-table td { padding: 0 calc(10 * var(--u)); }
 .ap-page .ap-spec-intro { line-height: calc(24 * var(--u)); margin: calc(2 * var(--u)) 0 calc(18 * var(--u)); }
 .ap-page .ap-spec-foot { position: absolute; left: calc(68 * var(--u)); bottom: calc(60 * var(--u)); line-height: calc(26 * var(--u)); }
+.ap-credit { left: calc(56 * var(--u)); top: calc(1044 * var(--u)); transform: translateY(-50%); font-size: calc(48 * var(--u)); line-height: 1; white-space: nowrap; }
+.ap-credit a { color: var(--series-1); text-decoration: underline; text-decoration-thickness: calc(2 * var(--u)); text-underline-offset: calc(6 * var(--u)); }
 .ap-slide .ap-spec-rule { background: var(--rule); }
 .ap-slide .ap-spec-edge { border: calc(3 * var(--u)) solid var(--rule); }
 
@@ -127,11 +132,11 @@
 .ap-slide .ap-cover h1, .ap-slide .ap-section h2, .ap-slide .ap-message h2 { font-weight: 600; }
 .ap-slide .ap-cover h1 { font-size: calc(160 * var(--u)); }
 .ap-slide .ap-cover-small h1 { font-size: calc(120 * var(--u)); }
-.ap-names { width: calc(1808 * var(--u)); border-top: calc(4 * var(--u)) solid var(--outline); font-size: calc(64 * var(--u)); }
+.ap-names { width: calc(1808 * var(--u)); border-top: calc(4 * var(--u)) solid var(--outline); font-size: calc(48 * var(--u)); }
 .ap-section { top: calc(168 * var(--u)); }
-.ap-slide .ap-section-n { font-family: var(--font-title); font-weight: 600; font-size: calc(288 * var(--u)); line-height: 1; color: var(--title); margin-left: calc(4 * var(--u)); }
+.ap-slide .ap-section-n { font-family: var(--font-title); font-weight: 600; font-size: calc(288 * var(--u)); line-height: 1; color: var(--title); }
 .ap-slide .ap-section h2 { font-family: var(--font-title); font-size: calc(216 * var(--u)); line-height: 1.08; color: var(--title); margin-top: calc(25.4 * var(--u)); }
-.ap-slide .ap-section h2 + p { font-size: calc(76 * var(--u)); line-height: 1.26; margin: calc(31.5 * var(--u)) 0 0 calc(8 * var(--u)); }
+.ap-slide .ap-section h2 + p { font-size: calc(76 * var(--u)); line-height: 1.26; margin: calc(31.5 * var(--u)) 0 0; }
 .ap-outline { left: calc(56 * var(--u)); top: calc(152 * var(--u)); width: calc(1808 * var(--u)); }
 .ap-outline li { position: relative; display: flex; align-items: center; line-height: 1; }
 .ap-outline .ap-on::before { content: ""; position: absolute; left: 0; right: 0; top: calc(2 * var(--u)); bottom: calc(2 * var(--u)); background: var(--box); }
@@ -182,10 +187,12 @@
 .ap-slide .ap-step h3 { font-family: var(--font-title); font-weight: 600; font-size: calc(68 * var(--u)); line-height: calc(86 * var(--u)); color: var(--title); }
 .ap-slide .ap-step-t { font-size: calc(52 * var(--u)); line-height: 1.3; margin-top: calc(21.2 * var(--u)); padding-right: calc(44 * var(--u)); }
 .ap-flow-note { left: calc(56 * var(--u)); top: calc(868 * var(--u)); width: calc(1808 * var(--u)); height: calc(136 * var(--u)); padding: 0 calc(28 * var(--u)); background: var(--box); font-size: calc(64 * var(--u)); line-height: calc(136 * var(--u)); white-space: nowrap; }
-.ap-message { left: calc(50 * var(--u)); top: calc(144 * var(--u)); width: calc(1780 * var(--u)); }
+.ap-message { left: calc(56 * var(--u)); top: calc(144 * var(--u)); width: calc(1808 * var(--u)); text-align: center; }
 .ap-slide .ap-message h2 { font-size: calc(160 * var(--u)); line-height: 1.125; }
-.ap-slide .ap-message p { width: calc(1700 * var(--u)); font-size: calc(76 * var(--u)); line-height: 1.26; margin: calc(74 * var(--u)) 0 0 calc(6 * var(--u)); }
+.ap-slide .ap-message p { width: calc(1640 * var(--u)); font-size: calc(76 * var(--u)); line-height: 1.26; margin: calc(74 * var(--u)) auto 0; }
 .ap-slide .ap-refs li + li { margin-top: calc(46 * var(--u)); }
+.ap-slide .ap-thanks h2 { font-size: calc(216 * var(--u)); }
+.ap-slide .ap-thanks p { font-size: calc(76 * var(--u)); }
 .ap-close-col { top: calc(172 * var(--u)); }
 .ap-slide .ap-close-col p { font-size: calc(64 * var(--u)); line-height: 1; height: calc(104 * var(--u)); }
 .ap-slide .ap-close-col h3 { margin-bottom: calc(48 * var(--u)); }

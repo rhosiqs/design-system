@@ -2,7 +2,7 @@
 
 <h1>composed</h1>
 
-<p><a href="README.md">English</a> · <b>繁體中文</b></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
 <a href="https://github.com/rhosiqs/design-system/tree/composed-v1.0.0/composed"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a>
