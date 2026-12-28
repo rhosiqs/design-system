@@ -14,7 +14,7 @@
 <h3>學術簡報與文件</h3>
 
 <p>
-<a href="simple-gene-round/README.zh-TW.md"><img src=".github/gallery/simple-gene-round.png" width="400" alt="simple gene：四色色條下的一張投影片，有折線圖與兩個重點框"></a>
+<a href="acad-gene-simple/README.zh-TW.md"><img src=".github/gallery/acad-gene-simple.png" width="400" alt="acad-gene-simple：四色色條下的一張投影片，深綠色標題，有折線圖與 10%、66% 兩個大數字"></a>
 <a href="acad-exon/README.zh-TW.md"><img src=".github/gallery/acad-exon.png" width="400" alt="acad-exon：米黃底、藍色字的投影片，有折線圖與重點框"></a>
 <a href="acad-helix/README.zh-TW.md"><img src=".github/gallery/acad-helix.png" width="400" alt="acad-helix：淡紫底、靛藍與紫色的投影片，有四張小圖"></a>
 <a href="acad-population/README.zh-TW.md"><img src=".github/gallery/acad-population.png" width="400" alt="acad-population：米白底、深青綠標題與近黑色字的投影片，有散布圖與三片葉子"></a>
@@ -29,7 +29,7 @@
 | --- | --- | --- |
 | [lichen](lichen/README.zh-TW.md) | App、網站、儀表板與工具 | <a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.3.0/lichen"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="版本 1.3.0"></a> <a href="lichen/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
 | [composed](composed/README.zh-TW.md) | 以自己的照片、文件與資料為主角的工具 | <a href="https://github.com/rhosiqs/design-system/tree/composed-v1.0.0/composed"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a> <a href="composed/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
-| [simple gene](simple-gene-round/README.zh-TW.md) | 不限主題的學術文件與簡報 | <a href="https://github.com/rhosiqs/design-system/tree/simple-gene-round-v1.0.0/simple-gene-round"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a> <a href="simple-gene-round/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
+| [acad-gene-simple](acad-gene-simple/README.zh-TW.md) | 基因與植物 | <a href="https://github.com/rhosiqs/design-system/tree/acad-gene-simple-v2.0.0/acad-gene-simple"><img src="https://img.shields.io/badge/version-v2.0.0-2680c2" alt="版本 2.0.0"></a> <a href="acad-gene-simple/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
 | [acad-exon](acad-exon/README.zh-TW.md) | 植物基因體學與生物資訊 | <a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.1.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a> <a href="acad-exon/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
 | [acad-helix](acad-helix/README.zh-TW.md) | 植物基因體學與生物資訊 | <a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.1.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a> <a href="acad-helix/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
 | [acad-population](acad-population/README.zh-TW.md) | 族群分類學 | <a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.1.0/acad-population"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a> <a href="acad-population/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a> |
@@ -37,7 +37,7 @@
 
 每套系統各有自己的版本，以 `lichen-v1.3.0` 這類標籤（tag）標示。Release 則涵蓋整個 repo，並列出其中每套系統的版本。
 
-整個 repo 沒有共用的授權，每套系統以自己資料夾裡的 `LICENSE` 為準。字型與其他第三方作品不在這些授權範圍內，這裡也沒有附上字型檔，只有 `acad-bioinfo.pptx`、`acad-exon.pptx`、`acad-helix.pptx` 與 `acad-population.pptx` 四份 PowerPoint 範本內嵌了字型。所有字型都採用 SIL Open Font License 1.1，出處列在各資料夾：[lichen](lichen/THIRD-PARTY.md)、[composed](composed/THIRD-PARTY.md)、[simple gene](simple-gene-round/THIRD-PARTY.md)、[acad-exon](acad-exon/THIRD-PARTY.md)、[acad-helix](acad-helix/THIRD-PARTY.md)、[acad-population](acad-population/THIRD-PARTY.md)、[acad-bioinfo](acad-bioinfo/THIRD-PARTY.md)。
+整個 repo 沒有共用的授權，每套系統以自己資料夾裡的 `LICENSE` 為準。字型與其他第三方作品不在這些授權範圍內，這裡也沒有附上字型檔，只有 `acad-bioinfo.pptx`、`acad-exon.pptx`、`acad-gene-simple.pptx`、`acad-helix.pptx` 與 `acad-population.pptx` 五份 PowerPoint 範本內嵌了字型。所有字型都採用 SIL Open Font License 1.1，出處列在各資料夾：[lichen](lichen/THIRD-PARTY.md)、[composed](composed/THIRD-PARTY.md)、[acad-gene-simple](acad-gene-simple/THIRD-PARTY.md)、[acad-exon](acad-exon/THIRD-PARTY.md)、[acad-helix](acad-helix/THIRD-PARTY.md)、[acad-population](acad-population/THIRD-PARTY.md)、[acad-bioinfo](acad-bioinfo/THIRD-PARTY.md)。
 
 ## 貢獻
 
