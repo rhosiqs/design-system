@@ -1,0 +1,57 @@
+/* acad-gene-simple, generated from tokens.json */
+:root {
+  color-scheme: light;
+  --ground: #F3F2F2;
+  --title: #15301B;
+  --text: #201F1D;
+  --gray-text: #504D4D;
+  --green-box: #CFE9D4;
+  --brown-deep: #5A3B0A;
+  --beige-box: #FFE3BF;
+  --green-deep: #244D2E;
+  --green: #337344;
+  --brown: #A06F24;
+  --brown-text: #7D5411;
+  --green-soft: #A3C9AA;
+  --gold: #FACB8D;
+  --rule: #CFCBCB;
+  --series-1: #337344;
+  --series-2: #A06F24;
+  --series-3: #7D7979;
+  --base-a: #74B283;
+  --base-t: #CE867B;
+  --base-c: #669BB8;
+  --base-g: #C39B5F;
+  --slide-margin: 56px;
+  --gap: 40px;
+  --box-pad: 48px;
+  --stripe: 14px;
+  --doc-margin: 68px;
+  --radius-box: 20px;
+  --radius-bar: 18px;
+  --radius-doc: 10px;
+  --font-body: "Nunito", "Chiron GoRound TC", sans-serif;
+}
+.closing-title { font-family: var(--font-body); font-size: 256px; line-height: 1.08; font-weight: 700; }
+.section-title { font-family: var(--font-body); font-size: 236px; line-height: 1.1; font-weight: 700; }
+.cover-title { font-family: var(--font-body); font-size: 212px; line-height: 1.06; font-weight: 700; }
+.section-number { font-family: var(--font-body); font-size: 190px; line-height: 1; font-weight: 700; }
+.key-figure { font-family: var(--font-body); font-size: 176px; line-height: 1; font-weight: 700; }
+.message { font-family: var(--font-body); font-size: 160px; line-height: 1.12; font-weight: 700; }
+.slide-title { font-family: var(--font-body); font-size: 96px; line-height: 1.15; font-weight: 700; }
+.subtitle { font-family: var(--font-body); font-size: 74px; line-height: 1.32; font-weight: 400; }
+.slide-title-two { font-family: var(--font-body); font-size: 68px; line-height: 1.08; font-weight: 700; }
+.slide-body { font-family: var(--font-body); font-size: 68px; line-height: 1.32; font-weight: 400; }
+.slide-table { font-family: var(--font-body); font-size: 64px; line-height: 1.2; font-weight: 400; }
+.slide-box { font-family: var(--font-body); font-size: 60px; line-height: 1.32; font-weight: 400; }
+.slide-note { font-family: var(--font-body); font-size: 56px; line-height: 1.3; font-weight: 400; }
+.slide-small { font-family: var(--font-body); font-size: 48px; line-height: 1.3; font-weight: 400; }
+.slide-number { font-family: var(--font-body); font-size: 48px; line-height: 1; font-weight: 700; }
+.slide-source { font-family: var(--font-body); font-size: 24px; line-height: 1.3; font-weight: 400; }
+.doc-cover { font-family: var(--font-body); font-size: 64px; line-height: 1.1; font-weight: 700; }
+.doc-title { font-family: var(--font-body); font-size: 36px; line-height: 1.2; font-weight: 700; }
+.doc-heading { font-family: var(--font-body); font-size: 21.3333px; line-height: 1.3; font-weight: 700; }
+.doc-subheading { font-family: var(--font-body); font-size: 18.6667px; line-height: 1.35; font-weight: 700; }
+.doc-author { font-family: var(--font-body); font-size: 17.3333px; line-height: 1.45; font-weight: 400; }
+.doc-body { font-family: var(--font-body); font-size: 16px; line-height: 1.52; font-weight: 400; }
+.doc-small { font-family: var(--font-body); font-size: 14px; line-height: 1.45; font-weight: 400; }

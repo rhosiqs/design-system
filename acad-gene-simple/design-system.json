@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-27T18:00:00Z"
+  },
+  "title": "acad-gene-simple",
+  "namespace": "AcadGeneSimple",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Rhosiqs",
+    "at": "2026-12-27T18:00:00Z",
+    "via": "Claude Duet",
+    "note": "2.0.0: simple gene designed anew as acad-gene-simple. 17 slide layouts, A4 pages with cover and contents, PowerPoint template with and without fonts."
+  }
+}
