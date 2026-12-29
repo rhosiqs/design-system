@@ -27,9 +27,10 @@
 .lc-icon { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Button ------------------------------------------------------------- */
-.lc-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 8px 16px; border-radius: var(--radius-pill); font: var(--lc-button); white-space: nowrap; background: var(--raised); color: var(--text); }
-/* 36px tall to look at, 44px to touch. */
-.lc-button::after, .lc-icon-button::after { content: ""; position: absolute; top: -4px; right: 0; bottom: -4px; left: 0; }
+.lc-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 6px 14px; border-radius: var(--radius-pill); font: var(--lc-button); white-space: nowrap; background: var(--raised); color: var(--text); }
+/* 32px tall to look at, 44px to touch. A tab is 36px, so it needs less. */
+.lc-button::after, .lc-icon-button::after, .lc-segment::after, .lc-tab::after { content: ""; position: absolute; top: -6px; right: 0; bottom: -6px; left: 0; }
+.lc-tab::after { top: -4px; bottom: -4px; }
 .lc-button .lc-icon { margin: -2px 0 -2px -4px; }
 .lc-button-yellow { background-color: var(--yellow); color: var(--on-yellow); }
 /* Nothing that can be pressed is blue. The old blue class is kept so that older code still works, and it draws clay. */
@@ -45,14 +46,14 @@
 .lc-button:disabled { background: var(--raised); color: var(--disabled); }
 .lc-button-quiet:disabled { background: transparent; }
 
-.lc-icon-button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: var(--radius-pill); background-color: var(--raised); color: var(--text); }
+.lc-icon-button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: var(--radius-pill); background-color: var(--raised); color: var(--text); }
 .lc-icon-button::after { left: -4px; right: -4px; }
 .lc-icon-button:not(:disabled):hover { background-color: var(--line); }
 .lc-icon-button-on, .lc-icon-button-on:not(:disabled):hover { background-color: var(--yellow); color: var(--on-yellow); }
 .lc-icon-button:disabled { color: var(--disabled); }
 
 /* Chip --------------------------------------------------------------- */
-.lc-chip { display: inline-flex; flex-direction: column; min-width: 96px; padding: 9px 12px; border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
+.lc-chip { display: inline-flex; flex-direction: column; min-width: 88px; padding: 6px 12px; border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
 .lc-chip-label { font: var(--lc-label); color: var(--text-secondary); }
 .lc-chip-value { font: var(--lc-value); }
 .lc-chip:not(:disabled):hover { background: var(--raised); }
@@ -62,10 +63,10 @@
 
 /* Segmented control and tabs ------------------------------------------ */
 .lc-segments { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--raised); }
-.lc-segment { min-height: 36px; padding: 8px 16px; border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--lc-label); text-align: center; }
+.lc-segment { position: relative; min-height: 32px; padding: 6px 14px; border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--lc-label); text-align: center; }
 .lc-segment:not(:disabled):hover { background: var(--line); }
 .lc-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.lc-tab { min-height: 44px; padding: 12px 16px; border-radius: var(--radius-md); background: transparent; color: var(--text-secondary); font: var(--lc-label); }
+.lc-tab { position: relative; min-height: 36px; padding: 8px 14px; border-radius: var(--radius-md); background: transparent; color: var(--text-secondary); font: var(--lc-label); }
 .lc-tab:not(:disabled):hover { background: var(--raised); }
 .lc-tabpanel { padding-top: var(--space-4); font: var(--lc-body); color: var(--text); }
 .lc-segment-on, .lc-segment-on:not(:disabled):hover, .lc-tab-on, .lc-tab-on:not(:disabled):hover { background: var(--clay); color: var(--on-clay); font-weight: 600; }
@@ -77,8 +78,8 @@
 
 /* Toggle ------------------------------------------------------------- */
 .lc-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: 44px; padding: 0; background: transparent; color: var(--text); font: var(--lc-body); border-radius: var(--radius-sm); }
-.lc-toggle-track { position: relative; flex: none; width: 48px; height: 28px; border-radius: var(--radius-pill); background: var(--line); }
-.lc-toggle-thumb { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--text-secondary); transition: left .16s ease; }
+.lc-toggle-track { position: relative; flex: none; width: 44px; height: 24px; border-radius: var(--radius-pill); background: var(--line); }
+.lc-toggle-thumb { position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-secondary); transition: left .16s ease; }
 .lc-toggle[aria-checked="true"] .lc-toggle-track { background: var(--yellow); }
 .lc-toggle[aria-checked="true"] .lc-toggle-thumb { left: 24px; background: var(--on-yellow); }
 .lc-toggle:disabled { color: var(--disabled); }
@@ -118,14 +119,14 @@
 /* Fields --------------------------------------------------------------- */
 .lc-field { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
 .lc-field-label { font: var(--lc-label); color: var(--text-secondary); }
-.lc-input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: var(--lc-body); }
+.lc-input { width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: var(--lc-body); }
 textarea.lc-input { min-height: 92px; resize: vertical; display: block; }
 .lc-input::placeholder { color: var(--text-secondary); opacity: 1; }
-.lc-input-bad { border: 2px solid var(--red-mark); padding: 7px 11px; }
+.lc-input-bad { border: 2px solid var(--red-mark); padding: 5px 11px; }
 .lc-input:disabled { border-color: var(--line); background: var(--raised); color: var(--disabled); opacity: 1; cursor: not-allowed; }
 .lc-select { position: relative; color: var(--text); }
 .lc-select .lc-input { appearance: none; -webkit-appearance: none; padding-right: 44px; }
-.lc-select .lc-icon { position: absolute; right: 12px; top: 12px; pointer-events: none; }
+.lc-select .lc-icon { position: absolute; right: 12px; top: 10px; pointer-events: none; }
 .lc-select-off { color: var(--disabled); }
 .lc-hint { font: var(--lc-label); color: var(--text-secondary); }
 .lc-hint-bad { display: flex; align-items: flex-start; gap: 6px; color: var(--red-mark); }
@@ -136,9 +137,9 @@ textarea.lc-input { min-height: 92px; resize: vertical; display: block; }
 .lc-card-title { margin: 0; font: var(--lc-title); color: var(--text); }
 .lc-card-note { margin: 0; font: var(--lc-secondary); color: var(--text-secondary); }
 .lc-card-body { margin-top: var(--space-3); }
-.lc-card-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.lc-card-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-2); margin-top: var(--space-4); }
 
-.lc-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 48px; padding: 11px var(--space-5); border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--lc-body); }
+.lc-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: 9px var(--space-5); border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--lc-body); }
 .lc-row-main { flex: 1; min-width: 0; }
 .lc-row-title { display: block; }
 .lc-row-detail { display: block; font: var(--lc-secondary); color: var(--text-secondary); }
@@ -167,7 +168,7 @@ button.lc-row:not(:disabled):hover { background: var(--raised); }
 .lc-banner-yellow .lc-banner-icon { padding: 3px; margin: 0 -1px; border-radius: 50%; background: var(--yellow); color: var(--on-yellow); }
 .lc-banner-main { flex: 1; min-width: 0; }
 .lc-banner-title { display: block; font-weight: 600; }
-.lc-banner-close { margin: -5px -8px -5px 0; background: transparent; color: inherit; }
+.lc-banner-close { margin: -3px -6px -4px 0; background: transparent; color: inherit; }
 .lc-banner-close:not(:disabled):hover { color: var(--text); }
 
 .lc-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--raised); color: var(--text); font: var(--lc-button); white-space: nowrap; }
@@ -188,7 +189,7 @@ button.lc-row:not(:disabled):hover { background: var(--raised); }
 .lc-dialog::backdrop { background: var(--scrim); }
 .lc-dialog-title { margin: 0; font: var(--lc-title); }
 .lc-dialog-body { margin-top: var(--space-2); }
-.lc-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-5); }
+.lc-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3) var(--space-2); margin-top: var(--space-5); }
 
 /* Charts -------------------------------------------------------------------- */
 .lc-chart { position: relative; width: 100%; color: var(--text); font: var(--lc-label); }
@@ -254,9 +255,6 @@ button.lc-row:not(:disabled):hover { background: var(--raised); }
 .lc-header-link:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
 .lc-header-link[aria-current], .lc-header-link[aria-current]:hover { background: var(--clay); color: var(--on-clay); font-weight: 600; }
 .lc-header-actions { display: flex; flex: none; align-items: center; gap: var(--space-2); }
-.lc-header-actions .lc-button { padding-top: 6px; padding-bottom: 6px; }
-.lc-header-actions .lc-icon-button { width: 32px; height: 32px; }
-.lc-header-actions .lc-button::after, .lc-header-actions .lc-icon-button::after { top: -6px; bottom: -6px; }
 @container lc-header (max-width: 600px) {
   .lc-header::before, .lc-header::after { height: 72px; }
   .lc-header-bar { gap: var(--space-2); min-height: 50px; padding-left: var(--space-3); }
@@ -278,7 +276,7 @@ button.lc-row:not(:disabled):hover { background: var(--raised); }
 .lc-spy { min-width: 0; color: var(--text); }
 .lc-spy-title { margin: 0 0 var(--space-2); font: var(--lc-label); color: var(--text-secondary); }
 .lc-spy-list { margin: 0; padding: 0; list-style: none; }
-.lc-spy-link { display: block; padding: 12px var(--space-2) 12px 13px; border-left: 3px solid var(--line); color: var(--text-secondary); font: var(--lc-label); text-decoration: none; }
+.lc-spy-link { display: block; padding: 8px var(--space-2) 8px 13px; border-left: 3px solid var(--line); color: var(--text-secondary); font: var(--lc-label); text-decoration: none; }
 .lc-spy-link:hover { color: var(--text); }
 .lc-spy-line:not([data-compact]) .lc-spy-link:focus-visible { outline-offset: -2px; border-radius: var(--radius-md); }
 .lc-spy-link[aria-current] { border-left-color: var(--clay); color: var(--text); font-weight: 600; }
@@ -291,7 +289,7 @@ button.lc-row:not(:disabled):hover { background: var(--raised); }
 /* The arc turns as one drawing: one transform for the wheel and one for each label, so scrolling moves it without drawing it again. */
 .lc-spy-arc[data-ready]:not([data-compact]) { height: min(var(--lc-arc-height, 560px), var(--lc-spy-room, 100vh)); overflow: hidden; overflow: clip; }
 .lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-link { position: absolute; left: 0; top: 0; max-width: var(--lc-arc-label); min-height: 44px; padding: 12px 14px; border: 0; border-radius: var(--radius-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform-origin: 0 50%; will-change: transform; }
+.lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-link { position: absolute; left: 0; top: 0; max-width: var(--lc-arc-label); min-height: 36px; padding: 8px 14px; border: 0; border-radius: var(--radius-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform-origin: 0 50%; will-change: transform; }
 .lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-link:hover { background: var(--raised); }
 .lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-link[aria-current] { background: var(--clay); color: var(--on-clay); }
 .lc-arc { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent); }
@@ -322,6 +320,13 @@ button.lc-row:not(:disabled):hover { background: var(--raised); }
 .lc-spy[data-compact] .lc-spy-sub { padding-left: 30px; }
 .lc-spy[data-compact] .lc-spy-link:hover { background: var(--raised); }
 .lc-spy[data-compact] .lc-spy-link[aria-current] { background: var(--clay); color: var(--on-clay); font-weight: 600; }
+
+/* Touch screens: a field can't have a larger touch area than itself, and scroll spy links sit edge to edge, so these stay 44px there. */
+@media (pointer: coarse) {
+  .lc-input { min-height: 44px; }
+  .lc-select .lc-icon { top: 12px; }
+  .lc-spy-link, .lc-spy[data-ready]:not([data-compact]) .lc-spy-link { padding-top: 12px; padding-bottom: 12px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .lc-shadow-lift { transition: none; }
