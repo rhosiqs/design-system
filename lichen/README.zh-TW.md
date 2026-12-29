@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.3.0/lichen"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="版本 1.3.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.4.0/lichen"><img src="https://img.shields.io/badge/version-v1.4.0-2680c2" alt="版本 1.4.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -78,13 +78,24 @@
 
 ## 間距與形狀
 
-間距以 4px 為格，從 `space-1` 到 `space-6`：按鈕與 chip 之間 8，卡片內的區塊之間 12，卡片內側與螢幕邊緣 16，大頁面四周 48。
+間距以 4px 為格，從 `space-1` 到 `space-6`：按鈕與 chip 之間 8，卡片內的區塊之間、換行的按鈕列之間 12，卡片內側與螢幕邊緣 16，大頁面四周 48。
 
 圓角跟著尺寸走。`radius-sm` 用於核取方塊與工具提示，`radius-md` 用於 chip、欄位與列，`radius-lg` 用於卡片與對話框，`radius-pill` 用於按鈕、狀態標籤與軌道。
 
 卡片靠 `surface` 填色與 `ground` 區分，沒有邊框，除非開啟選用的陰影，否則也沒有陰影。`shadow-float` 只給浮在頁面上的東西用：對話框、選單、工具提示。對話框後面要鋪上 `scrim`。
 
-所有可以按的東西，觸控高度至少 44px，即使看起來比較小。例外是分段控制裡的分段，高 36px，放在 44px 的軌道內。
+所有可以按的東西，觸控高度至少 44px，即使看起來比較小。
+
+| 元件 | 看起來的高度 | 觸控高度 |
+| --- | --- | --- |
+| 按鈕、圖示按鈕、浮動頂列的連結 | 32px | 44px |
+| 分段（segment） | 32px，放在 40px 的軌道內 | 44px |
+| 分頁（tab） | 36px | 44px |
+| 欄位、下拉選單 | 40px | 觸控螢幕上 44px |
+| Scroll spy 的連結 | 36px | 觸控螢幕上 44px |
+| 清單列 | 44px | 44px |
+
+兩列按鈕之間要留 `space-3`，否則觸控範圍會重疊；分頁之間留 `space-2`。
 
 ## 狀態
 
@@ -146,4 +157,4 @@
 
 ## 授權
 
-lichen 1.3.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+lichen 1.4.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

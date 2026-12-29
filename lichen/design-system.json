@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-23T15:19:56Z",
+    "at": "2026-12-29T17:47:50Z",
     "via": "Claude Duet",
-    "note": "1.3.0: optional parts, off by default: a card shadow, a floating glass header, and a scroll spy as an arc or a straight line."
+    "note": "1.4.0: smaller buttons, tabs, segments, chips, fields, list rows and toggles. Touch areas stay 44px tall."
   }
 }

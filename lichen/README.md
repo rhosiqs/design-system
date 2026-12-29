@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.3.0/lichen"><img src="https://img.shields.io/badge/version-v1.3.0-2680c2" alt="Version 1.3.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/lichen-v1.4.0/lichen"><img src="https://img.shields.io/badge/version-v1.4.0-2680c2" alt="Version 1.4.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -78,13 +78,24 @@ Chiron GoRound TC, from Google Fonts, for everything: Latin, Traditional Chinese
 
 ## Spacing and shape
 
-Spacing is a 4px grid, `space-1` to `space-6`: 8 between buttons and chips, 12 between blocks in a card, 16 inside cards and at the screen edge, 48 around large pages.
+Spacing is a 4px grid, `space-1` to `space-6`: 8 between buttons and chips, 12 between blocks in a card and between wrapped rows of buttons, 16 inside cards and at the screen edge, 48 around large pages.
 
 Corners follow size. `radius-sm` for checkboxes and tooltips, `radius-md` for chips, fields and rows, `radius-lg` for cards and dialogs, `radius-pill` for buttons, status pills and tracks.
 
 Cards sit on `ground` by their `surface` fill, with no border, and no shadow unless you turn on the optional one. `shadow-float` is only for what floats over the page: dialogs, menus, tooltips. Behind a dialog, lay `scrim`.
 
-Everything that can be pressed is at least 44px tall to touch, even where it looks smaller. The exception is a segment, which is 36px inside a 44px track.
+Everything that can be pressed is at least 44px tall to touch, even where it looks smaller.
+
+| control | height to look at | height to touch |
+| --- | --- | --- |
+| Button, icon button, link in the floating header | 32px | 44px |
+| Segment | 32px, inside a 40px track | 44px |
+| Tab | 36px | 44px |
+| Field, select | 40px | 44px on a touch screen |
+| Scroll spy link | 36px | 44px on a touch screen |
+| List row | 44px | 44px |
+
+Two rows of buttons need `space-3` between them, or their touch areas overlap. Tabs need `space-2`.
 
 ## States
 
@@ -146,4 +157,4 @@ Everything is a token: `var(--blue)`, `var(--space-4)`, `var(--radius-md)`. `tok
 
 ## License
 
-lichen 1.3.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+lichen 1.4.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

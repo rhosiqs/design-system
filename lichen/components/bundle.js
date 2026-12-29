@@ -1,5 +1,5 @@
 /* @ds-bundle: {"format":4,"namespace":"Lichen","components":[{"name":"Button"},{"name":"IconButton"},{"name":"ValueChip"},{"name":"SegmentedControl"},{"name":"Tabs"},{"name":"Toggle"},{"name":"Checkbox"},{"name":"RadioGroup"},{"name":"Slider"},{"name":"TextField"},{"name":"Select"},{"name":"Card"},{"name":"ListRow"},{"name":"Table"},{"name":"Dialog"},{"name":"Banner"},{"name":"StatusPill"},{"name":"ProgressBar"},{"name":"LineChart"},{"name":"BarChart"},{"name":"Icon"},{"name":"FloatingHeader"},{"name":"ScrollSpy"}]} */
-/* lichen 1.3.0 | MIT | Copyright (c) 2026 Rhosiqs. Needs tokens.css and bundle.css. The components need window.React and window.ReactDOM (18); Lichen.spy() does not. */
+/* lichen 1.4.0 | MIT | Copyright (c) 2026 Rhosiqs. Needs tokens.css and bundle.css. The components need window.React and window.ReactDOM (18); Lichen.spy() does not. */
 /* Scroll spy (optional). Works without React: Lichen.spy(document.querySelector('.lc-spy')).
    It marks the link of the section being read, and turns the arc. It does nothing until it is called. */
 (function () {
