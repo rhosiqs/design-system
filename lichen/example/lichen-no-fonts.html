@@ -143,7 +143,7 @@
 .lc-button:disabled { background: var(--raised); color: var(--disabled); }
 .lc-button-quiet:disabled { background: transparent; }
 
-.lc-icon-button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: var(--radius-pill); background-color: var(--raised); color: var(--text); }
+.lc-icon-button { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: var(--radius-pill); background-color: var(--raised); color: var(--text); }
 .lc-icon-button::after { left: -4px; right: -4px; }
 .lc-icon-button:not(:disabled):hover { background-color: var(--line); }
 .lc-icon-button-on, .lc-icon-button-on:not(:disabled):hover { background-color: var(--yellow); color: var(--on-yellow); }
@@ -518,6 +518,11 @@ a { color: inherit; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 48px; margin-top: var(--space-6); padding: var(--space-2) 0; border-top: 1px solid var(--line); font: var(--lc-label); color: var(--text-secondary); }
 
 .foot a { flex: none; }
+
+/* A phone's header leaves a link out rather than cut one in half: this page's own from 372 wide down, the samples a little earlier because their box is narrower. */
+@container lc-header (max-width: 372px) { .lc-header-link:nth-child(3) { display: none; } }
+@container lc-header (max-width: 388px) { .view .lc-header-link:nth-child(3) { display: none; } }
+@container lc-header (max-width: 332px) { .view .lc-header-link:nth-child(2) { display: none; } }
 
 @media (max-width: 1023px) { .page { grid-template-columns: 200px minmax(0, 1fr); gap: 32px; } }
 @media (max-width: 767px) {
