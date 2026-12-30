@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.0.0/loam"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="版本 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.0.1/loam"><img src="https://img.shields.io/badge/version-v1.0.1-2680c2" alt="版本 1.0.1"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -57,10 +57,10 @@
 | `text` | #1A1B21 | #E8E9ED | 文字與圖示 |
 | `text-secondary` | #484A51 | #BCBDC3 | 說明與補充資訊，字重 500 |
 | `action` | #035A67 | #5EC3CE | 唯一的主要按鈕，上面放 `on-action` |
-| `link` | #035A67 | #76CED8 | 連結、文字按鈕、焦點外圈 |
+| `link` | #035A67 | #76CED8 | 連結、文字按鈕、進度條、焦點外圈 |
 | `picked` | #F1C759 | #F0C967 | 選取的小東西，上面放 `on-picked` |
 | `picked-tint` | #F7E4A9 | #4C3C14 | 選取的列與導覽項目 |
-| `mark` | #A57710 | #E1B856 | 打勾、開關、進度、分頁（tab）底下的標記 |
+| `mark` | #A57710 | #E1B856 | 打勾、開關、完成的步驟、分頁（tab）底下的標記 |
 | `tag` | #E8BFA8 | #6F4939 | 數量與標籤，絕不能按 |
 | `saved` | #1B7730 | #7ADE8B | 小圖示，一定配文字 |
 | `careful` | #BF6506 | #F5AC69 | 小圖示，一定配文字 |
@@ -97,4 +97,4 @@ loam 參考六套公開的規範：Apple Human Interface Guidelines、Google Mat
 
 ## 授權
 
-loam 1.0.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Google Sans Flex 與 Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+loam 1.0.1 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Google Sans Flex 與 Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

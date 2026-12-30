@@ -97,7 +97,7 @@ How far something is, when that can be known.
 
 - 8 high, the label above, the figures below.
 - 8 high, or 4 in cards and rows. Round ends. *(Carbon)*
-- The part done has the main action’s color, the rest is gray. *(Own choice)*
+- The part done has the link color, the rest is gray. *(Own choice)*
 - The label above doesn’t change while it runs. The figures below do. *(Carbon)*
 - At least 48 long. *(Carbon)*
 
@@ -240,6 +240,4 @@ Stands where content will be. Says what belongs here and how to start.
 ### Do and don’t
 
 - **Do:** “No lots yet”, one sentence, “Add lot”. What belongs here, and the first step.
-- **No lots yet:** Add the first one, and its counts will show here.
 - **Don’t:** “No data”. A dead end.
-- **No data**

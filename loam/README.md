@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.0.0/loam"><img src="https://img.shields.io/badge/version-v1.0.0-2680c2" alt="Version 1.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.0.1/loam"><img src="https://img.shields.io/badge/version-v1.0.1-2680c2" alt="Version 1.0.1"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -57,10 +57,10 @@ The page in `example/` is only an example: one way to build loam, with HTML, CSS
 | `text` | #1A1B21 | #E8E9ED | Text and icons |
 | `text-secondary` | #484A51 | #BCBDC3 | Help lines and facts, at weight 500 |
 | `action` | #035A67 | #5EC3CE | The one main button, under `on-action` |
-| `link` | #035A67 | #76CED8 | Links, text buttons, the focus ring |
+| `link` | #035A67 | #76CED8 | Links, text buttons, progress bars, the focus ring |
 | `picked` | #F1C759 | #F0C967 | Small things that are picked, under `on-picked` |
 | `picked-tint` | #F7E4A9 | #4C3C14 | Rows and places that are picked |
-| `mark` | #A57710 | #E1B856 | Ticks, switches, progress, the bar under a tab |
+| `mark` | #A57710 | #E1B856 | Ticks, switches, steps that are done, the bar under a tab |
 | `tag` | #E8BFA8 | #6F4939 | Counts and tags, never pressable |
 | `saved` | #1B7730 | #7ADE8B | A small sign, with a word |
 | `careful` | #BF6506 | #F5AC69 | A small sign, with a word |
@@ -97,4 +97,4 @@ loam leans on six public guidelines: Apple Human Interface Guidelines, Google Ma
 
 ## License
 
-loam 1.0.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Google Sans Flex and Chiron GoRound TC are separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+loam 1.0.1 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Google Sans Flex and Chiron GoRound TC are separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

@@ -20,7 +20,7 @@ Any number from a list, or one yes. Nothing happens until the form is saved.
 - A box of 20 with corners of 5, 8 to its label, 12 between rows. *(Own choice)*
 - The label stands at the right, and pressing it ticks the box. *(Carbon)*
 - One under the other, never in several columns to read across. *(Carbon)*
-- The ticked box takes the picked color, and the tick is the second sign. *(Own choice)*
+- The ticked box takes the mark color, and the tick is the second sign. *(Own choice)*
 
 ### States
 
@@ -105,7 +105,7 @@ Turns one thing on or off, at once. If it waits for Save, use a checkbox.
 
 - 42 by 26 with a 20 knob.
 - 42 by 26 with a round knob of 20. The only pill shape in the system. *(Own choice)*
-- On is the picked color with the knob at the right, off is gray with the knob at the left: place and color. *(Own choice)*
+- On is the mark color with the knob at the right, off is gray with the knob at the left: place and color. *(Own choice)*
 - The label is the thing itself: “Weekly count”, not “Turn on the weekly count”. *(Carbon, Fluent)*
 - Pressing the label or the row works too. *(Fluent)*
 
