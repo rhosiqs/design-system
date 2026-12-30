@@ -1,0 +1,11 @@
+{
+  "title": "loam",
+  "author": "Rhosiqs",
+  "license": "MIT",
+  "tokens": "tokens.json",
+  "docs": {
+    "readme": "README.md",
+    "rules": "rules/README.md"
+  },
+  "example": "example/loam-no-fonts.html"
+}

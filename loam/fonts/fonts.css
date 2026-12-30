@@ -1,0 +1,15 @@
+/* The two typefaces of loam, for pages that keep their fonts with them. SIL Open Font License 1.1, see the OFL files beside this one. */
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("GoogleSansFlex-round.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chiron GoRound TC";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("ChironGoRoundTC-common.woff2") format("woff2");
+}
