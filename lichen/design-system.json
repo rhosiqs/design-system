@@ -1,34 +1,12 @@
 {
-  "v": 3,
-  "layout": "files",
-  "createdOnFiles": {
-    "v": 1,
-    "at": "2026-12-23T08:57:57Z"
-  },
   "title": "lichen",
-  "namespace": "Lichen",
-  "libraries": [
-    {
-      "name": "react",
-      "version": "18"
-    },
-    {
-      "name": "react-dom",
-      "version": "18"
-    }
-  ],
-  "sections": {},
-  "groups": [],
-  "assetGroups": {},
-  "blobs": {},
+  "author": "Rhosiqs",
+  "license": "MIT",
+  "tokens": "tokens.json",
   "docs": {
-    "readme": "project/README.md",
-    "sections": []
+    "readme": "README.md",
+    "rules": "rules/README.md"
   },
-  "lastChange": {
-    "by": "Rhosiqs",
-    "at": "2026-12-29T17:47:50Z",
-    "via": "Claude Duet",
-    "note": "1.4.0: smaller buttons, tabs, segments, chips, fields, list rows and toggles. Touch areas stay 44px tall."
-  }
+  "icons": "icons",
+  "example": "example/lichen-no-fonts.html"
 }
