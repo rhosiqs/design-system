@@ -59,8 +59,8 @@ Four or more places, or places inside places, down the left side.
 
 ### Parts and sizes
 
-- 36 high in a 240 column.
-- 240 wide, rows of 36, 44 on touch, 4 between. *(Fluent: 260. Ours is a little narrower)*
+- 36 high in a column of 220 to 248.
+- 220 to 248 wide, see [Page layout](page-layout.md). Rows of 36, 44 on touch, 4 between. *(Fluent: 260. Ours is a little narrower)*
 - The open place has the tint, a full-height bar and bold text. *(Own choice, with Atlassian’s second sign)*
 - A sign for every place of the first level, or for none. Places inside a group are set in to the same line as the words. *(Fluent)*
 - A count stands at the right end, only when it helps to choose. *(Own choice)*
