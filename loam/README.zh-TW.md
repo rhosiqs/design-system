@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.0.1/loam"><img src="https://img.shields.io/badge/version-v1.0.1-2680c2" alt="版本 1.0.1"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.1.0/loam"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -42,7 +42,7 @@
 - **一種顏色只做一件事。** 石油綠是主要動作，蜂蜜黃是選取的東西，陶土色是數量與種類。綠、琥珀與紅只代表已儲存、要小心與失敗。
 - **絕不只靠顏色。** 選取的東西同時是粗體，再加上打勾或一條標記。狀態有自己形狀的圖示，也有文字。
 - **高度有意義。** 能按的東西凸起，裝東西的地方凹下，打開的東西浮起。共六層，每層各有用途。
-- **玻璃只給控制元件。** 頂列與選單會透出底下的頁面。需要久讀的文字絕不放在玻璃上。
+- **玻璃只給控制元件。** 頂列與選單會透出底下的頁面。需要久讀的文字絕不放在玻璃上。頂列後面有一條模糊帶，遮住從它周圍捲過的內容。
 - **畫得低，但好按。** 按鈕高 32px，欄位高 36px，觸控範圍都是 44px。
 - **所有東西都讀得清楚。** 沒有任何文字小於 15px，對比至少 4.5:1。
 
@@ -97,4 +97,4 @@ loam 參考六套公開的規範：Apple Human Interface Guidelines、Google Mat
 
 ## 授權
 
-loam 1.0.1 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Google Sans Flex 與 Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+loam 1.1.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Google Sans Flex 與 Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

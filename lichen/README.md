@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.0.0/lichen"><img src="https://img.shields.io/badge/version-v2.0.0-2680c2" alt="Version 2.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.1.0/lichen"><img src="https://img.shields.io/badge/version-v2.1.0-2680c2" alt="Version 2.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -119,4 +119,4 @@ The example has been checked by calculation and with a simulated browser. Blur, 
 
 ## License
 
-lichen 2.0.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+lichen 2.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

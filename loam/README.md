@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.0.1/loam"><img src="https://img.shields.io/badge/version-v1.0.1-2680c2" alt="Version 1.0.1"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.1.0/loam"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -42,7 +42,7 @@ The page in `example/` is only an example: one way to build loam, with HTML, CSS
 - **Each color has one job.** Petrol is the main action, honey is what is picked, clay is how many and what kind. Green, amber and red only mean saved, careful and failed.
 - **Never by color alone.** What is picked is also bold, with a tick or a bar. A state has a sign with its own shape, and a word.
 - **Height means something.** What can be pressed stands out, what holds something is set in, what opens floats. Six levels, each with its job.
-- **Glass only for controls.** Bars and menus let the page shine through. Text that is read for long never stands on glass.
+- **Glass only for controls.** Bars and menus let the page shine through. Text that is read for long never stands on glass. A blurred band behind the top bar hides what passes around it.
 - **Drawn low, easy to touch.** Buttons are 32px high and fields 36px, and all of them react to 44px.
 - **Everything can be read.** No text is smaller than 15px, and all of it has a contrast of at least 4.5:1.
 
@@ -97,4 +97,4 @@ loam leans on six public guidelines: Apple Human Interface Guidelines, Google Ma
 
 ## License
 
-loam 1.0.1 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Google Sans Flex and Chiron GoRound TC are separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+loam 1.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Google Sans Flex and Chiron GoRound TC are separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

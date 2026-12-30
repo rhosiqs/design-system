@@ -109,6 +109,8 @@ Things arrive fast and slow down: `cubic-bezier(.2,.8,.2,1)`. Closing is quicker
 
 Lines on a grid of 24: 1.9 thick, round ends, no fill, in the color of the text beside them, drawn at 18, or 16 in tight rows. An icon without a word has a name that shows on hover and on focus and is read aloud. No emoji.
 
+**Other services.** A link to another service, such as GitHub, carries that service’s own mark. Take it from the service’s official file and don’t redraw or change it. It only takes the text color, where the service allows that, and the size of the icons beside it. Never use a stand-in, such as a branch for GitHub. If the official mark isn’t at hand, write the name in words.
+
 ## Words
 
 Short, literal, in sentence case. Buttons start with a verb: “Add lot”, “Keep it”. Errors say how to fix it: “Enter −30 to 10.” No exclamation marks.

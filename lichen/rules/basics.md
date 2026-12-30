@@ -147,7 +147,7 @@ One movement: the thumb of a toggle slides over in 160 ms. The [optional parts](
 
 ## Icons
 
-Line icons on a grid of 24: stroke 1.75, round ends, no fill, in the color of the text beside them. No emoji and no filled icons. An icon with no word next to it needs a name for screen readers. The set and its rules are under [Icon](showing-content.md#icon).
+Line icons on a grid of 24: stroke 1.75, round ends, no fill, in the color of the text beside them. No emoji and no filled icons, except the marks of other services: a link to one carries its own official mark, unchanged. An icon with no word next to it needs a name for screen readers. The set and its rules are under [Icon](showing-content.md#icon).
 
 ## Words
 

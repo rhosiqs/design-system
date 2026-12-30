@@ -20,6 +20,7 @@ Margins, columns and distances, and where they fold. All sizes are px. The short
 ## The top
 
 - The top bar is 44 high and floats 8 from the top edge. Its controls are 32 high, with 6 clear above and below.
+- A blurred band of 72 lies behind the bar, as wide as the window. See [The band behind the top bar](depth-and-glass.md#the-band-behind-the-top-bar).
 - At least 44 stay clear between the bar and the first line of text, also after a jump to a title. So a jump stops 96 below the top edge: 8, the bar, 44.
 - The side list starts level with that first line.
 

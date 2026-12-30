@@ -36,6 +36,27 @@ A tint of the surface over a blurred, calmed picture of what lies below.
 
 In the worst case, over pure white, pure black or a bright color, text on clear glass keeps 5.4:1 in Light and 5.8:1 in Dark, and the red of Delete on dense glass 4.7:1 and 5.0:1. These are calculated from the values above.
 
+## The band behind the top bar
+
+The top bar floats, so the page also passes above it, beside it and right below it. A blurred band behind the bar puts what passes there out of focus.
+
+| part | value |
+| --- | --- |
+| Height | 72 from the top edge of the window: the gap of 8, the bar of 44, and 20 below it |
+| Width | The whole window, with its margins |
+| Blur | 20 |
+| Tint | 40% of the ground, over the blurred picture |
+| Strength | Full down to the bar’s lower edge, then fading evenly to nothing over the last 20 |
+
+- The band is not glass. It has no light edge and no shadow, and nothing but the bar stands on it. So the bar’s clear glass may lie over it. *(Own choice)*
+- It lets every press through. Only the bar reacts. *(Own choice)*
+- At the top of a page nobody sees it, because the first line starts at 96. The text of anything else that stays in view starts at 72 or lower. *(Own choice)*
+- On phones it is the same, and it leaves and returns together with the bar. *(Own choice)*
+- If the device asks for less transparency, or can’t blur, the band is the plain ground with the same fade. *(Own choice)*
+- Any other bar that floats with a gap gets the same band, from the edge of the window to 20 past the bar. The bottom bar reaches the edges, so it needs none. *(Own choice)*
+
+The ready values are `band-tint`, `band-filter`, `header-band` and `header-band-fade`.
+
 ## Rules
 
 - Glass is for controls that lie over content. Not for cards, forms, tables, dialogs or text that is read for long. *(Apple: glass for controls, not for content)*

@@ -96,7 +96,8 @@ The files are in [`icons/`](../icons), one SVG each. They are part of lichen and
 
 - Drawn at 20 beside text and in buttons, 18 inside a status pill or a checkbox, 22 in a banner.
 - The three dots of `more` are drawn with a stroke of 3.
-- For an icon that isn't here, draw it to the same grid and stroke.
+- For an icon that isn't here, draw it to the same grid and stroke. The mark of another service is never drawn.
+- **Other services:** a link to one, such as GitHub, carries that service's own mark. Take it from the service's official file and don't redraw or change it. It only takes the text color, where the service allows that, and the size of the icons beside it. Never use a stand-in, such as a branch for GitHub. If the official mark isn't at hand, write the name in words.
 
 ### How it behaves
 
@@ -106,4 +107,4 @@ The files are in [`icons/`](../icons), one SVG each. They are part of lichen and
 ### Do and don't
 
 - **Do:** a check beside “Saved”.
-- **Don't:** emoji, filled icons, or icons from another set beside these.
+- **Don't:** emoji, filled icons, or icons from another set beside these. Only the marks of other services are an exception.
