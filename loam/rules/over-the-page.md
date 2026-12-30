@@ -43,11 +43,7 @@ Stops everything for one decision or one short task. Use it rarely.
 
 - **Do:** “Discard the draft?” with “Keep editing” and “Discard”. Each button makes sense without the text.
 
-### Discard the draft?
-
 - **Don’t:** “Are you sure?” with “No” and “Yes”. Nobody can tell what Yes will do.
-
-### Are you sure?
 
 ## Side panel
 

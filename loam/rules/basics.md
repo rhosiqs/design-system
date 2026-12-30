@@ -15,17 +15,17 @@ Three hues with one job each: petrol for the main action, honey for what is pick
 | `sunken` | #E0E2E8 | #303136 | 13.3 · 10.7 | Neutral buttons, idle chips, tracks, code. |
 | `sunken-on-float` | #E0E2E8 | #3F4146 | 13.3 · 8.4 | The same neutral button when it stands on float. |
 | `line` | #D1D3DA | #38393D |  | Dividers and gridlines. |
-| `outline` | #7B7D83 | #7F8085 | 4.0 · 4.3 | The edge of fields, checkboxes and radios, and nothing else. |
+| `outline` | #7B7D83 | #7F8085 | 4.0 · 4.3 | The edge of fields, checkboxes and radios, a switch that is off, a sheet’s handle, the ring around today and the open points of the arc, and nothing else. |
 | `text` | #1A1B21 | #E8E9ED | 16.9 · 14.0 | Text and icons, also on tag and picked-tint. |
 | `text-secondary` | #484A51 | #BCBDC3 | 8.7 · 9.1 | Help lines and facts beside the main one, at weight 500. |
 | `disabled` | #707176 | #88898D | 4.8 · 4.9 | Controls that can’t be used now. |
 | `action` | #035A67 | #5EC3CE | 7.9 · 8.7 | The one main button of a group. |
 | `on-action` | #FFFFFF | #0A191A |  | Text on action. |
-| `link` | #035A67 | #76CED8 | 7.8 · 9.4 | Links, text buttons and the focus ring. |
+| `link` | #035A67 | #76CED8 | 7.8 · 9.4 | Links, text buttons, progress bars and the focus ring. |
 | `picked` | #F1C759 | #F0C967 | 10.7 · 11.2 | Small things that are picked: a chip, a segment, a day. |
 | `on-picked` | #1A1B21 | #16181F |  | Text on picked. |
 | `picked-tint` | #F7E4A9 | #4C3C14 | 13.6 · 8.8 | Wide things that are picked: a row, a menu line, a place. |
-| `mark` | #A57710 | #E1B856 | 4.0 · 9.4 | Ticks, switches, progress, the bar under a tab. |
+| `mark` | #A57710 | #E1B856 | 4.0 · 9.4 | Ticks, switches, steps that are done, the bar under a tab. |
 | `on-mark` | #FFFFFF | #16181F |  | A sign on mark, saved or careful. |
 | `tag` | #E8BFA8 | #6F4939 | 10.2 · 6.4 | How many, and what kind. Never pressable. |
 | `saved` | #1B7730 | #7ADE8B | 5.6 · 10.7 | A small sign for what is saved, always with a word. |

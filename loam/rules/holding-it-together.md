@@ -82,11 +82,7 @@ The title of a page or a part, with one line of help and its actions.
 
 - **Do:** “Seed lots”, “128 in store, counted on Friday”, “Add lot”, “Export”. What it is, how much, what to do.
 
-### Seed lots
-
 - **Don’t:** “Welcome to your seed lots overview”. “Seed lots” says the same.
-
-### Welcome to your seed lots overview
 
 ## Divider
 

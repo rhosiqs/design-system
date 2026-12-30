@@ -59,8 +59,8 @@ Four or more places, or places inside places, down the left side.
 
 ### Parts and sizes
 
-- 36 high in a 240 column.
-- 240 wide, rows of 36, 44 on touch, 4 between. *(Fluent: 260. Ours is a little narrower)*
+- 36 high in a column of 220 to 248.
+- 220 to 248 wide, see [Page layout](page-layout.md). Rows of 36, 44 on touch, 4 between. *(Fluent: 260. Ours is a little narrower)*
 - The open place has the tint, a full-height bar and bold text. *(Own choice, with Atlassian’s second sign)*
 - A sign for every place of the first level, or for none. Places inside a group are set in to the same line as the words. *(Fluent)*
 - A count stands at the right end, only when it helps to choose. *(Own choice)*
@@ -149,7 +149,7 @@ Switches between sibling parts of one page. One is always open.
 
 - 40 high, 12 at each side, 4 between tabs, a bar 3 thick under the open one.
 - Each tab is as wide as its word. 40 high, 44 to touch. *(Carbon: 40 as the usual height)*
-- The open tab gets the picked color as a bar, bold text and full contrast: three signs, not only color. *(Material: bar and color. Atlassian: a second sign)*
+- The open tab gets a bar in the mark color, bold text and full contrast: three signs, not only color. *(Material: bar and color. Atlassian: a second sign)*
 - One or two nouns, all built the same way: Details, Counts, History. *(Apple, Fluent, Atlassian)*
 - What belongs to every tab stays above the row. *(Atlassian)*
 
@@ -193,7 +193,7 @@ The titles of a long page, with the one being read marked.
 ### Parts and sizes
 
 - A thin line, rows of 30, the mark on the line.
-- A line of 2 with a mark of 4 in the picked color, rows of 30. *(Own choice)*
+- A line of 2 with a mark of 4 in the mark color, rows of 30. *(Own choice)*
 - Two levels at most, the second set in by 16. *(Own choice)*
 - The line is 220 wide and stands beside the text. The arc needs 260, and suits 4 to 20 titles of one to three words. *(Own choice)*
 - For pages with four titles or more. *(Own choice)*

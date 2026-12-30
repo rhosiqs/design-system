@@ -42,11 +42,7 @@ Six sizes and three weights for everything that is read.
 
 - **Do:** A title of 19 at 600 over text of 16 at 400. Two sizes and two weights do it.
 
-### Cold treatment
-
 - **Don’t:** A title smaller and paler than the text below it. The title is quieter than its text.
-
-### Cold treatment
 
 ## Card
 
@@ -90,7 +86,6 @@ One thing with what belongs to it, set apart from the page.
 ### Do and don’t
 
 - **Do:** A name, two facts, one button. One thing, one card.
-- **Barley 2026-B:** Shelf A, 3,250 seeds.
 - **Don’t:** A card with two cards in it. Boxes in boxes. Nothing stands out.
 
 ## List
@@ -393,7 +388,7 @@ Shows a course, a comparison or a share faster than the figures could.
 
 ### Kinds, and when to use each
 
-- **Lines:** Something over time. Up to four lines.
+- **Lines:** Something over time. Up to three lines.
 - **Bars:** Things compared. Always from zero, sorted by size unless they have an order.
 - **Shares:** One bar cut into parts, instead of a pie.
 
