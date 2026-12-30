@@ -1,0 +1,1732 @@
+<!doctype html>
+<!-- An example of lichen 2.0.0, © 2026 Rhosiqs, MIT License. It is one way to build it. The rules are in ../rules. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>lichen, a general-purpose interface system</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every element of lichen on one page, in Dark and Light, ready to try.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..600&amp;display=swap">
+<style>
+/* lichen — generated from tokens.json */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121213;
+  --surface: #1c1c1e;
+  --raised: #27272a;
+  --line: #353538;
+  --outline: #7c7973;
+  --text: #edebe7;
+  --text-secondary: #c4c0b8;
+  --disabled: #928f88;
+  --yellow: #eab53b;
+  --on-yellow: #1c1b19;
+  --gold: #ad8320;
+  --yellow-mark: var(--yellow);
+  --clay: #8f6547;
+  --on-clay: #ffffff;
+  --blue: #4a6b9b;
+  --green: #567246;
+  --red: #c35335;
+  --on-red: #ffffff;
+  --blue-mark: #88ade0;
+  --green-mark: #98be84;
+  --red-mark: #f08e74;
+  --focus: var(--yellow);
+  --veil: #0000002e;
+  --scrim: #000000a6;
+  --overlay: #121213d9;
+  --on-overlay: #edebe7;
+  --glass: #1c1c1eb3;
+  --glass-strong: #1c1c1ed9;
+  --shadow-float: 0 12px 40px #00000099;
+  --shadow-low: inset 0 1px 0 #ffffff1a, 0 2px 4px #00000059, 0 10px 28px #00000073;
+  --shadow-lift: inset 0 1px 0 #ffffff2e, 0 4px 8px #00000059, 0 18px 40px #0000008c;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f3f1ed;
+  --surface: #ffffff;
+  --raised: #e7e4de;
+  --line: #d2cec6;
+  --outline: #7f7b74;
+  --text: #1c1b19;
+  --text-secondary: #45423d;
+  --disabled: #66635d;
+  --yellow: #eab53b;
+  --on-yellow: #1c1b19;
+  --gold: #ba7c03;
+  --yellow-mark: var(--gold);
+  --clay: #7a5234;
+  --on-clay: #ffffff;
+  --blue: #bbd3f6;
+  --green: #c7e1b9;
+  --red: #ffcbc4;
+  --on-red: #1c1b19;
+  --blue-mark: #4a6b9b;
+  --green-mark: #516c40;
+  --red-mark: #bf2524;
+  --focus: var(--text);
+  --veil: #0000000f;
+  --scrim: #1c1b1966;
+  --overlay: #121213d9;
+  --on-overlay: #edebe7;
+  --glass: #ffffff4d;
+  --glass-strong: #ffffffa6;
+  --shadow-float: 0 12px 40px #1c1b1933;
+  --shadow-low: 0 1px 3px #1c1b191f, 0 8px 24px #1c1b1924;
+  --shadow-lift: 0 2px 5px #1c1b1924, 0 16px 36px #1c1b1933;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --font-sans: "Chiron GoRound TC", system-ui, sans-serif;
+}
+.display { font-family: var(--font-sans); font-size: 28px; line-height: 35px; font-weight: 600; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 25px; font-weight: 400; }
+.secondary { font-family: var(--font-sans); font-size: 16px; line-height: 25px; font-weight: 500; }
+.label { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; }
+.button { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.value { font-family: var(--font-sans); font-size: 21px; line-height: 27px; font-weight: 600; }
+
+/* The elements. Every color, corner and gap is a token. */
+
+:root {
+  --lc-display: 600 28px/35px var(--font-sans);
+  --lc-title: 600 20px/30px var(--font-sans);
+  --lc-body: 400 16px/25px var(--font-sans);
+  --lc-secondary: 500 16px/25px var(--font-sans);
+  --lc-label: 500 15px/20px var(--font-sans);
+  --lc-button: 600 15px/20px var(--font-sans);
+  --lc-value: 600 21px/27px var(--font-sans);
+}
+
+[class^="lc-"], [class*=" lc-"] { box-sizing: border-box; }
+:where(button[class*="lc-"]) { margin: 0; border: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+:where(button[class*="lc-"]):disabled { cursor: not-allowed; }
+
+/* Focus: keyboard only, 2px, clear of the control by 2px. */
+[class*="lc-"]:focus { outline: none; }
+[class*="lc-"]:focus-visible,
+.lc-check-input:focus-visible + .lc-check-box,
+.lc-slider-input:focus-visible ~ .lc-slider-thumb { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.lc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lc-icon { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Button ------------------------------------------------------------- */
+.lc-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: 6px 14px; border-radius: var(--radius-pill); font: var(--lc-button); white-space: nowrap; background: var(--raised); color: var(--text); }
+/* 32px tall to look at, 44px to touch. A tab is 36px, so it needs less. */
+.lc-button::after, .lc-icon-button::after, .lc-segment::after, .lc-tab::after { content: ""; position: absolute; top: -6px; right: 0; bottom: -6px; left: 0; }
+.lc-tab::after { top: -4px; bottom: -4px; }
+.lc-button .lc-icon { margin: -2px 0 -2px -4px; }
+.lc-button-yellow { background-color: var(--yellow); color: var(--on-yellow); }
+.lc-button-clay { background-color: var(--clay); color: var(--on-clay); }
+.lc-button-green { background-color: var(--green); }
+.lc-button-red { background-color: var(--red); color: var(--on-red); }
+.lc-button-quiet { background-color: transparent; }
+.lc-button:not(:disabled):hover { background-color: var(--line); }
+.lc-button-yellow:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--yellow); }
+.lc-button-clay:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--clay); }
+.lc-button-green:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--green); }
+.lc-button-red:not(:disabled):hover { background: linear-gradient(var(--veil), var(--veil)) var(--red); }
+.lc-button:disabled { background: var(--raised); color: var(--disabled); }
+.lc-button-quiet:disabled { background: transparent; }
+
+.lc-icon-button { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: var(--radius-pill); background-color: var(--raised); color: var(--text); }
+.lc-icon-button::after { left: -4px; right: -4px; }
+.lc-icon-button:not(:disabled):hover { background-color: var(--line); }
+.lc-icon-button-on, .lc-icon-button-on:not(:disabled):hover { background-color: var(--yellow); color: var(--on-yellow); }
+.lc-icon-button:disabled { color: var(--disabled); }
+
+/* Chip --------------------------------------------------------------- */
+.lc-chip { display: inline-flex; flex-direction: column; min-width: 88px; padding: 6px 12px; border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
+.lc-chip-label { font: var(--lc-label); color: var(--text-secondary); }
+.lc-chip-value { font: var(--lc-value); }
+.lc-chip:not(:disabled):hover { background: var(--raised); }
+.lc-chip-on, .lc-chip-on:not(:disabled):hover { background: var(--clay); color: var(--on-clay); }
+.lc-chip-on .lc-chip-label { color: var(--on-clay); font-weight: 600; }
+.lc-chip:disabled, .lc-chip:disabled .lc-chip-label { color: var(--disabled); }
+
+/* Segmented control and tabs ------------------------------------------ */
+.lc-segments { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--raised); }
+.lc-segment { position: relative; min-height: 32px; padding: 6px 14px; border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--lc-label); text-align: center; }
+.lc-segment:not(:disabled):hover { background: var(--line); }
+.lc-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.lc-tab { position: relative; min-height: 36px; padding: 8px 14px; border-radius: var(--radius-md); background: transparent; color: var(--text-secondary); font: var(--lc-label); }
+.lc-tab:not(:disabled):hover { background: var(--raised); }
+.lc-tabpanel { padding-top: var(--space-4); font: var(--lc-body); color: var(--text); }
+.lc-segment-on, .lc-segment-on:not(:disabled):hover, .lc-tab-on, .lc-tab-on:not(:disabled):hover { background: var(--clay); color: var(--on-clay); font-weight: 600; }
+.lc-segment:disabled, .lc-tab:disabled { color: var(--disabled); }
+/* Reserve the width of the 600 label, so nothing shifts when it is selected. */
+.lc-hold { display: inline-grid; justify-items: center; }
+.lc-hold > * { grid-area: 1 / 1; }
+.lc-hold-ghost { visibility: hidden; font-weight: 600; }
+
+/* Toggle ------------------------------------------------------------- */
+.lc-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: 44px; padding: 0; background: transparent; color: var(--text); font: var(--lc-body); border-radius: var(--radius-sm); }
+.lc-toggle-track { position: relative; flex: none; width: 44px; height: 24px; border-radius: var(--radius-pill); background: var(--line); }
+.lc-toggle-thumb { position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-secondary); transition: left .16s ease; }
+.lc-toggle[aria-checked="true"] .lc-toggle-track { background: var(--yellow); }
+.lc-toggle[aria-checked="true"] .lc-toggle-thumb { left: 24px; background: var(--on-yellow); }
+.lc-toggle:disabled { color: var(--disabled); }
+.lc-toggle:disabled .lc-toggle-track { background: var(--raised); }
+.lc-toggle:disabled .lc-toggle-thumb { background: var(--disabled); }
+
+/* Checkbox and radio --------------------------------------------------- */
+.lc-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.lc-legend { padding: 0; margin: 0 0 4px; font: var(--lc-label); color: var(--text-secondary); }
+.lc-check { position: relative; display: flex; align-items: flex-start; gap: var(--space-3); min-height: 44px; padding: 9px 0; font: var(--lc-body); color: var(--text); cursor: pointer; }
+.lc-check-input { position: absolute; top: 0; left: -10px; width: 44px; height: 44px; margin: 0; opacity: 0; cursor: pointer; }
+.lc-check-box { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid var(--outline); border-radius: var(--radius-sm); color: transparent; background: var(--surface); }
+.lc-check-round { border-radius: 50%; }
+.lc-check-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.lc-check-input:checked + .lc-check-box { border-color: var(--yellow); background: var(--yellow); color: var(--on-yellow); }
+.lc-check-input:disabled + .lc-check-box { border-color: var(--line); background: var(--raised); }
+.lc-check-input:checked:disabled + .lc-check-box { color: var(--disabled); }
+.lc-check-off { color: var(--disabled); cursor: not-allowed; }
+
+/* Slider --------------------------------------------------------------- */
+.lc-slider { width: 100%; }
+.lc-slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.lc-slider-name { font: var(--lc-label); color: var(--text-secondary); }
+.lc-slider-value { font: var(--lc-value); color: var(--text); }
+.lc-slider-bar { position: relative; height: 44px; }
+.lc-slider-track { position: absolute; left: 0; right: 0; top: 19px; height: 6px; border-radius: var(--radius-pill); background: var(--line); }
+.lc-slider-fill { position: absolute; top: 19px; height: 6px; border-radius: var(--radius-pill); background: var(--yellow-mark); }
+.lc-slider-zero { position: absolute; top: 14px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: var(--text-secondary); }
+.lc-slider-thumb { position: absolute; top: 10px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--text); }
+.lc-slider-input { position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: pointer; }
+.lc-slider-input::-webkit-slider-thumb { width: 24px; height: 44px; }
+.lc-slider-input::-moz-range-thumb { width: 24px; height: 44px; }
+.lc-slider-off .lc-slider-name, .lc-slider-off .lc-slider-value { color: var(--disabled); }
+.lc-slider-off .lc-slider-fill, .lc-slider-off .lc-slider-thumb { background: var(--disabled); }
+.lc-slider-off .lc-slider-input { cursor: not-allowed; }
+
+/* Fields --------------------------------------------------------------- */
+.lc-field { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+.lc-field-label { font: var(--lc-label); color: var(--text-secondary); }
+.lc-input { width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid var(--outline); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: var(--lc-body); }
+textarea.lc-input { min-height: 92px; resize: vertical; display: block; }
+.lc-input::placeholder { color: var(--text-secondary); opacity: 1; }
+.lc-input-bad { border: 2px solid var(--red-mark); padding: 5px 11px; }
+.lc-input:disabled { border-color: var(--line); background: var(--raised); color: var(--disabled); opacity: 1; cursor: not-allowed; }
+.lc-select { position: relative; color: var(--text); }
+.lc-select .lc-input { appearance: none; -webkit-appearance: none; padding-right: 44px; }
+.lc-select .lc-icon { position: absolute; right: 12px; top: 10px; pointer-events: none; }
+.lc-select-off { color: var(--disabled); }
+.lc-hint { font: var(--lc-label); color: var(--text-secondary); }
+.lc-hint-bad { display: flex; align-items: flex-start; gap: 6px; color: var(--red-mark); }
+
+/* Card, list, table ------------------------------------------------------ */
+.lc-card { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); font: var(--lc-body); }
+.lc-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.lc-card-title { margin: 0; font: var(--lc-title); color: var(--text); }
+.lc-card-note { margin: 0; font: var(--lc-secondary); color: var(--text-secondary); }
+.lc-card-body { margin-top: var(--space-3); }
+.lc-card-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-2); margin-top: var(--space-4); }
+
+.lc-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: 9px var(--space-5); border-radius: var(--radius-md); background: transparent; color: var(--text); font: var(--lc-body); }
+.lc-row-main { flex: 1; min-width: 0; }
+.lc-row-title { display: block; }
+.lc-row-detail { display: block; font: var(--lc-secondary); color: var(--text-secondary); }
+.lc-row-value { font-weight: 600; white-space: nowrap; }
+button.lc-row:not(:disabled):hover { background: var(--raised); }
+.lc-row-on, button.lc-row-on:not(:disabled):hover { background: var(--clay); color: var(--on-clay); }
+.lc-row-on .lc-row-title { font-weight: 600; }
+.lc-row-on .lc-row-detail { color: var(--on-clay); }
+.lc-row:disabled, .lc-row:disabled .lc-row-detail { color: var(--disabled); }
+
+.lc-table-wrap { overflow-x: auto; border-radius: var(--radius-md); }
+.lc-table { width: 100%; border-collapse: collapse; color: var(--text); font: var(--lc-body); }
+.lc-table caption { padding: 0 var(--space-3) var(--space-2); text-align: left; font: var(--lc-secondary); color: var(--text-secondary); }
+.lc-table th { padding: 10px var(--space-3); text-align: left; vertical-align: bottom; font: var(--lc-label); color: var(--text-secondary); }
+.lc-table td { padding: 10px var(--space-3); border-top: 1px solid var(--line); vertical-align: top; }
+.lc-table .lc-num { text-align: right; white-space: nowrap; }
+.lc-table td.lc-num { font-weight: 600; }
+.lc-table tr.lc-tr-on td { background: var(--clay); color: var(--on-clay); font-weight: 600; }
+
+/* Feedback ---------------------------------------------------------------- */
+.lc-banner { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--raised); color: var(--text); font: var(--lc-body); }
+.lc-banner-blue { background: var(--blue); }
+.lc-banner-green { background: var(--green); }
+.lc-banner-red { background: var(--red); color: var(--on-red); }
+.lc-banner-icon { flex: none; display: inline-flex; margin-top: 1px; }
+.lc-banner-yellow .lc-banner-icon { padding: 3px; margin: 0 -1px; border-radius: 50%; background: var(--yellow); color: var(--on-yellow); }
+.lc-banner-main { flex: 1; min-width: 0; }
+.lc-banner-title { display: block; font-weight: 600; }
+.lc-banner-close { margin: -3px -6px -4px 0; background: transparent; color: inherit; }
+.lc-banner-close:not(:disabled):hover { color: var(--text); }
+
+.lc-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--raised); color: var(--text); font: var(--lc-button); white-space: nowrap; }
+.lc-pill .lc-icon { margin-left: -4px; }
+.lc-pill-yellow { background: var(--yellow); color: var(--on-yellow); }
+.lc-pill-blue { background: var(--blue); }
+.lc-pill-green { background: var(--green); }
+.lc-pill-red { background: var(--red); color: var(--on-red); }
+.lc-pill-overlay { background: var(--overlay); color: var(--on-overlay); }
+
+.lc-progress-head { display: flex; justify-content: space-between; gap: var(--space-3); font: var(--lc-label); color: var(--text-secondary); margin-bottom: var(--space-2); }
+.lc-progress-head b { font-weight: 600; color: var(--text); }
+.lc-progress-track { height: 8px; border-radius: var(--radius-pill); background: var(--line); overflow: hidden; }
+.lc-progress-fill { height: 100%; border-radius: var(--radius-pill); background: var(--yellow-mark); }
+.lc-progress-done .lc-progress-fill { background: var(--green-mark); }
+
+.lc-dialog { width: 440px; max-width: calc(100vw - 32px); padding: var(--space-5); border: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--text); font: var(--lc-body); box-shadow: var(--shadow-float); }
+.lc-dialog::backdrop { background: var(--scrim); }
+.lc-dialog-title { margin: 0; font: var(--lc-title); }
+.lc-dialog-body { margin-top: var(--space-2); }
+.lc-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3) var(--space-2); margin-top: var(--space-5); }
+
+/* Charts -------------------------------------------------------------------- */
+.lc-chart { position: relative; width: 100%; color: var(--text); font: var(--lc-label); }
+.lc-chart-title { margin: 0 0 var(--space-2); font: var(--lc-title); }
+.lc-chart-legend { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); margin: 0 0 var(--space-2); padding: 0; list-style: none; color: var(--text-secondary); }
+.lc-chart-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.lc-chart-svg { display: block; overflow: visible; }
+.lc-chart-text { fill: var(--text-secondary); font: var(--lc-label); }
+.lc-chart-end { fill: var(--text); font: var(--lc-button); }
+.lc-chart-grid { stroke: var(--line); stroke-width: 1; }
+.lc-chart-cross { stroke: var(--text-secondary); stroke-width: 1; }
+.lc-tone-1 { --lc-mark: var(--blue-mark); }
+.lc-tone-2 { --lc-mark: var(--green-mark); }
+.lc-tone-3 { --lc-mark: var(--gold); }
+.lc-tone-on { --lc-mark: var(--yellow-mark); }
+.lc-chart-line { fill: none; stroke: var(--lc-mark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lc-chart-dot { fill: var(--lc-mark); stroke: var(--lc-chart-ground, var(--surface)); stroke-width: 2; }
+.lc-chart-key { fill: var(--lc-mark); }
+.lc-tip { position: absolute; z-index: 1; min-width: 120px; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--raised); color: var(--text); font: var(--lc-label); box-shadow: var(--shadow-float); pointer-events: none; white-space: nowrap; }
+.lc-tip-head { color: var(--text-secondary); }
+.lc-tip-row { display: flex; align-items: center; gap: var(--space-2); }
+.lc-tip-row b { font-weight: 600; }
+
+.lc-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-3) var(--space-3); align-items: center; }
+.lc-bars-name { color: var(--text-secondary); }
+.lc-bars-name-on { color: var(--text); font-weight: 600; }
+.lc-bars-set { display: grid; gap: 2px; border-left: 1px solid var(--outline); }
+.lc-bars-line { display: flex; align-items: center; gap: var(--space-2); padding-right: var(--lc-bars-end, 64px); }
+.lc-bar { flex: none; height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--lc-mark); }
+.lc-bar-value { margin-right: calc(-1 * var(--lc-bars-end, 64px)); font: var(--lc-button); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .lc-toggle-thumb { transition: none; } }
+@media (forced-colors: active) {
+  .lc-segment-on, .lc-tab-on, .lc-chip-on, .lc-row-on, .lc-toggle-track, .lc-slider-track, .lc-slider-fill, .lc-slider-thumb, .lc-progress-fill, .lc-bar { forced-color-adjust: none; }
+}
+
+/* Optional parts ------------------------------------------------------------ */
+
+/* Shadow: lc-shadow on one block, or lc-shadows around many cards. Add lc-shadow-lift to a link or button that should rise under the pointer. */
+.lc-shadow, .lc-shadows .lc-card { box-shadow: var(--shadow-low); }
+.lc-shadow-lift { position: relative; display: block; text-decoration: none; transition: transform .18s ease-out, box-shadow .18s ease-out; }
+@media (hover: hover) {
+  :is(a, button).lc-shadow-lift:not(:disabled):hover { box-shadow: var(--shadow-lift); transform: translateY(-3px); }
+  /* Keeps the pointer on the block after it has moved up. */
+  :is(a, button).lc-shadow-lift:hover::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 3px; }
+}
+
+/* Floating header: a glass capsule. Only the capsule takes clicks. A blurred band behind it hides what scrolls past above and beside it. */
+.lc-header { container: lc-header / inline-size; --lc-header-side: clamp(12px, 3%, 48px); position: sticky; top: 0; z-index: 5; width: 100%; margin: 0; padding: 6px max(var(--lc-header-side), calc(50% - var(--lc-header-width, 1280px) / 2 + var(--lc-header-side))) 0; pointer-events: none; }
+.lc-header::before, .lc-header::after { content: ""; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 66px; }
+.lc-header::before { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent); mask-image: linear-gradient(#000 calc(100% - 12px), transparent); }
+.lc-header::after { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent calc(100% - 6px)); mask-image: linear-gradient(#000 calc(100% - 22px), transparent calc(100% - 6px)); }
+.lc-header-bar { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: 6px 6px 6px 14px; border-radius: var(--radius-pill); outline: 1px solid transparent; outline-offset: -1px; background: var(--glass); color: var(--text); font: var(--lc-body); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: var(--shadow-low); pointer-events: auto; }
+.lc-header-strong .lc-header-bar { background: var(--glass-strong); }
+.lc-header-brand { display: inline-flex; flex: none; align-items: center; gap: var(--space-2); min-height: 32px; margin-right: auto; border-radius: var(--radius-sm); color: var(--text); font: 600 16px/25px var(--font-sans); text-decoration: none; white-space: nowrap; }
+/* The links scroll sideways when they don't fit. The padding leaves room for the focus ring and the 44px touch area. */
+.lc-header-nav { display: flex; gap: 4px; min-width: 0; margin: -6px -4px; padding: 6px 4px; overflow-x: auto; scrollbar-width: none; }
+.lc-header-nav::-webkit-scrollbar { display: none; }
+.lc-header-link { position: relative; display: inline-flex; flex: none; align-items: center; min-height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-md); color: var(--text); font: var(--lc-label); text-decoration: none; white-space: nowrap; }
+.lc-header-link::after { content: ""; position: absolute; top: -6px; right: 0; bottom: -6px; left: 0; }
+.lc-header-link:hover { background: color-mix(in srgb, var(--text) 9%, transparent); }
+.lc-header-link[aria-current], .lc-header-link[aria-current]:hover { background: var(--clay); color: var(--on-clay); font-weight: 600; }
+.lc-header-actions { display: flex; flex: none; align-items: center; gap: var(--space-2); }
+@container lc-header (max-width: 600px) {
+  .lc-header::before, .lc-header::after { height: 72px; }
+  .lc-header-bar { gap: var(--space-2); min-height: 50px; padding-left: var(--space-3); }
+  .lc-header-link { padding: 0 10px; }
+  .lc-header-wide { display: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lc-header .lc-header-bar { background: var(--surface); }
+  .lc-header::before { background: var(--ground); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lc-header .lc-header-bar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lc-header::before { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lc-header::after { content: none; }
+}
+
+/* Scroll spy: one list of links, drawn as a straight line or a big arc. A small script marks the section being read.
+   On a phone (data-compact) either kind is one button that opens the list. Without the script it stays a plain list of links. */
+.lc-spy { min-width: 0; color: var(--text); }
+.lc-spy-title { margin: 0 0 var(--space-2); font: var(--lc-label); color: var(--text-secondary); }
+.lc-spy-list { margin: 0; padding: 0; list-style: none; }
+.lc-spy-link { display: block; padding: 8px var(--space-2) 8px 13px; border-left: 3px solid var(--line); color: var(--text-secondary); font: var(--lc-label); text-decoration: none; }
+.lc-spy-link:hover { color: var(--text); }
+.lc-spy-line:not([data-compact]) .lc-spy-link:focus-visible { outline-offset: -2px; border-radius: var(--radius-md); }
+.lc-spy-link[aria-current] { border-left-color: var(--clay); color: var(--text); font-weight: 600; }
+.lc-spy-sub { padding-left: 29px; }
+.lc-spy[data-ready]:not([data-compact]) { position: sticky; top: var(--lc-spy-top, 24px); align-self: start; }
+.lc-spy-line[data-ready]:not([data-compact]) { display: flex; flex-direction: column; max-height: var(--lc-spy-room, 100vh); }
+.lc-spy-line[data-ready]:not([data-compact]) .lc-spy-list { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.lc-spy-line .lc-spy-list::-webkit-scrollbar { display: none; }
+
+/* The arc turns as one drawing: one transform for the wheel and one for each label, so scrolling moves it without drawing it again. */
+.lc-spy-arc[data-ready]:not([data-compact]) { height: min(var(--lc-arc-height, 560px), var(--lc-spy-room, 100vh)); overflow: hidden; overflow: clip; }
+.lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-link { position: absolute; left: 0; top: 0; max-width: var(--lc-arc-label); min-height: 36px; padding: 8px 14px; border: 0; border-radius: var(--radius-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform-origin: 0 50%; will-change: transform; }
+.lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-link:hover { background: var(--raised); }
+.lc-spy-arc[data-ready]:not([data-compact]) .lc-spy-link[aria-current] { background: var(--clay); color: var(--on-clay); }
+.lc-arc { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+.lc-arc svg { position: absolute; display: block; }
+/* The inside of the arc fades out to the left, so it can stand anywhere on a page. */
+.lc-arc-base { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+.lc-arc-wheel { will-change: transform; }
+.lc-arc path { fill: none; stroke-linecap: round; }
+.lc-arc .lc-arc-disc { fill: var(--surface); }
+.lc-arc-tick { stroke: var(--outline); stroke-width: 1; }
+.lc-arc-major { stroke: var(--outline); stroke-width: 2; }
+.lc-arc-ahead { stroke: var(--line); stroke-width: 3; }
+.lc-arc-past { stroke: var(--text-secondary); stroke-width: 4; }
+.lc-arc-now { stroke: var(--yellow-mark); stroke-width: 6; }
+.lc-arc-dot { fill: var(--outline); stroke: var(--ground); stroke-width: 3; }
+.lc-arc-dot-past { fill: var(--text-secondary); }
+.lc-arc-dot-now { fill: var(--surface); stroke: var(--yellow-mark); stroke-width: 5; }
+
+.lc-spy-button { display: none; }
+.lc-spy[data-compact] { position: fixed; z-index: 4; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); pointer-events: none; }
+.lc-spy[data-compact] > * { pointer-events: auto; }
+.lc-spy[data-compact] .lc-spy-title, .lc-spy[data-compact]:not([data-open]) .lc-spy-list { display: none; }
+.lc-spy[data-compact] .lc-spy-button { display: inline-flex; order: 1; align-items: center; gap: 10px; min-height: 44px; max-width: min(100%, 280px); padding: 8px 18px 8px 14px; border-radius: var(--radius-pill); background: var(--surface); color: var(--text); font: var(--lc-button); box-shadow: var(--shadow-float); }
+.lc-spy[data-compact] .lc-spy-button:hover { background: var(--raised); }
+.lc-spy-now { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc-spy[data-compact] .lc-spy-list { position: relative; box-sizing: border-box; width: min(100%, 320px); max-height: min(60vh, var(--lc-spy-room, 60vh)); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-float); }
+.lc-spy[data-compact] .lc-spy-link { padding: 10px 14px; border: 0; border-radius: var(--radius-md); color: var(--text); font: var(--lc-body); }
+.lc-spy[data-compact] .lc-spy-sub { padding-left: 30px; }
+.lc-spy[data-compact] .lc-spy-link:hover { background: var(--raised); }
+.lc-spy[data-compact] .lc-spy-link[aria-current] { background: var(--clay); color: var(--on-clay); font-weight: 600; }
+
+/* Touch screens: a field can't have a larger touch area than itself, and scroll spy links sit edge to edge, so these stay 44px there. */
+@media (pointer: coarse) {
+  .lc-input { min-height: 44px; }
+  .lc-select .lc-icon { top: 12px; }
+  .lc-spy-link, .lc-spy[data-ready]:not([data-compact]) .lc-spy-link { padding-top: 12px; padding-bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-shadow-lift { transition: none; }
+  :is(a, button).lc-shadow-lift:not(:disabled):hover { transform: none; }
+}
+@media (forced-colors: active) { .lc-header-link[aria-current], .lc-spy-link[aria-current] { forced-color-adjust: none; } }
+@media print {
+  .lc-shadow, .lc-shadows .lc-card { box-shadow: none; }
+  .lc-header { position: static; }
+  .lc-header::before, .lc-header::after { content: none; }
+  .lc-header-bar { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lc-spy { display: none; }
+}
+
+/* This page: how the parts are laid out. Every value is a token. */
+html { scroll-padding-top: 80px; background: var(--ground); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--lc-body); }
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font: 600 96px/1 var(--font-sans); }
+h2 { font: var(--lc-display); }
+h3 { font: var(--lc-title); }
+h4 { font: var(--lc-title); }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.wrap { box-sizing: border-box; max-width: 1280px; margin: 0 auto; padding: 0 clamp(12px, 3%, 48px); }
+.skip { position: fixed; z-index: 9; top: 8px; left: 8px; text-decoration: none; transform: translateY(-80px); }
+.skip:focus { transform: none; }
+.lc-header-brand a { border-radius: var(--radius-sm); text-decoration: none; }
+.lead { margin-top: var(--space-4); font: var(--lc-title); }
+.lead2, .cap { max-width: 640px; margin-top: 4px; font: var(--lc-secondary); color: var(--text-secondary); }
+.cap { margin: 0 0 var(--space-2); }
+.small { font: var(--lc-label); color: var(--text-secondary); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 448px); gap: var(--space-6); align-items: end; padding: var(--space-6) 0; }
+.art svg { display: block; width: 100%; height: auto; }
+.blue { fill: var(--blue); } .green { fill: var(--green); } .yellow { fill: var(--yellow); } .stone { fill: var(--line); } .moss { fill: var(--green-mark); } .sky { fill: var(--blue-mark); }
+
+.both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.theme { padding: 14px; border-radius: 28px; background: var(--ground); color: var(--text); }
+.theme .lc-card { padding: var(--space-5); }
+.theme .lc-chip:not(.lc-chip-on):not(:hover) { background: var(--ground); }
+.big { font: var(--lc-display); }
+.stack { display: grid; gap: var(--space-4); margin-top: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+
+.page { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-6); margin-top: var(--space-6); }
+.group { padding-top: var(--space-6); }
+.group:first-child { padding-top: 0; }
+.group h3 { margin-top: var(--space-6); }
+.group h3 + * { margin-top: var(--space-3); }
+.group h3 + .lead2 { margin: 4px 0 var(--space-3); }
+.el { padding-top: var(--space-6); }
+.el .lead2 a { white-space: nowrap; }
+.demo { margin-top: var(--space-4); }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.row.chips { gap: var(--space-2); }
+.theme .row { gap: var(--space-3) var(--space-2); }
+.col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.fill { align-items: stretch; }
+.narrow { max-width: 400px; }
+.flush { padding: var(--space-2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4); align-items: start; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: var(--space-4); }
+.photo { align-self: flex-start; padding: var(--space-3); border-radius: var(--radius-md); background: var(--green-mark); }
+.photo.dark { height: 120px; margin: var(--space-3) 0; background: linear-gradient(135deg, var(--overlay), transparent), var(--green-mark); }
+.stage { display: flex; justify-content: center; padding: var(--space-6) var(--space-4); border-radius: var(--radius-lg); background: linear-gradient(var(--scrim), var(--scrim)) var(--ground); }
+.stage .lc-dialog { max-width: 100%; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; height: 72px; overflow: hidden; border-radius: var(--radius-md); }
+.pair span { display: grid; place-items: center; background: var(--ground); }
+.pair i { width: 100%; height: 48px; }
+.swatch .name { margin-top: var(--space-2); font-weight: 600; }
+.types > div { display: grid; grid-template-columns: 110px minmax(0, 1fr) 130px; gap: var(--space-3); align-items: baseline; padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.types > div:first-child { border: 0; }
+.measure { display: flex; align-items: center; gap: var(--space-3); min-height: 32px; }
+.measure span { width: 110px; }
+.measure i { height: 16px; background: var(--outline); }
+.corners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.corners i { display: block; height: 56px; margin-bottom: 4px; background: var(--raised); }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+.icons > span { display: flex; align-items: center; gap: var(--space-3); }
+
+.view { height: 280px; overflow-y: auto; border-radius: var(--radius-lg); outline-offset: -2px; background: var(--ground); box-shadow: 0 0 0 1px var(--line); scroll-padding-top: 80px; }
+.view:focus-visible { outline: 2px solid var(--focus); }
+.view.tall { height: 400px; scroll-padding-top: 24px; }
+.view .text { padding: var(--space-4) var(--space-4) var(--space-6); }
+.view .text p { margin-top: var(--space-2); }
+.view .lc-banner { margin-top: var(--space-3); }
+.spy-page { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: var(--space-4); }
+.spy-page .lc-spy-line { margin-left: var(--space-4); }
+.spy-page section { min-height: 190px; }
+
+.foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 48px; margin-top: var(--space-6); padding: var(--space-2) 0; border-top: 1px solid var(--line); font: var(--lc-label); color: var(--text-secondary); }
+
+.foot a { flex: none; }
+
+/* A phone's header leaves a link out rather than cut one in half: this page's own from 372 wide down, the samples a little earlier because their box is narrower. */
+@container lc-header (max-width: 372px) { .lc-header-link:nth-child(3) { display: none; } }
+@container lc-header (max-width: 388px) { .view .lc-header-link:nth-child(3) { display: none; } }
+@container lc-header (max-width: 332px) { .view .lc-header-link:nth-child(2) { display: none; } }
+
+@media (max-width: 1023px) { .page { grid-template-columns: 200px minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 767px) {
+  h1 { font-size: 64px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px 0; }
+  .art { max-width: 320px; }
+  .both, .page { grid-template-columns: minmax(0, 1fr); }
+  .page { gap: 0; }
+  .theme .lc-card { padding: var(--space-4); }
+  .types > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .icons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spy-page { grid-template-columns: 170px minmax(0, 1fr); gap: var(--space-2); }
+  .foot { padding-bottom: 72px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print { .skip, .lc-icon-button { display: none; } }
+</style>
+</head>
+<body>
+<a class="lc-button lc-button-yellow skip" href="#basics">Skip to the content</a>
+<header class="lc-header">
+<div class="lc-header-bar">
+<div class="lc-header-brand">
+<a href="#top">lichen</a></div>
+<nav class="lc-header-nav" aria-label="Main">
+<a class="lc-header-link" href="#basics">Basics</a>
+<a class="lc-header-link" href="#actions">Elements</a>
+<a class="lc-header-link" href="#optional-parts">Optional</a></nav>
+<div class="lc-header-actions">
+<button type="button" id="theme" class="lc-icon-button" aria-label="Switch to Light" title="Switch to Light"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0zM12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"></path></svg></button></div></div></header>
+<div class="wrap" id="top">
+<div class="hero">
+<div>
+<h1>lichen</h1>
+<p class="lead">Quiet ground, rounded type, a little color.</p>
+<p class="lead2">A general-purpose interface system for apps, sites, dashboards and tools. This page is only an example: one way to build it, with every element ready to try.</p></div>
+<div class="art"><svg class="art" viewBox="512 0 448 288" aria-hidden="true">
+    <rect class="blue" x="720" y="0" width="240" height="288" rx="16"></rect>
+    <rect class="green" x="560" y="152" width="144" height="136" rx="16"></rect>
+    <circle class="yellow" cx="656" cy="88" r="48"></circle>
+    <rect class="stone" x="528" y="104" width="64" height="32" rx="16"></rect>
+    <circle class="moss" cx="892.0" cy="144.0" r="16"></circle><circle class="moss" cx="870.0" cy="182.1" r="16"></circle><circle class="moss" cx="826.0" cy="182.1" r="16"></circle><circle class="moss" cx="804.0" cy="144.0" r="16"></circle><circle class="moss" cx="826.0" cy="105.9" r="16"></circle><circle class="moss" cx="870.0" cy="105.9" r="16"></circle>
+    <circle class="sky" cx="929.1" cy="165.7" r="12"></circle><circle class="sky" cx="907.4" cy="203.4" r="12"></circle><circle class="sky" cx="869.7" cy="225.1" r="12"></circle><circle class="sky" cx="826.3" cy="225.1" r="12"></circle><circle class="sky" cx="788.6" cy="203.4" r="12"></circle><circle class="sky" cx="766.9" cy="165.7" r="12"></circle>
+    <circle class="sky" cx="766.9" cy="122.3" r="12"></circle><circle class="sky" cx="788.6" cy="84.6" r="12"></circle><circle class="sky" cx="826.3" cy="62.9" r="12"></circle><circle class="sky" cx="869.7" cy="62.9" r="12"></circle><circle class="sky" cx="907.4" cy="84.6" r="12"></circle><circle class="sky" cx="929.1" cy="122.3" r="12"></circle>
+    <circle class="moss" cx="966.0" cy="144.0" r="8"></circle><circle class="moss" cx="958.9" cy="184.4" r="8"></circle><circle class="moss" cx="938.4" cy="219.8" r="8"></circle><circle class="moss" cx="907.0" cy="246.2" r="8"></circle><circle class="moss" cx="868.5" cy="260.2" r="8"></circle><circle class="moss" cx="827.5" cy="260.2" r="8"></circle>
+    <circle class="moss" cx="789.0" cy="246.2" r="8"></circle><circle class="moss" cx="757.6" cy="219.8" r="8"></circle><circle class="moss" cx="737.1" cy="184.4" r="8"></circle><circle class="moss" cx="730.0" cy="144.0" r="8"></circle><circle class="moss" cx="737.1" cy="103.6" r="8"></circle><circle class="moss" cx="757.6" cy="68.2" r="8"></circle>
+    <circle class="moss" cx="789.0" cy="41.8" r="8"></circle><circle class="moss" cx="827.5" cy="27.8" r="8"></circle><circle class="moss" cx="868.5" cy="27.8" r="8"></circle><circle class="moss" cx="907.0" cy="41.8" r="8"></circle><circle class="moss" cx="938.4" cy="68.2" r="8"></circle><circle class="moss" cx="958.9" cy="103.6" r="8"></circle>
+    <circle class="yellow" cx="848" cy="144" r="20"></circle>
+  </svg></div></div>
+<div class="both">
+<div class="theme" data-theme="dark">
+<section class="lc-card">
+<div>
+<p class="big">Greenhouse 2</p>
+<p class="lc-card-note">Dark theme, updated 5 min ago</p>
+<div class="stack">
+<div class="row chips" data-one="lc-chip-on">
+<button type="button" class="lc-chip lc-chip-on" aria-pressed="true"><span class="lc-chip-label"><span class="lc-hold"><span>Humidity</span><span class="lc-hold-ghost" aria-hidden="true">Humidity</span></span></span><span class="lc-chip-value">62%</span></button>
+<button type="button" class="lc-chip" aria-pressed="false"><span class="lc-chip-label"><span class="lc-hold"><span>Temp</span><span class="lc-hold-ghost" aria-hidden="true">Temp</span></span></span><span class="lc-chip-value">24.5°</span></button>
+<button type="button" class="lc-chip" aria-pressed="false"><span class="lc-chip-label"><span class="lc-hold"><span>Light</span><span class="lc-hold-ghost" aria-hidden="true">Light</span></span></span><span class="lc-chip-value">480</span></button></div>
+<div>
+<div class="lc-segments" role="radiogroup" aria-label="Range, dark">
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="lc-segment"><span class="lc-hold"><span>Day</span><span class="lc-hold-ghost" aria-hidden="true">Day</span></span></button>
+<button type="button" role="radio" aria-checked="true" tabindex="0" class="lc-segment lc-segment-on"><span class="lc-hold"><span>Week</span><span class="lc-hold-ghost" aria-hidden="true">Week</span></span></button>
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="lc-segment"><span class="lc-hold"><span>Month</span><span class="lc-hold-ghost" aria-hidden="true">Month</span></span></button></div></div>
+<div data-line="">
+<figure class="lc-chart" style="margin:0"><ul class="lc-chart-legend">
+<li class="lc-tone-1"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><circle class="lc-chart-key" cx="12" cy="7" r="4.5"></circle></svg>Bed A</li>
+<li class="lc-tone-2"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><rect class="lc-chart-key" x="7.95" y="2.95" width="8.1" height="8.1" rx="1.5"></rect></svg>Bed B</li>
+<li class="lc-tone-3"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><path class="lc-chart-key" stroke-linejoin="round" d="M12 1.8250000000000002l5.175 9h-10.35z"></path></svg>Bed C</li></ul>
+<div style="position:relative"><svg class="lc-chart-svg" width="560" height="180" role="img" tabindex="0" aria-label="Line chart. Arrow keys read the values."><g><line class="lc-chart-grid" x1="30" x2="526" y1="150.5" y2="150.5"></line><text class="lc-chart-text" x="20" y="155" text-anchor="end">0</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="115.5" y2="115.5"></line><text class="lc-chart-text" x="20" y="120" text-anchor="end">20</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="80.5" y2="80.5"></line><text class="lc-chart-text" x="20" y="85" text-anchor="end">40</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="45.5" y2="45.5"></line><text class="lc-chart-text" x="20" y="50" text-anchor="end">60</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="10.5" y2="10.5"></line><text class="lc-chart-text" x="20" y="15" text-anchor="end">80</text></g><text class="lc-chart-text" x="30" y="174" text-anchor="middle">Mon</text><text class="lc-chart-text" x="129.2" y="174" text-anchor="middle">Tue</text><text class="lc-chart-text" x="228.4" y="174" text-anchor="middle">Wed</text><text class="lc-chart-text" x="327.6" y="174" text-anchor="middle">Thu</text><text class="lc-chart-text" x="426.8" y="174" text-anchor="middle">Fri</text><text class="lc-chart-text" x="526" y="174" text-anchor="middle">Sat</text><g class="lc-tone-1"><path class="lc-chart-line" d="M30.0 66.0L129.2 76.5L228.4 45.0L327.6 38.0L426.8 48.5L526.0 20.5"></path><circle class="lc-chart-dot" cx="30" cy="66" r="5"></circle><circle class="lc-chart-dot" cx="129.2" cy="76.5" r="5"></circle><circle class="lc-chart-dot" cx="228.4" cy="45" r="5"></circle><circle class="lc-chart-dot" cx="327.6" cy="38" r="5"></circle><circle class="lc-chart-dot" cx="426.8" cy="48.5" r="5"></circle><circle class="lc-chart-dot" cx="526" cy="20.5" r="5"></circle><text class="lc-chart-end" x="538" y="25.5">74</text></g><g class="lc-tone-2"><path class="lc-chart-line" d="M30.0 101.0L129.2 83.5L228.4 94.0L327.6 73.0L426.8 66.0L526.0 76.5"></path><rect class="lc-chart-dot" x="25.5" y="96.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="124.69999999999999" y="79" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="223.9" y="89.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="323.1" y="68.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="422.3" y="61.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="521.5" y="72" width="9" height="9" rx="1.5"></rect><text class="lc-chart-end" x="538" y="81.5">42</text></g><g class="lc-tone-3"><path class="lc-chart-line" d="M30.0 129.0L129.2 132.5L228.4 115.0L327.6 122.0L426.8 101.0L526.0 108.0"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M30 123.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M129.2 126.75l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M228.4 109.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M327.6 116.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M426.8 95.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M526 102.25l5.75 10h-11.5z"></path><text class="lc-chart-end" x="538" y="113">24</text></g></svg></div>
+<div class="lc-sr">
+<table><caption></caption><thead>
+<tr><th></th><th scope="col">Bed A</th><th scope="col">Bed B</th><th scope="col">Bed C</th></tr></thead><tbody>
+<tr><th scope="row">Mon</th><td>48</td><td>28</td><td>12</td></tr>
+<tr><th scope="row">Tue</th><td>42</td><td>38</td><td>10</td></tr>
+<tr><th scope="row">Wed</th><td>60</td><td>32</td><td>20</td></tr>
+<tr><th scope="row">Thu</th><td>64</td><td>44</td><td>16</td></tr>
+<tr><th scope="row">Fri</th><td>58</td><td>48</td><td>28</td></tr>
+<tr><th scope="row">Sat</th><td>74</td><td>42</td><td>24</td></tr></tbody></table></div></figure>
+<script type="application/json">{"categories":["Mon","Tue","Wed","Thu","Fri","Sat"],"min":0,"max":80,"height":180,"series":[{"name":"Bed A","values":[48,42,60,64,58,74]},{"name":"Bed B","values":[28,38,32,44,48,42]},{"name":"Bed C","values":[12,10,20,16,28,24]}],"w":366}</script></div>
+<div class="lc-slider">
+<div class="lc-slider-head">
+<label class="lc-slider-name" for="x1-">Watering level</label><span class="lc-slider-value">64</span></div>
+<div class="lc-slider-bar">
+<div class="lc-slider-track"></div><input id="x1-" class="lc-slider-input" type="range" min="0" max="100" step="1" aria-valuetext="64" value="64"/>
+<div class="lc-slider-fill" style="pointer-events:none;left:0;width:calc(12px + (100% - 24px) * 0.6400)"></div>
+<div class="lc-slider-thumb" style="left:calc(12px + (100% - 24px) * 0.6400);pointer-events:none"></div></div></div>
+<button type="button" role="switch" aria-checked="true" class="lc-toggle"><span>Auto watering</span><span class="lc-toggle-track"><span class="lc-toggle-thumb"></span></span></button>
+<div class="lc-banner lc-banner-green" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div class="lc-banner-main">Schedule saved</div></div>
+<div class="lc-banner lc-banner-red" role="alert"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.5 14.5h-17zM12 10.2v4M12 16.6v.01"></path></svg></span>
+<div class="lc-banner-main">Pump 3 is offline</div></div>
+<div class="row">
+<button type="button" class="lc-button lc-button-yellow">Start</button>
+<button type="button" class="lc-button lc-button-clay">Edit</button>
+<button type="button" class="lc-button">Export</button>
+<button type="button" class="lc-button lc-button-red"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M9.5 7.5V5h5v2.5M7 7.5l.8 12h8.4l.8-12"></path></svg>Delete</button></div></div></div></section></div>
+<div class="theme" data-theme="light">
+<section class="lc-card">
+<div>
+<p class="big">Greenhouse 2</p>
+<p class="lc-card-note">Light theme, updated 5 min ago</p>
+<div class="stack">
+<div class="row chips" data-one="lc-chip-on">
+<button type="button" class="lc-chip lc-chip-on" aria-pressed="true"><span class="lc-chip-label"><span class="lc-hold"><span>Humidity</span><span class="lc-hold-ghost" aria-hidden="true">Humidity</span></span></span><span class="lc-chip-value">62%</span></button>
+<button type="button" class="lc-chip" aria-pressed="false"><span class="lc-chip-label"><span class="lc-hold"><span>Temp</span><span class="lc-hold-ghost" aria-hidden="true">Temp</span></span></span><span class="lc-chip-value">24.5°</span></button>
+<button type="button" class="lc-chip" aria-pressed="false"><span class="lc-chip-label"><span class="lc-hold"><span>Light</span><span class="lc-hold-ghost" aria-hidden="true">Light</span></span></span><span class="lc-chip-value">480</span></button></div>
+<div>
+<div class="lc-segments" role="radiogroup" aria-label="Range, light">
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="lc-segment"><span class="lc-hold"><span>Day</span><span class="lc-hold-ghost" aria-hidden="true">Day</span></span></button>
+<button type="button" role="radio" aria-checked="true" tabindex="0" class="lc-segment lc-segment-on"><span class="lc-hold"><span>Week</span><span class="lc-hold-ghost" aria-hidden="true">Week</span></span></button>
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="lc-segment"><span class="lc-hold"><span>Month</span><span class="lc-hold-ghost" aria-hidden="true">Month</span></span></button></div></div>
+<div data-line="">
+<figure class="lc-chart" style="margin:0"><ul class="lc-chart-legend">
+<li class="lc-tone-1"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><circle class="lc-chart-key" cx="12" cy="7" r="4.5"></circle></svg>Bed A</li>
+<li class="lc-tone-2"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><rect class="lc-chart-key" x="7.95" y="2.95" width="8.1" height="8.1" rx="1.5"></rect></svg>Bed B</li>
+<li class="lc-tone-3"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><path class="lc-chart-key" stroke-linejoin="round" d="M12 1.8250000000000002l5.175 9h-10.35z"></path></svg>Bed C</li></ul>
+<div style="position:relative"><svg class="lc-chart-svg" width="560" height="180" role="img" tabindex="0" aria-label="Line chart. Arrow keys read the values."><g><line class="lc-chart-grid" x1="30" x2="526" y1="150.5" y2="150.5"></line><text class="lc-chart-text" x="20" y="155" text-anchor="end">0</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="115.5" y2="115.5"></line><text class="lc-chart-text" x="20" y="120" text-anchor="end">20</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="80.5" y2="80.5"></line><text class="lc-chart-text" x="20" y="85" text-anchor="end">40</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="45.5" y2="45.5"></line><text class="lc-chart-text" x="20" y="50" text-anchor="end">60</text></g><g><line class="lc-chart-grid" x1="30" x2="526" y1="10.5" y2="10.5"></line><text class="lc-chart-text" x="20" y="15" text-anchor="end">80</text></g><text class="lc-chart-text" x="30" y="174" text-anchor="middle">Mon</text><text class="lc-chart-text" x="129.2" y="174" text-anchor="middle">Tue</text><text class="lc-chart-text" x="228.4" y="174" text-anchor="middle">Wed</text><text class="lc-chart-text" x="327.6" y="174" text-anchor="middle">Thu</text><text class="lc-chart-text" x="426.8" y="174" text-anchor="middle">Fri</text><text class="lc-chart-text" x="526" y="174" text-anchor="middle">Sat</text><g class="lc-tone-1"><path class="lc-chart-line" d="M30.0 66.0L129.2 76.5L228.4 45.0L327.6 38.0L426.8 48.5L526.0 20.5"></path><circle class="lc-chart-dot" cx="30" cy="66" r="5"></circle><circle class="lc-chart-dot" cx="129.2" cy="76.5" r="5"></circle><circle class="lc-chart-dot" cx="228.4" cy="45" r="5"></circle><circle class="lc-chart-dot" cx="327.6" cy="38" r="5"></circle><circle class="lc-chart-dot" cx="426.8" cy="48.5" r="5"></circle><circle class="lc-chart-dot" cx="526" cy="20.5" r="5"></circle><text class="lc-chart-end" x="538" y="25.5">74</text></g><g class="lc-tone-2"><path class="lc-chart-line" d="M30.0 101.0L129.2 83.5L228.4 94.0L327.6 73.0L426.8 66.0L526.0 76.5"></path><rect class="lc-chart-dot" x="25.5" y="96.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="124.69999999999999" y="79" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="223.9" y="89.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="323.1" y="68.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="422.3" y="61.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="521.5" y="72" width="9" height="9" rx="1.5"></rect><text class="lc-chart-end" x="538" y="81.5">42</text></g><g class="lc-tone-3"><path class="lc-chart-line" d="M30.0 129.0L129.2 132.5L228.4 115.0L327.6 122.0L426.8 101.0L526.0 108.0"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M30 123.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M129.2 126.75l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M228.4 109.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M327.6 116.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M426.8 95.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M526 102.25l5.75 10h-11.5z"></path><text class="lc-chart-end" x="538" y="113">24</text></g></svg></div>
+<div class="lc-sr">
+<table><caption></caption><thead>
+<tr><th></th><th scope="col">Bed A</th><th scope="col">Bed B</th><th scope="col">Bed C</th></tr></thead><tbody>
+<tr><th scope="row">Mon</th><td>48</td><td>28</td><td>12</td></tr>
+<tr><th scope="row">Tue</th><td>42</td><td>38</td><td>10</td></tr>
+<tr><th scope="row">Wed</th><td>60</td><td>32</td><td>20</td></tr>
+<tr><th scope="row">Thu</th><td>64</td><td>44</td><td>16</td></tr>
+<tr><th scope="row">Fri</th><td>58</td><td>48</td><td>28</td></tr>
+<tr><th scope="row">Sat</th><td>74</td><td>42</td><td>24</td></tr></tbody></table></div></figure>
+<script type="application/json">{"categories":["Mon","Tue","Wed","Thu","Fri","Sat"],"min":0,"max":80,"height":180,"series":[{"name":"Bed A","values":[48,42,60,64,58,74]},{"name":"Bed B","values":[28,38,32,44,48,42]},{"name":"Bed C","values":[12,10,20,16,28,24]}],"w":366}</script></div>
+<div class="lc-slider">
+<div class="lc-slider-head">
+<label class="lc-slider-name" for="x2-">Watering level</label><span class="lc-slider-value">64</span></div>
+<div class="lc-slider-bar">
+<div class="lc-slider-track"></div><input id="x2-" class="lc-slider-input" type="range" min="0" max="100" step="1" aria-valuetext="64" value="64"/>
+<div class="lc-slider-fill" style="pointer-events:none;left:0;width:calc(12px + (100% - 24px) * 0.6400)"></div>
+<div class="lc-slider-thumb" style="left:calc(12px + (100% - 24px) * 0.6400);pointer-events:none"></div></div></div>
+<button type="button" role="switch" aria-checked="true" class="lc-toggle"><span>Auto watering</span><span class="lc-toggle-track"><span class="lc-toggle-thumb"></span></span></button>
+<div class="lc-banner lc-banner-green" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div class="lc-banner-main">Schedule saved</div></div>
+<div class="lc-banner lc-banner-red" role="alert"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.5 14.5h-17zM12 10.2v4M12 16.6v.01"></path></svg></span>
+<div class="lc-banner-main">Pump 3 is offline</div></div>
+<div class="row">
+<button type="button" class="lc-button lc-button-yellow">Start</button>
+<button type="button" class="lc-button lc-button-clay">Edit</button>
+<button type="button" class="lc-button">Export</button>
+<button type="button" class="lc-button lc-button-red"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M9.5 7.5V5h5v2.5M7 7.5l.8 12h8.4l.8-12"></path></svg>Delete</button></div></div></div></section></div></div>
+<div class="page">
+<nav class="lc-spy lc-spy-line main-spy" aria-label="On this page">
+<p class="lc-spy-title">On this page</p>
+<ol class="lc-spy-list">
+<li>
+<a class="lc-spy-link" href="#basics">Basics</a></li>
+<li>
+<a class="lc-spy-link" href="#actions">Actions</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#button">Button</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#icon-button">Icon button</a></li>
+<li>
+<a class="lc-spy-link" href="#choosing-and-typing-in">Choosing and typing in</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#value-chip">Value chip</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#segmented-control">Segmented control</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#tabs">Tabs</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#toggle">Toggle</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#checkbox">Checkbox</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#radio-group">Radio group</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#slider">Slider</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#select">Select</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#text-field">Text field</a></li>
+<li>
+<a class="lc-spy-link" href="#showing-content">Showing content</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#card">Card</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#list-row">List row</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#table">Table</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#icon">Icon</a></li>
+<li>
+<a class="lc-spy-link" href="#charts">Charts</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#line-chart">Line chart</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#bar-chart">Bar chart</a></li>
+<li>
+<a class="lc-spy-link" href="#telling-what-happened">Telling what happened</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#banner">Banner</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#status-pill">Status pill</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#progress-bar">Progress bar</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#dialog">Dialog</a></li>
+<li>
+<a class="lc-spy-link" href="#optional-parts">Optional parts</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#shadow">Shadow</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#floating-header">Floating header</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#scroll-spy">Scroll spy</a></li></ol></nav>
+<main>
+<section id="basics" class="group">
+<h2>Basics</h2>
+<p class="lead2">Each color has one job, and nothing is smaller than 15.</p>
+<h3>Colors</h3>
+<p class="lead2">Dark at the left, Light at the right.</p>
+<div class="swatches">
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--ground)"></i></span><span data-theme="light"><i style="background:var(--ground)"></i></span></div>
+<p class="name">ground</p>
+<p class="lc-card-note">Behind everything</p>
+<p class="small">#121213, #F3F1ED</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--surface)"></i></span><span data-theme="light"><i style="background:var(--surface)"></i></span></div>
+<p class="name">surface</p>
+<p class="lc-card-note">Cards, dialogs, idle chips, fields</p>
+<p class="small">#1C1C1E, #FFFFFF</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--raised)"></i></span><span data-theme="light"><i style="background:var(--raised)"></i></span></div>
+<p class="name">raised</p>
+<p class="lc-card-note">Neutral buttons, tracks, tooltips</p>
+<p class="small">#27272A, #E7E4DE</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--line)"></i></span><span data-theme="light"><i style="background:var(--line)"></i></span></div>
+<p class="name">line</p>
+<p class="lc-card-note">Dividers, gridlines, empty tracks</p>
+<p class="small">#353538, #D2CEC6</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--outline)"></i></span><span data-theme="light"><i style="background:var(--outline)"></i></span></div>
+<p class="name">outline</p>
+<p class="lc-card-note">Edge of fields, checkboxes, radios</p>
+<p class="small">#7C7973, #7F7B74</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--text)"></i></span><span data-theme="light"><i style="background:var(--text)"></i></span></div>
+<p class="name">text</p>
+<p class="lc-card-note">Text and icons</p>
+<p class="small">#EDEBE7, #1C1B19</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--text-secondary)"></i></span><span data-theme="light"><i style="background:var(--text-secondary)"></i></span></div>
+<p class="name">text-secondary</p>
+<p class="lc-card-note">Supporting text, at weight 500</p>
+<p class="small">#C4C0B8, #45423D</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--disabled)"></i></span><span data-theme="light"><i style="background:var(--disabled)"></i></span></div>
+<p class="name">disabled</p>
+<p class="lc-card-note">Unavailable controls only</p>
+<p class="small">#928F88, #66635D</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--yellow)"></i></span><span data-theme="light"><i style="background:var(--yellow)"></i></span></div>
+<p class="name">yellow</p>
+<p class="lc-card-note">The main action, and what is on</p>
+<p class="small">#EAB53B, #EAB53B</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--gold)"></i></span><span data-theme="light"><i style="background:var(--gold)"></i></span></div>
+<p class="name">gold</p>
+<p class="lc-card-note">Second yellow, lines and marks only</p>
+<p class="small">#AD8320, #BA7C03</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--clay)"></i></span><span data-theme="light"><i style="background:var(--clay)"></i></span></div>
+<p class="name">clay</p>
+<p class="lc-card-note">Second action, and what is selected</p>
+<p class="small">#8F6547, #7A5234</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--blue)"></i></span><span data-theme="light"><i style="background:var(--blue)"></i></span></div>
+<p class="name">blue</p>
+<p class="lc-card-note">Information only, never pressed</p>
+<p class="small">#4A6B9B, #BBD3F6</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--green)"></i></span><span data-theme="light"><i style="background:var(--green)"></i></span></div>
+<p class="name">green</p>
+<p class="lc-card-note">Saved, confirmed</p>
+<p class="small">#567246, #C7E1B9</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--red)"></i></span><span data-theme="light"><i style="background:var(--red)"></i></span></div>
+<p class="name">red</p>
+<p class="lc-card-note">Failed, or will be deleted</p>
+<p class="small">#C35335, #FFCBC4</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--yellow-mark)"></i></span><span data-theme="light"><i style="background:var(--yellow-mark)"></i></span></div>
+<p class="name">yellow-mark</p>
+<p class="lc-card-note">Yellow as a line or mark</p>
+<p class="small">#EAB53B, #BA7C03</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--blue-mark)"></i></span><span data-theme="light"><i style="background:var(--blue-mark)"></i></span></div>
+<p class="name">blue-mark</p>
+<p class="lc-card-note">Blue as a line or mark</p>
+<p class="small">#88ADE0, #4A6B9B</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--green-mark)"></i></span><span data-theme="light"><i style="background:var(--green-mark)"></i></span></div>
+<p class="name">green-mark</p>
+<p class="lc-card-note">Green as a line or mark</p>
+<p class="small">#98BE84, #516C40</p></div>
+<div class="swatch">
+<div class="pair" aria-hidden="true"><span data-theme="dark"><i style="background:var(--red-mark)"></i></span><span data-theme="light"><i style="background:var(--red-mark)"></i></span></div>
+<p class="name">red-mark</p>
+<p class="lc-card-note">Error text, icons and edges</p>
+<p class="small">#F08E74, #BF2524</p></div></div>
+<h3>Type</h3>
+<p class="lead2">Chiron GoRound TC for everything: Latin, numbers and Chinese, <span lang="zh-Hant">安靜的底色，圓潤的字</span>.</p>
+<div class="types">
+<div><span class="small">display</span><span class="display">Page title</span><span class="small">28 on 35, 600</span></div>
+<div><span class="small">title</span><span class="title">Section, card and dialog titles</span><span class="small">20 on 30, 600</span></div>
+<div><span class="small">body</span><span class="body">Running text, rows, table cells</span><span class="small">16 on 25, 400</span></div>
+<div><span class="small">secondary</span><span class="secondary" style="color:var(--text-secondary)">Supporting text, in text-secondary</span><span class="small">16 on 25, 500</span></div>
+<div><span class="small">label</span><span class="label">Names, captions, hints, chart labels</span><span class="small">15 on 20, 500</span></div>
+<div><span class="small">button</span><span class="button">Buttons and selected labels</span><span class="small">15 on 20, 600</span></div>
+<div><span class="small">value</span><span class="value">1,117.10 and 2,986.45</span><span class="small">21 on 27, 600</span></div></div>
+<h3>Spacing and corners</h3>
+<div class="grid">
+<div>
+<div class="measure"><span class="small">space-1, 4</span><i style="width:4px"></i></div>
+<div class="measure"><span class="small">space-2, 8</span><i style="width:8px"></i></div>
+<div class="measure"><span class="small">space-3, 12</span><i style="width:12px"></i></div>
+<div class="measure"><span class="small">space-4, 16</span><i style="width:16px"></i></div>
+<div class="measure"><span class="small">space-5, 20</span><i style="width:20px"></i></div>
+<div class="measure"><span class="small">space-6, 48</span><i style="width:48px"></i></div></div>
+<div class="corners">
+<div><i style="border-radius:var(--radius-sm)"></i><span class="small">radius-sm, 6</span></div>
+<div><i style="border-radius:var(--radius-md)"></i><span class="small">radius-md, 10</span></div>
+<div><i style="border-radius:var(--radius-lg)"></i><span class="small">radius-lg, 16</span></div>
+<div><i style="border-radius:var(--radius-pill)"></i><span class="small">radius-pill, round</span></div></div></div></section>
+<section id="actions" class="group">
+<h2>Actions</h2></section>
+<section id="button" class="el">
+<h3>Button</h3>
+<p class="lead2">Starts an action. The fill says which kind of action it is. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/actions.md#button" aria-label="Rules for Button">Rules</a></p>
+<div class="demo">
+<div class="col fill">
+<div class="row">
+<button type="button" class="lc-button lc-button-yellow">Start</button>
+<button type="button" class="lc-button lc-button-clay">Details</button>
+<button type="button" class="lc-button lc-button-green"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved</button>
+<button type="button" class="lc-button">Export</button>
+<button type="button" class="lc-button lc-button-quiet">Cancel</button>
+<button type="button" class="lc-button lc-button-red"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M9.5 7.5V5h5v2.5M7 7.5l.8 12h8.4l.8-12"></path></svg>Delete</button></div>
+<div class="row">
+<button type="button" disabled="" class="lc-button lc-button-yellow">Start</button>
+<button type="button" disabled="" class="lc-button">Export</button>
+<button type="button" disabled="" class="lc-button lc-button-quiet">Cancel</button><span class="small">Unavailable offline</span></div></div></div></section>
+<section id="icon-button" class="el">
+<h3>Icon button</h3>
+<p class="lead2">An icon and no word, for actions people already know from the icon. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/actions.md#icon-button" aria-label="Rules for Icon button">Rules</a></p>
+<div class="demo">
+<div class="row">
+<button type="button" class="lc-icon-button" aria-label="Add" title="Add"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"></path></svg></button>
+<button type="button" class="lc-icon-button" aria-label="Search" title="Search"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 0 1 11 0zM14.8 14.8l4.7 4.7"></path></svg></button>
+<button type="button" class="lc-icon-button" aria-label="Undo" title="Undo"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5L5 8.5L8.5 12M5.5 8.5H14a5 5 0 0 1 0 10h-4"></path></svg></button>
+<button type="button" class="lc-icon-button lc-icon-button-on" aria-label="Filters" title="Filters" aria-pressed="true"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h6M15.5 8h4M15.5 8a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0zM4.5 16h2M11.5 16h8M11.5 16a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0z"></path></svg></button>
+<button type="button" disabled="" class="lc-icon-button" aria-label="Download, unavailable offline" title="Download, unavailable offline"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10.5M7.5 10.5l4.5 4.5l4.5-4.5M5.5 19.5h13"></path></svg></button></div></div></section>
+<section id="choosing-and-typing-in" class="group">
+<h2>Choosing and typing in</h2></section>
+<section id="value-chip" class="el">
+<h3>Value chip</h3>
+<p class="lead2">A named value that can be selected. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#value-chip" aria-label="Rules for Value chip">Rules</a></p>
+<div class="demo">
+<div class="row chips" data-one="lc-chip-on">
+<button type="button" class="lc-chip" aria-pressed="false"><span class="lc-chip-label"><span class="lc-hold"><span>Height</span><span class="lc-hold-ghost" aria-hidden="true">Height</span></span></span><span class="lc-chip-value">24.6</span></button>
+<button type="button" class="lc-chip lc-chip-on" aria-pressed="true"><span class="lc-chip-label"><span class="lc-hold"><span>Leaves</span><span class="lc-hold-ghost" aria-hidden="true">Leaves</span></span></span><span class="lc-chip-value">18</span></button>
+<button type="button" class="lc-chip" aria-pressed="false"><span class="lc-chip-label"><span class="lc-hold"><span>Temp</span><span class="lc-hold-ghost" aria-hidden="true">Temp</span></span></span><span class="lc-chip-value">31°</span></button>
+<button type="button" disabled="" class="lc-chip" aria-pressed="false"><span class="lc-chip-label"><span class="lc-hold"><span>Light</span><span class="lc-hold-ghost" aria-hidden="true">Light</span></span></span><span class="lc-chip-value">–</span></button></div></div></section>
+<section id="segmented-control" class="el">
+<h3>Segmented control</h3>
+<p class="lead2">Switches between two to four short options. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#segmented-control" aria-label="Rules for Segmented control">Rules</a></p>
+<div class="demo">
+<div class="row">
+<div class="lc-segments" role="radiogroup" aria-label="Range">
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="lc-segment"><span class="lc-hold"><span>Day</span><span class="lc-hold-ghost" aria-hidden="true">Day</span></span></button>
+<button type="button" role="radio" aria-checked="true" tabindex="0" class="lc-segment lc-segment-on"><span class="lc-hold"><span>Week</span><span class="lc-hold-ghost" aria-hidden="true">Week</span></span></button>
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="lc-segment"><span class="lc-hold"><span>Month</span><span class="lc-hold-ghost" aria-hidden="true">Month</span></span></button></div>
+<div class="lc-segments" role="radiogroup" aria-label="View">
+<button type="button" role="radio" aria-checked="true" tabindex="0" class="lc-segment lc-segment-on"><span class="lc-hold"><span>List</span><span class="lc-hold-ghost" aria-hidden="true">List</span></span></button>
+<button type="button" role="radio" aria-checked="false" disabled="" tabindex="-1" class="lc-segment"><span class="lc-hold"><span>Map</span><span class="lc-hold-ghost" aria-hidden="true">Map</span></span></button></div></div></div></section>
+<section id="tabs" class="el">
+<h3>Tabs</h3>
+<p class="lead2">Moves between views of the same thing. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#tabs" aria-label="Rules for Tabs">Rules</a></p>
+<div class="demo">
+<div>
+<div class="lc-tabs" role="tablist" aria-label="Project">
+<button id="x3-t0" type="button" role="tab" aria-selected="false" aria-controls="x3-p0" tabindex="-1" class="lc-tab"><span class="lc-hold"><span>Overview</span><span class="lc-hold-ghost" aria-hidden="true">Overview</span></span></button>
+<button id="x3-t1" type="button" role="tab" aria-selected="true" aria-controls="x3-p1" tabindex="0" class="lc-tab lc-tab-on"><span class="lc-hold"><span>Activity</span><span class="lc-hold-ghost" aria-hidden="true">Activity</span></span></button>
+<button id="x3-t2" type="button" role="tab" aria-selected="false" aria-controls="x3-p2" tabindex="-1" class="lc-tab"><span class="lc-hold"><span>Settings</span><span class="lc-hold-ghost" aria-hidden="true">Settings</span></span></button></div>
+<div class="lc-tabpanel" id="x3-p0" role="tabpanel" aria-labelledby="x3-t0" tabindex="0" hidden="">What this project holds.</div>
+<div class="lc-tabpanel" id="x3-p1" role="tabpanel" aria-labelledby="x3-t1" tabindex="0">12 changes since Monday.</div>
+<div class="lc-tabpanel" id="x3-p2" role="tabpanel" aria-labelledby="x3-t2" tabindex="0" hidden="">Name, members and access.</div></div></div></section>
+<section id="toggle" class="el">
+<h3>Toggle</h3>
+<p class="lead2">Turns one setting on or off, at once. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#toggle" aria-label="Rules for Toggle">Rules</a></p>
+<div class="demo">
+<div class="narrow">
+<button type="button" role="switch" aria-checked="true" class="lc-toggle"><span>Sync automatically</span><span class="lc-toggle-track"><span class="lc-toggle-thumb"></span></span></button>
+<button type="button" role="switch" aria-checked="false" class="lc-toggle"><span>Show hidden files</span><span class="lc-toggle-track"><span class="lc-toggle-thumb"></span></span></button>
+<button type="button" role="switch" aria-checked="false" disabled="" class="lc-toggle"><span>Use mobile data</span><span class="lc-toggle-track"><span class="lc-toggle-thumb"></span></span></button></div></div></section>
+<section id="checkbox" class="el">
+<h3>Checkbox</h3>
+<p class="lead2">Picks any number of items, or agrees to one thing. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#checkbox" aria-label="Rules for Checkbox">Rules</a></p>
+<div class="demo">
+<div class="narrow">
+<label class="lc-check"><input type="checkbox" class="lc-check-input" checked=""/><span class="lc-check-box"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Include notes</span></label>
+<label class="lc-check"><input type="checkbox" class="lc-check-input"/><span class="lc-check-box"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Include attachments</span></label>
+<label class="lc-check lc-check-off"><input type="checkbox" disabled="" class="lc-check-input"/><span class="lc-check-box"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Include drafts</span></label></div></div></section>
+<section id="radio-group" class="el">
+<h3>Radio group</h3>
+<p class="lead2">Picks one option when all of them should be visible. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#radio-group" aria-label="Rules for Radio group">Rules</a></p>
+<div class="demo">
+<div class="narrow">
+<fieldset class="lc-group"><legend class="lc-legend">File format</legend>
+<label class="lc-check"><input type="radio" name="format" class="lc-check-input" checked="" value="csv"/><span class="lc-check-box lc-check-round"><span class="lc-check-dot"></span></span><span>CSV</span></label>
+<label class="lc-check"><input type="radio" name="format" class="lc-check-input" value="json"/><span class="lc-check-box lc-check-round"><span class="lc-check-dot"></span></span><span>JSON</span></label>
+<label class="lc-check lc-check-off"><input type="radio" name="format" disabled="" class="lc-check-input" value="pdf"/><span class="lc-check-box lc-check-round"><span class="lc-check-dot"></span></span><span>PDF</span></label></fieldset></div></div></section>
+<section id="slider" class="el">
+<h3>Slider</h3>
+<p class="lead2">Sets a value where the feel matters more than the exact number. A double-click returns to the start. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#slider" aria-label="Rules for Slider">Rules</a></p>
+<div class="demo">
+<div class="narrow">
+<div class="lc-slider">
+<div class="lc-slider-head">
+<label class="lc-slider-name" for="x4-">Opacity</label><span class="lc-slider-value">64%</span></div>
+<div class="lc-slider-bar">
+<div class="lc-slider-track"></div><input id="x4-" class="lc-slider-input" type="range" min="0" max="100" step="1" aria-valuetext="64%" value="64"/>
+<div class="lc-slider-fill" style="pointer-events:none;left:0;width:calc(12px + (100% - 24px) * 0.6400)"></div>
+<div class="lc-slider-thumb" style="left:calc(12px + (100% - 24px) * 0.6400);pointer-events:none"></div></div></div>
+<div class="lc-slider">
+<div class="lc-slider-head">
+<label class="lc-slider-name" for="x5-">Offset</label><span class="lc-slider-value">−4</span></div>
+<div class="lc-slider-bar">
+<div class="lc-slider-track"></div><input id="x5-" class="lc-slider-input" type="range" min="-10" max="10" step="1" aria-valuetext="−4" value="-4"/>
+<div class="lc-slider-fill" style="pointer-events:none;left:calc(12px + (100% - 24px) * 0.3000);width:calc((100% - 24px) * 0.2000)"></div>
+<div class="lc-slider-zero" style="left:calc(12px + (100% - 24px) * 0.5000);pointer-events:none"></div>
+<div class="lc-slider-thumb" style="left:calc(12px + (100% - 24px) * 0.3000);pointer-events:none"></div></div></div>
+<div class="lc-slider lc-slider-off">
+<div class="lc-slider-head">
+<label class="lc-slider-name" for="x6-">Speed</label><span class="lc-slider-value">30</span></div>
+<div class="lc-slider-bar">
+<div class="lc-slider-track"></div><input id="x6-" class="lc-slider-input" type="range" min="0" max="100" step="1" disabled="" aria-valuetext="30" value="30"/>
+<div class="lc-slider-fill" style="pointer-events:none;left:0;width:calc(12px + (100% - 24px) * 0.3000)"></div>
+<div class="lc-slider-thumb" style="left:calc(12px + (100% - 24px) * 0.3000);pointer-events:none"></div></div></div></div></div></section>
+<section id="select" class="el">
+<h3>Select</h3>
+<p class="lead2">Picks one option from a long list, with the device’s own menu. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#select" aria-label="Rules for Select">Rules</a></p>
+<div class="demo">
+<div class="grid">
+<div class="lc-field">
+<label class="lc-field-label" for="x7-">Sort by</label>
+<div class="lc-select"><select id="x7-" class="lc-input"><option value="Last changed">Last changed</option><option value="Name">Name</option><option value="Size">Size</option><option value="Kind">Kind</option><option value="Owner">Owner</option><option value="Date added">Date added</option></select><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6l6-6"></path></svg></div></div>
+<div class="lc-field">
+<label class="lc-field-label" for="x8-">Region</label>
+<div class="lc-select lc-select-off"><select disabled="" id="x8-" class="lc-input"><option value="Not available offline">Not available offline</option></select><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6l6-6"></path></svg></div></div></div></div></section>
+<section id="text-field" class="el">
+<h3>Text field</h3>
+<p class="lead2">Takes typed text. Change the sample count to 0 or more, and its error goes. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/choosing.md#text-field" aria-label="Rules for Text field">Rules</a></p>
+<div class="demo">
+<div class="grid">
+<div class="lc-field">
+<label class="lc-field-label" for="x9-">Project name</label><input type="text" id="x9-" class="lc-input" aria-describedby="x9-h" value="Field survey"/>
+<div class="lc-hint" id="x9-h">Shown to everyone you share with.</div></div>
+<div class="lc-field">
+<label class="lc-field-label" for="x10-">Sample count</label><input type="text" inputMode="numeric" data-least="0" id="x10-" class="lc-input lc-input-bad" aria-invalid="true" aria-describedby="x10-h" value="-3"/>
+<div class="lc-hint lc-hint-bad" id="x10-h"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.5 14.5h-17zM12 10.2v4M12 16.6v.01"></path></svg><span>Enter 0 or more.</span></div></div>
+<div class="lc-field">
+<label class="lc-field-label" for="x11-">Owner</label><input type="text" disabled="" id="x11-" class="lc-input" value="Set by the workspace"/></div>
+<div class="lc-field">
+<label class="lc-field-label" for="x12-">Notes</label><textarea placeholder="Add a note" id="x12-" class="lc-input"></textarea></div></div></div></section>
+<section id="showing-content" class="group">
+<h2>Showing content</h2></section>
+<section id="card" class="el">
+<h3>Card</h3>
+<p class="lead2">Groups one subject. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/showing-content.md#card" aria-label="Rules for Card">Rules</a></p>
+<div class="demo">
+<div class="narrow">
+<section class="lc-card">
+<div class="lc-card-head">
+<div>
+<h3 class="lc-card-title">Growth report</h3>
+<p class="lc-card-note">Week 12, 18 samples</p></div><span class="lc-pill lc-pill-green"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved</span></div>
+<div class="lc-card-body">Height rose in every group. Leaf count held steady after week 9.</div>
+<div class="lc-card-actions">
+<button type="button" class="lc-button lc-button-yellow">Open</button>
+<button type="button" class="lc-button">Share</button></div></section></div></div></section>
+<section id="list-row" class="el">
+<h3>List row</h3>
+<p class="lead2">One item in a list. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/showing-content.md#list-row" aria-label="Rules for List row">Rules</a></p>
+<div class="demo">
+<div class="lc-card narrow flush" data-one="lc-row-on">
+<button type="button" aria-pressed="false" class="lc-row"><span class="lc-row-main"><span class="lc-row-title">Field notes</span><span class="lc-row-detail">Edited 2 hours ago</span></span><span class="lc-row-value">24</span><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6l-6 6"></path></svg></button>
+<button type="button" aria-pressed="true" class="lc-row lc-row-on"><span class="lc-row-main"><span class="lc-row-title">Leaf photos</span><span class="lc-row-detail">Edited yesterday</span></span><span class="lc-row-value">318</span><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6l-6 6"></path></svg></button>
+<button type="button" aria-pressed="false" class="lc-row"><span class="lc-row-main"><span class="lc-row-title">Raw counts</span><span class="lc-row-detail">Edited last week</span></span><span class="lc-row-value">6</span><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6l-6 6"></path></svg></button>
+<button type="button" disabled="" class="lc-row"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10.5h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg><span class="lc-row-main"><span class="lc-row-title">Archive</span><span class="lc-row-detail">Unavailable offline</span></span></button></div></div></section>
+<section id="table" class="el">
+<h3>Table</h3>
+<p class="lead2">Compares values across items. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/showing-content.md#table" aria-label="Rules for Table">Rules</a></p>
+<div class="demo">
+<section class="lc-card">
+<div>
+<div class="lc-table-wrap">
+<table class="lc-table"><caption>Mean counts by treatment</caption><thead>
+<tr><th scope="col">Treatment</th><th scope="col" class="lc-num">Samples</th><th scope="col" class="lc-num">Mean count</th></tr></thead><tbody>
+<tr><td>Control</td><td class="lc-num">18</td><td class="lc-num">1,117.10</td></tr>
+<tr class="lc-tr-on" aria-selected="true"><td>Heat 40 °C</td><td class="lc-num">18</td><td class="lc-num">2,986.45</td></tr>
+<tr><td>Drought</td><td class="lc-num">16</td><td class="lc-num">904.38</td></tr></tbody></table></div></div></section></div></section>
+<section id="icon" class="el">
+<h3>Icon</h3>
+<p class="lead2">Lines on a grid of 24, in the color of the text beside them. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/showing-content.md#icon" aria-label="Rules for Icon">Rules</a></p>
+<div class="demo">
+<div class="icons"><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="small">check</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg><span class="small">close</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"></path></svg><span class="small">plus</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h13"></path></svg><span class="small">minus</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 0 1 11 0zM14.8 14.8l4.7 4.7"></path></svg><span class="small">search</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6l6 6"></path></svg><span class="small">chevron-left</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6l-6 6"></path></svg><span class="small">chevron-right</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6l6-6"></path></svg><span class="small">chevron-down</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0a8.5 8.5 0 0 1 17 0zM12 11.2v5M12 7.8v.01"></path></svg><span class="small">info</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.5 14.5h-17zM12 10.2v4M12 16.6v.01"></path></svg><span class="small">alert</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8h6M15.5 8h4M15.5 8a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0zM4.5 16h2M11.5 16h8M11.5 16a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0z"></path></svg><span class="small">adjust</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12v.01M12 12v.01M18 12v.01" stroke-width="3"></path></svg><span class="small">more</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v10.5M7.5 10.5l4.5 4.5l4.5-4.5M5.5 19.5h13"></path></svg><span class="small">download</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 8.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM5.5 15.5a1.5 1.5 0 0 1-1-1.5V6.5a2 2 0 0 1 2-2H14a1.5 1.5 0 0 1 1.5 1"></path></svg><span class="small">copy</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M9.5 7.5V5h5v2.5M7 7.5l.8 12h8.4l.8-12"></path></svg><span class="small">trash</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l.9-3.7L15.8 5.4l2.8 2.8L8.7 18.1z"></path></svg><span class="small">edit</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10.5h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg><span class="small">lock</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5L5 8.5L8.5 12M5.5 8.5H14a5 5 0 0 1 0 10h-4"></path></svg><span class="small">undo</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0zM12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"></path></svg><span class="small">sun</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"></path></svg><span class="small">moon</span></span><span><svg class="lc-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span class="small">list</span></span></div></div></section>
+<section id="charts" class="group">
+<h2>Charts</h2></section>
+<section id="line-chart" class="el">
+<h3>Line chart</h3>
+<p class="lead2">Shows change over time, for one to three series. Point at it, or use the arrow keys. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/charts.md#line-chart" aria-label="Rules for Line chart">Rules</a></p>
+<div class="demo">
+<section class="lc-card">
+<div>
+<div data-line="">
+<figure class="lc-chart" style="margin:0"><figcaption class="lc-chart-title">Plant height</figcaption><ul class="lc-chart-legend">
+<li class="lc-tone-1"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><circle class="lc-chart-key" cx="12" cy="7" r="4.5"></circle></svg>Control</li>
+<li class="lc-tone-2"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><rect class="lc-chart-key" x="7.95" y="2.95" width="8.1" height="8.1" rx="1.5"></rect></svg>Shade</li>
+<li class="lc-tone-3"><svg width="24" height="14" aria-hidden="true"><path class="lc-chart-line" d="M1 7h22"></path><path class="lc-chart-key" stroke-linejoin="round" d="M12 1.8250000000000002l5.175 9h-10.35z"></path></svg>Drought</li></ul>
+<div style="position:relative"><svg class="lc-chart-svg" width="560" height="240" role="img" tabindex="0" aria-label="Plant height. Arrow keys read the values."><g><line class="lc-chart-grid" x1="57" x2="499" y1="210.5" y2="210.5"></line><text class="lc-chart-text" x="47" y="215" text-anchor="end">0 cm</text></g><g><line class="lc-chart-grid" x1="57" x2="499" y1="160.5" y2="160.5"></line><text class="lc-chart-text" x="47" y="165" text-anchor="end">10 cm</text></g><g><line class="lc-chart-grid" x1="57" x2="499" y1="110.5" y2="110.5"></line><text class="lc-chart-text" x="47" y="115" text-anchor="end">20 cm</text></g><g><line class="lc-chart-grid" x1="57" x2="499" y1="60.5" y2="60.5"></line><text class="lc-chart-text" x="47" y="65" text-anchor="end">30 cm</text></g><g><line class="lc-chart-grid" x1="57" x2="499" y1="10.5" y2="10.5"></line><text class="lc-chart-text" x="47" y="15" text-anchor="end">40 cm</text></g><text class="lc-chart-text" x="57" y="234" text-anchor="middle">Week 1</text><text class="lc-chart-text" x="145.4" y="234" text-anchor="middle">Week 3</text><text class="lc-chart-text" x="233.8" y="234" text-anchor="middle">Week 5</text><text class="lc-chart-text" x="322.2" y="234" text-anchor="middle">Week 7</text><text class="lc-chart-text" x="410.6" y="234" text-anchor="middle">Week 9</text><text class="lc-chart-text" x="499" y="234" text-anchor="middle">Week 11</text><g class="lc-tone-1"><path class="lc-chart-line" d="M57.0 190.0L145.4 165.0L233.8 135.0L322.2 100.0L410.6 70.0L499.0 45.0"></path><circle class="lc-chart-dot" cx="57" cy="190" r="5"></circle><circle class="lc-chart-dot" cx="145.4" cy="165" r="5"></circle><circle class="lc-chart-dot" cx="233.8" cy="135" r="5"></circle><circle class="lc-chart-dot" cx="322.2" cy="100" r="5"></circle><circle class="lc-chart-dot" cx="410.6" cy="70" r="5"></circle><circle class="lc-chart-dot" cx="499" cy="45" r="5"></circle><text class="lc-chart-end" x="511" y="50">33 cm</text></g><g class="lc-tone-2"><path class="lc-chart-line" d="M57.0 190.0L145.4 175.0L233.8 155.0L322.2 135.0L410.6 120.0L499.0 105.0"></path><rect class="lc-chart-dot" x="52.5" y="185.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="140.9" y="170.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="229.3" y="150.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="317.7" y="130.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="406.1" y="115.5" width="9" height="9" rx="1.5"></rect><rect class="lc-chart-dot" x="494.5" y="100.5" width="9" height="9" rx="1.5"></rect><text class="lc-chart-end" x="511" y="110">21 cm</text></g><g class="lc-tone-3"><path class="lc-chart-line" d="M57.0 190.0L145.4 180.0L233.8 170.0L322.2 165.0L410.6 162.5L499.0 160.0"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M57 184.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M145.4 174.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M233.8 164.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M322.2 159.25l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M410.6 156.75l5.75 10h-11.5z"></path><path class="lc-chart-dot" stroke-linejoin="round" d="M499 154.25l5.75 10h-11.5z"></path><text class="lc-chart-end" x="511" y="165">10 cm</text></g></svg></div>
+<div class="lc-sr">
+<table><caption>Plant height</caption><thead>
+<tr><th></th><th scope="col">Control</th><th scope="col">Shade</th><th scope="col">Drought</th></tr></thead><tbody>
+<tr><th scope="row">Week 1</th><td>4 cm</td><td>4 cm</td><td>4 cm</td></tr>
+<tr><th scope="row">Week 3</th><td>9 cm</td><td>7 cm</td><td>6 cm</td></tr>
+<tr><th scope="row">Week 5</th><td>15 cm</td><td>11 cm</td><td>8 cm</td></tr>
+<tr><th scope="row">Week 7</th><td>22 cm</td><td>15 cm</td><td>9 cm</td></tr>
+<tr><th scope="row">Week 9</th><td>28 cm</td><td>18 cm</td><td>9.5 cm</td></tr>
+<tr><th scope="row">Week 11</th><td>33 cm</td><td>21 cm</td><td>10 cm</td></tr></tbody></table></div></figure>
+<script type="application/json">{"title":"Plant height","unit":" cm","min":0,"categories":["Week 1","Week 3","Week 5","Week 7","Week 9","Week 11"],"series":[{"name":"Control","values":[4,9,15,22,28,33]},{"name":"Shade","values":[4,7,11,15,18,21]},{"name":"Drought","values":[4,6,8,9,9.5,10]}]}</script></div></div></section></div></section>
+<section id="bar-chart" class="el">
+<h3>Bar chart</h3>
+<p class="lead2">Compares amounts between named things. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/charts.md#bar-chart" aria-label="Rules for Bar chart">Rules</a></p>
+<div class="demo">
+<div class="grid">
+<section class="lc-card">
+<div>
+<figure class="lc-chart" style="margin:0"><figcaption class="lc-chart-title">Samples by site</figcaption>
+<div class="lc-bars" aria-hidden="true" style="--lc-bars-end:30px"><span class="lc-bars-name">North</span>
+<div class="lc-bars-set">
+<div class="lc-bars-line lc-tone-1" title="Samples: 42">
+<div class="lc-bar" style="width:61.76470588235294%"></div><span class="lc-bar-value">42</span></div></div><span class="lc-bars-name lc-bars-name-on">Ridge</span>
+<div class="lc-bars-set">
+<div class="lc-bars-line lc-tone-on" title="Samples: 68">
+<div class="lc-bar" style="width:100%"></div><span class="lc-bar-value">68</span></div></div><span class="lc-bars-name">Lake</span>
+<div class="lc-bars-set">
+<div class="lc-bars-line lc-tone-1" title="Samples: 35">
+<div class="lc-bar" style="width:51.470588235294116%"></div><span class="lc-bar-value">35</span></div></div><span class="lc-bars-name">Valley</span>
+<div class="lc-bars-set">
+<div class="lc-bars-line lc-tone-1" title="Samples: 51">
+<div class="lc-bar" style="width:75%"></div><span class="lc-bar-value">51</span></div></div></div>
+<div class="lc-sr">
+<table><caption>Samples by site</caption><thead>
+<tr><th></th><th scope="col">Samples</th></tr></thead><tbody>
+<tr><th scope="row">North</th><td>42</td></tr>
+<tr><th scope="row">Ridge</th><td>68</td></tr>
+<tr><th scope="row">Lake</th><td>35</td></tr>
+<tr><th scope="row">Valley</th><td>51</td></tr></tbody></table></div></figure></div></section>
+<section class="lc-card">
+<div>
+<figure class="lc-chart" style="margin:0"><figcaption class="lc-chart-title">Leaves by week</figcaption><ul class="lc-chart-legend">
+<li class="lc-tone-1"><svg width="14" height="14" aria-hidden="true"><rect class="lc-chart-key" width="14" height="14" rx="3"></rect></svg>Control</li>
+<li class="lc-tone-2"><svg width="14" height="14" aria-hidden="true"><rect class="lc-chart-key" width="14" height="14" rx="3"></rect></svg>Shade</li></ul>
+<div class="lc-bars" aria-hidden="true" style="--lc-bars-end:30px"><span class="lc-bars-name">Week 4</span>
+<div class="lc-bars-set">
+<div class="lc-bars-line lc-tone-1" title="Control: 6">
+<div class="lc-bar" style="width:33.33333333333333%"></div><span class="lc-bar-value">6</span></div>
+<div class="lc-bars-line lc-tone-2" title="Shade: 5">
+<div class="lc-bar" style="width:27.77777777777778%"></div><span class="lc-bar-value">5</span></div></div><span class="lc-bars-name">Week 8</span>
+<div class="lc-bars-set">
+<div class="lc-bars-line lc-tone-1" title="Control: 12">
+<div class="lc-bar" style="width:66.66666666666666%"></div><span class="lc-bar-value">12</span></div>
+<div class="lc-bars-line lc-tone-2" title="Shade: 9">
+<div class="lc-bar" style="width:50%"></div><span class="lc-bar-value">9</span></div></div><span class="lc-bars-name">Week 12</span>
+<div class="lc-bars-set">
+<div class="lc-bars-line lc-tone-1" title="Control: 18">
+<div class="lc-bar" style="width:100%"></div><span class="lc-bar-value">18</span></div>
+<div class="lc-bars-line lc-tone-2" title="Shade: 11">
+<div class="lc-bar" style="width:61.111111111111114%"></div><span class="lc-bar-value">11</span></div></div></div>
+<div class="lc-sr">
+<table><caption>Leaves by week</caption><thead>
+<tr><th></th><th scope="col">Control</th><th scope="col">Shade</th></tr></thead><tbody>
+<tr><th scope="row">Week 4</th><td>6</td><td>5</td></tr>
+<tr><th scope="row">Week 8</th><td>12</td><td>9</td></tr>
+<tr><th scope="row">Week 12</th><td>18</td><td>11</td></tr></tbody></table></div></figure></div></section></div></div></section>
+<section id="telling-what-happened" class="group">
+<h2>Telling what happened</h2></section>
+<section id="banner" class="el">
+<h3>Banner</h3>
+<p class="lead2">Tells people something about the page they are on. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/telling-what-happened.md#banner" aria-label="Rules for Banner">Rules</a></p>
+<div class="demo">
+<div class="col fill">
+<div class="lc-banner lc-banner-blue" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0a8.5 8.5 0 0 1 17 0zM12 11.2v5M12 7.8v.01"></path></svg></span>
+<div class="lc-banner-main"><span class="lc-banner-title">New export format</span>CSV files now include units in the header.</div>
+<button type="button" class="lc-icon-button lc-banner-close" aria-label="Dismiss" title="Dismiss"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg></button></div>
+<div class="lc-banner lc-banner-green" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div class="lc-banner-main"><span class="lc-banner-title">Changes saved</span>Everyone in the project can see them.</div></div>
+<div class="lc-banner lc-banner-yellow" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.5 14.5h-17zM12 10.2v4M12 16.6v.01"></path></svg></span>
+<div class="lc-banner-main"><span class="lc-banner-title">Storage is almost full</span>0.8 GB of 15 GB left.</div></div>
+<div class="lc-banner lc-banner-red" role="alert"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.5 14.5h-17zM12 10.2v4M12 16.6v.01"></path></svg></span>
+<div class="lc-banner-main"><span class="lc-banner-title">Upload failed</span>The file is larger than 50 MB.</div>
+<button type="button" class="lc-button">Try again</button></div>
+<div class="lc-banner lc-banner-neutral" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0a8.5 8.5 0 0 1 17 0zM12 11.2v5M12 7.8v.01"></path></svg></span>
+<div class="lc-banner-main">You are viewing an older version.</div></div></div></div></section>
+<section id="status-pill" class="el">
+<h3>Status pill</h3>
+<p class="lead2">Shows the state of something in a word or two. It can’t be pressed. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/telling-what-happened.md#status-pill" aria-label="Rules for Status pill">Rules</a></p>
+<div class="demo">
+<div class="col fill">
+<div class="row"><span class="lc-pill lc-pill-green"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Saved</span><span class="lc-pill lc-pill-blue">In review</span><span class="lc-pill lc-pill-yellow"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10.5h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2zM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>Locked</span><span class="lc-pill lc-pill-red"><svg class="lc-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.5 14.5h-17zM12 10.2v4M12 16.6v.01"></path></svg>Failed</span><span class="lc-pill lc-pill-neutral">Draft</span></div>
+<div class="photo"><span class="lc-pill lc-pill-overlay">Original</span></div></div></div></section>
+<section id="progress-bar" class="el">
+<h3>Progress bar</h3>
+<p class="lead2">Shows how far along something is. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/telling-what-happened.md#progress-bar" aria-label="Rules for Progress bar">Rules</a></p>
+<div class="demo">
+<div class="narrow col fill">
+<div class="">
+<div class="lc-progress-head"><span id="x13-">Uploading 24 files</span><b>62%</b></div>
+<div class="lc-progress-track" role="progressbar" aria-labelledby="x13-" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+<div class="lc-progress-fill" style="width:62%"></div></div></div>
+<div class="lc-progress-done">
+<div class="lc-progress-head"><span id="x14-">Checked</span><b>24 of 24</b></div>
+<div class="lc-progress-track" role="progressbar" aria-labelledby="x14-" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24">
+<div class="lc-progress-fill" style="width:100%"></div></div></div></div></div></section>
+<section id="dialog" class="el">
+<h3>Dialog</h3>
+<p class="lead2">Asks one question that has to be answered before going on. “Delete” opens it over the page. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/telling-what-happened.md#dialog" aria-label="Rules for Dialog">Rules</a></p>
+<div class="demo">
+<div class="stage">
+<div class="lc-dialog" role="group" aria-labelledby="x15-">
+<h2 class="lc-dialog-title" id="x15-">Delete this report?</h2>
+<div class="lc-dialog-body">The 18 samples stay in the project. The report cannot be brought back.</div>
+<div class="lc-dialog-actions">
+<button type="button" class="lc-button">Keep it</button>
+<button type="button" data-open="ask" aria-haspopup="dialog" class="lc-button lc-button-red">Delete</button></div></div></div></div></section>
+<section id="optional-parts" class="group">
+<h2>Optional parts</h2>
+<p class="lead2">Off until you ask for them.</p></section>
+<section id="shadow" class="el">
+<h3>Shadow</h3>
+<p class="lead2">A soft shadow under cards, for pages where the ground alone doesn’t separate them. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/optional-parts.md#shadow" aria-label="Rules for Shadow">Rules</a></p>
+<div class="demo">
+<div class="grid">
+<section class="lc-card">
+<div class="lc-card-head">
+<div>
+<h3 class="lc-card-title">No shadow</h3>
+<p class="lc-card-note">The default</p></div></div>
+<div class="lc-card-body">The ground does the work.</div></section>
+<section class="lc-card lc-shadow">
+<div class="lc-card-head">
+<div>
+<h3 class="lc-card-title">Shadow</h3>
+<p class="lc-card-note">On every card, or on none</p></div></div>
+<div class="lc-card-body">A little above the page.</div></section>
+<a class="lc-card lc-shadow lc-shadow-lift" href="#shadow">
+<h3 class="lc-card-title">Lift</h3>
+<p class="lc-card-note">A card that is a link</p>
+<div class="lc-card-body">Rises 3 under the pointer.</div></a></div></div></section>
+<section id="floating-header" class="el">
+<h3>Floating header</h3>
+<p class="lead2">A slim glass capsule that stays at the top. Each box is a small page: scroll it. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/optional-parts.md#floating-header" aria-label="Rules for Floating header">Rules</a></p>
+<div class="demo">
+<div class="two">
+<div>
+<p class="cap">Glass</p>
+<div class="view" tabindex="0" role="region" aria-label="Sample page">
+<header class="lc-header">
+<div class="lc-header-bar">
+<div class="lc-header-brand">Fieldbook</div>
+<nav class="lc-header-nav" aria-label="Sample">
+<a class="lc-header-link" href="#samples" aria-current="page">Samples</a>
+<a class="lc-header-link" href="#reports">Reports</a>
+<a class="lc-header-link" href="#team">Team</a></nav>
+<div class="lc-header-actions">
+<button type="button" class="lc-icon-button" aria-label="Search" title="Search"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 0 1 11 0zM14.8 14.8l4.7 4.7"></path></svg></button></div></div></header>
+<div class="text">
+<h4>Samples</h4>
+<p>Scroll this page. The words pass behind the capsule and can no longer be read once they reach it.</p>
+<p>Each tray holds twelve samples, counted twice and logged by hand before noon.</p>
+<p>Rows are named by bed, then by number, so a label can be read from the aisle.</p>
+<div class="lc-banner lc-banner-green" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div class="lc-banner-main"><span class="lc-banner-title">Count saved</span>All twelve trays are in.</div></div>
+<p>Trays that fail the first count are set aside and counted again the next day.</p>
+<p>A tray is closed when both counts agree.</p></div></div></div>
+<div>
+<p class="cap">Strong, over a photo</p>
+<div class="view" tabindex="0" role="region" aria-label="Sample page">
+<header class="lc-header lc-header-strong">
+<div class="lc-header-bar">
+<div class="lc-header-brand">Fieldbook</div>
+<nav class="lc-header-nav" aria-label="Sample">
+<a class="lc-header-link" href="#samples" aria-current="page">Samples</a>
+<a class="lc-header-link" href="#reports">Reports</a>
+<a class="lc-header-link" href="#team">Team</a></nav>
+<div class="lc-header-actions">
+<button type="button" class="lc-icon-button" aria-label="Search" title="Search"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10.5a5.5 5.5 0 1 1-11 0a5.5 5.5 0 0 1 11 0zM14.8 14.8l4.7 4.7"></path></svg></button></div></div></header>
+<div class="text">
+<h4>Samples</h4>
+<div class="photo dark" aria-hidden="true"></div>
+<p>Scroll this page. The words pass behind the capsule and can no longer be read once they reach it.</p>
+<p>Each tray holds twelve samples, counted twice and logged by hand before noon.</p>
+<p>Rows are named by bed, then by number, so a label can be read from the aisle.</p>
+<div class="lc-banner lc-banner-green" role="status"><span class="lc-banner-icon"><svg class="lc-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div class="lc-banner-main"><span class="lc-banner-title">Count saved</span>All twelve trays are in.</div></div>
+<p>Trays that fail the first count are set aside and counted again the next day.</p>
+<p>A tray is closed when both counts agree.</p></div></div></div></div></div></section>
+<section id="scroll-spy" class="el">
+<h3>Scroll spy</h3>
+<p class="lead2">Marks the section being read. Each box is a small page: scroll it. 
+<a href="https://github.com/rhosiqs/design-system/blob/main/lichen/rules/optional-parts.md#scroll-spy" aria-label="Rules for Scroll spy">Rules</a></p>
+<div class="demo">
+<div class="two">
+<div>
+<p class="cap">Arc</p>
+<div class="view tall" tabindex="0" role="region" aria-label="Arc">
+<div class="spy-page">
+<nav class="lc-spy lc-spy-arc" aria-label="On this page, arc">
+<p class="lc-spy-title">On this page, arc</p>
+<ol class="lc-spy-list">
+<li>
+<a class="lc-spy-link" href="#arc-a">Overview</a></li>
+<li>
+<a class="lc-spy-link" href="#arc-b">Collect</a></li>
+<li>
+<a class="lc-spy-link" href="#arc-c">Label</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#arc-d">Store</a></li>
+<li>
+<a class="lc-spy-link" href="#arc-e">Count</a></li>
+<li>
+<a class="lc-spy-link" href="#arc-f">Report</a></li>
+<li>
+<a class="lc-spy-link" href="#arc-g">Notes</a></li></ol></nav>
+<div class="text">
+<section id="arc-a">
+<h4>Overview</h4>
+<p>Start here if this is your first week.</p></section>
+<section id="arc-b">
+<h4>Collect</h4>
+<p>Walk the beds in order and take one leaf from each plant on the list.</p></section>
+<section id="arc-c">
+<h4>Label</h4>
+<p>Write the bed, the number and the day. Pencil lasts longer than ink in the damp.</p></section>
+<section id="arc-d">
+<h4>Store</h4>
+<p>Trays go on the second shelf, lid closed.</p></section>
+<section id="arc-e">
+<h4>Count</h4>
+<p>Count twice. If the two counts differ, count again tomorrow.</p></section>
+<section id="arc-f">
+<h4>Report</h4>
+<p>Send the totals before noon on Friday.</p></section>
+<section id="arc-g">
+<h4>Notes</h4>
+<p>Spare lids are in the blue box.</p></section></div></div></div></div>
+<div>
+<p class="cap">Straight line</p>
+<div class="view tall" tabindex="0" role="region" aria-label="Straight line">
+<div class="spy-page">
+<nav class="lc-spy lc-spy-line" aria-label="On this page, line">
+<p class="lc-spy-title">On this page, line</p>
+<ol class="lc-spy-list">
+<li>
+<a class="lc-spy-link" href="#line-a">Overview</a></li>
+<li>
+<a class="lc-spy-link" href="#line-b">Collect</a></li>
+<li>
+<a class="lc-spy-link" href="#line-c">Label</a></li>
+<li>
+<a class="lc-spy-link lc-spy-sub" href="#line-d">Store</a></li>
+<li>
+<a class="lc-spy-link" href="#line-e">Count</a></li>
+<li>
+<a class="lc-spy-link" href="#line-f">Report</a></li>
+<li>
+<a class="lc-spy-link" href="#line-g">Notes</a></li></ol></nav>
+<div class="text">
+<section id="line-a">
+<h4>Overview</h4>
+<p>Start here if this is your first week.</p></section>
+<section id="line-b">
+<h4>Collect</h4>
+<p>Walk the beds in order and take one leaf from each plant on the list.</p></section>
+<section id="line-c">
+<h4>Label</h4>
+<p>Write the bed, the number and the day. Pencil lasts longer than ink in the damp.</p></section>
+<section id="line-d">
+<h4>Store</h4>
+<p>Trays go on the second shelf, lid closed.</p></section>
+<section id="line-e">
+<h4>Count</h4>
+<p>Count twice. If the two counts differ, count again tomorrow.</p></section>
+<section id="line-f">
+<h4>Report</h4>
+<p>Send the totals before noon on Friday.</p></section>
+<section id="line-g">
+<h4>Notes</h4>
+<p>Spare lids are in the blue box.</p></section></div></div></div></div></div></div></section></main></div>
+<footer class="foot">
+<p><b>lichen</b> · Quiet ground, rounded type, a little color. © Rhosiqs · <span id="year">2026</span> · v2.0.0</p>
+<a class="lc-icon-button" href="https://github.com/rhosiqs/design-system/tree/main/lichen" aria-label="lichen on GitHub" title="lichen on GitHub"><svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.6v10.6M15.5 9.5c0 4-7 2.5-7 6M10.4 4.7a1.9 1.9 0 1 1-3.8 0a1.9 1.9 0 0 1 3.8 0zM17.4 7.6a1.9 1.9 0 1 1-3.8 0a1.9 1.9 0 0 1 3.8 0zM10.4 19.2a1.9 1.9 0 1 1-3.8 0a1.9 1.9 0 0 1 3.8 0z"></path></svg></a></footer></div>
+<dialog class="lc-dialog" id="ask" aria-labelledby="ask-title">
+<h2 class="lc-dialog-title" id="ask-title">Delete this report?</h2>
+<div class="lc-dialog-body">The 18 samples stay in the project. The report cannot be brought back.</div>
+<div class="lc-dialog-actions">
+<button type="button" data-close="" class="lc-button">Keep it</button>
+<button type="button" data-close="" class="lc-button lc-button-red">Delete</button></div></dialog>
+<script>
+/* Scroll spy: marks the link of the section being read, and turns the arc. */
+(function () {
+  'use strict';
+  var SVG = 'http://www.w3.org/2000/svg', count = 0;
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function el(tag, cls, parent) {
+    var n = parent && parent.namespaceURI === SVG || tag === 'svg' ? document.createElementNS(SVG, tag) : document.createElement(tag);
+    n.setAttribute('class', cls);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function spy(root, options) {
+    var o = options || {}, scope = root.getRootNode(), list = root.querySelector('.lc-spy-list');
+    var links = Array.prototype.slice.call(root.querySelectorAll('.lc-spy-link')), n = links.length;
+    var isArc = root.classList.contains('lc-spy-arc'), still = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 767px)');
+    var target = function (i) { return links[i] ? scope.getElementById(decodeURIComponent(links[i].getAttribute('href').split('#')[1] || '')) : null; };
+
+    /* What scrolls: the nearest scrolling box around the first section, or the page. */
+    var page = document.scrollingElement || document.documentElement, box = o.scroller;
+    for (var up = target(0); !box && up; up = up.parentNode || up.host)
+      if (up.nodeType === 1 && up !== target(0) && up !== page && up !== document.body && /auto|scroll/.test(getComputedStyle(up).overflowY)) box = up;
+    box = box || page;
+    var heard = box === page ? window : box;
+
+    var active = -1, held = -1, peek = -1, settled = true, timer = 0, frame = 0, last = 0, dirty = true;
+    var want = 0, at = null, geo = null, off = [];
+    var on = function (t, type, fn, opt) { t.addEventListener(type, fn, opt); off.push(function () { t.removeEventListener(type, fn, opt); }); };
+    var next = function () { if (!frame) frame = requestAnimationFrame(tick); };
+    var top = function (e) { return e.getBoundingClientRect().top + box.scrollTop - (box === page ? 0 : box.getBoundingClientRect().top + box.clientTop); };
+    /* Room to leave above a section: the scroller's own scroll-padding-top, so that plain links land in the same place. */
+    var room = function () { return o.offset === undefined ? parseFloat(getComputedStyle(box).scrollPaddingTop) || 24 : o.offset; };
+
+    /* The section being read is the last one whose top has passed a line a quarter of the way down. The line starts at the
+       first section, and over the last screen it moves faster, just enough to get into the last one before the page ends,
+       so that short sections at either end are marked too.
+       `pos` is the same thing as a number that never jumps: 2 is the middle of the third section. */
+    function read() {
+      var view = box.clientHeight, y = box.scrollTop, max = box.scrollHeight - view, tops = [];
+      for (var i = 0; i < n; i++) { var e = target(i); if (e) tops.push([i, top(e)]); }
+      if (!tops.length || max <= 0) return { now: -1, pos: 0 };
+      var rest = view / 4, start = clamp(tops[0][1], 0, rest), extra = Math.max(0, tops[tops.length - 1][1] + 48 - max - rest), zone = Math.min(view, max);
+      var line = y + start + (rest - start) * clamp(y / Math.min(rest, max), 0, 1) + extra * clamp(1 - (max - y) / zone, 0, 1), k = -1;
+      while (k + 1 < tops.length && tops[k + 1][1] <= line + 2) k++;
+      if (k < 0) return { now: -1, pos: 0 };
+      var from = tops[k][1], to = k + 1 < tops.length ? tops[k + 1][1] : max + rest + extra;
+      var part = to - from < 1 ? 0 : clamp((line - from) / (to - from), 0, 1), now = tops[k][0];
+      return { now: now, pos: n < 2 ? 0 : now === 0 ? part / 2 : now === n - 1 ? now - 0.5 + part / 2 : now - 0.5 + part };
+    }
+
+    function mark(i) {
+      if (i === active) return;
+      if (links[active]) links[active].removeAttribute('aria-current');
+      active = i;
+      if (links[i]) links[i].setAttribute('aria-current', 'location');
+      now.textContent = links[i] ? links[i].textContent : name;
+      if (geo) paint();
+      show();
+      if (o.onChange) o.onChange(links[i] ? links[i].getAttribute('href').split('#')[1] : null);
+    }
+    /* Keeps the marked link in view when the list itself scrolls. */
+    function show() {
+      if (geo || !links[active] || list.scrollHeight <= list.clientHeight) return;
+      var a = links[active].getBoundingClientRect(), b = list.getBoundingClientRect();
+      if (a.top < b.top + 40) list.scrollTop -= b.top + 40 - a.top; else if (a.bottom > b.bottom - 40) list.scrollTop += a.bottom - b.bottom + 40;
+    }
+
+    /* All reading of the page comes first in a frame and all writing after it. The arc follows the page a moment behind,
+       toward wherever it is now, so there is no animation for the next scroll step to cut off. */
+    function tick(time) {
+      frame = 0;
+      if (dirty) { dirty = false; var r = read(); if (held < 0) { mark(r.now); want = r.pos; } }
+      if (geo) {
+        var goal = peek >= 0 ? peek : held >= 0 ? held : want, gap = goal - (at === null ? goal : at);
+        at = at === null || still.matches || Math.abs(gap) < 0.003 ? goal : at + gap * (1 - Math.exp(-clamp(time - last, 8, 50) / 70));
+        turn(at === goal);
+        if (at !== goal) next();
+      }
+      last = time;
+    }
+
+    /* The arc. Sections sit `step` apart along it, whatever their length on the page. */
+    function shape() {
+      var W = root.clientWidth, H = root.clientHeight;
+      if (!W || !H) return;
+      if (geo && geo.W === W && geo.H === H) return;
+      var Rad = Math.max(900, H * 2.5), cy = H / 2, sag = Rad - Math.sqrt(Rad * Rad - cy * cy), apex = Math.round(Math.max(sag + 30, Math.min(W * 0.22, 96)));
+      var step = 56 / Rad, reach = Math.asin(cy / (Rad + 18)), a0 = -0.5 * step - reach - 0.05, a1 = (n - 0.5) * step + reach + 0.05;
+      var pt = function (a, r) { return (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); };
+      var arc = function (a, b) { return 'M' + pt(a, Rad) + 'A' + Rad + ' ' + Rad + ' 0 ' + (b - a > Math.PI ? 1 : 0) + ' 1 ' + pt(b, Rad); };
+      if (geo) geo.art.remove();
+      var art = el('div', 'lc-arc'), x0 = Rad, x1 = 0, y0 = 0, y1 = 0;
+      art.setAttribute('aria-hidden', 'true');
+      for (var a = a0; ; a = Math.min(a1, a + 0.05)) { x0 = Math.min(x0, Rad * Math.cos(a)); x1 = Math.max(x1, Rad * Math.cos(a)); y0 = Math.min(y0, Rad * Math.sin(a)); y1 = Math.max(y1, Rad * Math.sin(a)); if (a >= a1) break; }
+      x0 = Math.floor(x0 - 24); y0 = Math.floor(y0 - 24); x1 = Math.ceil(Math.max(x1, Rad) + 24); y1 = Math.ceil(y1 + 24);
+      var base = el('svg', 'lc-arc-base', art), wheel = el('svg', 'lc-arc-wheel', art), cx = apex - Rad;
+      base.setAttribute('width', W); base.setAttribute('height', H); base.style.left = base.style.top = 0;
+      el('path', 'lc-arc-disc', base).setAttribute('d', 'M0 0L' + (apex - sag).toFixed(1) + ' 0A' + Rad + ' ' + Rad + ' 0 0 1 ' + (apex - sag).toFixed(1) + ' ' + H + 'L0 ' + H + 'z');
+      wheel.setAttribute('viewBox', [x0, y0, x1 - x0, y1 - y0].join(' '));
+      wheel.setAttribute('width', x1 - x0); wheel.setAttribute('height', y1 - y0);
+      wheel.style.left = cx + x0 + 'px'; wheel.style.top = cy + y0 + 'px'; wheel.style.transformOrigin = -x0 + 'px ' + -y0 + 'px';
+      var minor = '', major = '';
+      for (var k = 0; k <= n * 4; k++) { var t = (k / 4 - 0.5) * step, long = k % 4 === 0; var d = 'M' + pt(t, Rad - 5) + 'L' + pt(t, Rad - (long ? 18 : 12)); if (long) major += d; else minor += d; }
+      el('path', 'lc-arc-tick', wheel).setAttribute('d', minor);
+      el('path', 'lc-arc-major', wheel).setAttribute('d', major);
+      el('path', 'lc-arc-ahead', wheel).setAttribute('d', arc(a0, a1));
+      geo = { W: W, H: H, Rad: Rad, cx: cx, cy: cy, step: step, reach: reach, arc: arc, art: art, wheel: wheel, past: el('path', 'lc-arc-past', wheel), now: el('path', 'lc-arc-now', wheel),
+        dots: links.map(function (link, i) { var c = el('circle', 'lc-arc-dot', wheel), p = pt(i * step, Rad).split(' '); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); return c; }) };
+      root.style.setProperty('--lc-arc-label', Math.max(80, W - apex - 18) + 'px');
+      root.insertBefore(art, list);
+      paint();
+      if (at !== null) turn(true);
+    }
+    /* Colors change only when the section does. */
+    function paint() {
+      var s = geo.step, i = active;
+      geo.past.setAttribute('d', i > 0 ? geo.arc(-0.5 * s, (i - 0.5) * s) : '');
+      geo.now.setAttribute('d', i >= 0 ? geo.arc((i - 0.5) * s, (i + 0.5) * s) : '');
+      geo.dots.forEach(function (c, k) {
+        c.setAttribute('class', 'lc-arc-dot' + (k === i ? ' lc-arc-dot-now' : k < i ? ' lc-arc-dot-past' : ''));
+        c.setAttribute('r', k === i ? 11 : links[k].classList.contains('lc-spy-sub') ? 6 : 8);
+      });
+    }
+    function turn(rest) {
+      geo.wheel.style.transform = 'rotate(' + (-at * geo.step).toFixed(5) + 'rad)';
+      links.forEach(function (link, i) {
+        /* Labels past the ends wait at the edge, unseen, so that moving the focus to one never scrolls the page. */
+        var a = clamp((i - at) * geo.step, -geo.reach, geo.reach), r = geo.Rad + 18, x = geo.cx + r * Math.cos(a), y = geo.cy + r * Math.sin(a), up = i === active;
+        var seen = clamp((geo.cy - Math.abs(y - geo.cy) - 8) / 32, 0, 1).toFixed(2);
+        if (up && rest) { x = Math.round(x); y = Math.round(y); }
+        link.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) translateY(-50%) rotate(' + (up ? 0 : a).toFixed(4) + 'rad)';
+        if (link.style.opacity !== seen) { link.style.opacity = seen; link.style.pointerEvents = seen < 0.2 ? 'none' : ''; }
+      });
+    }
+    function flat() {
+      if (!geo) return;
+      geo.art.remove(); geo = null; at = null;
+      root.style.removeProperty('--lc-arc-label');
+      links.forEach(function (link) { link.style.transform = link.style.opacity = link.style.pointerEvents = ''; });
+    }
+
+    function fit() {
+      var small = o.compact === undefined ? phone.matches : !!o.compact, gap = room();
+      root.toggleAttribute('data-compact', small);
+      if (!small) open(false);
+      root.style.setProperty('--lc-spy-top', gap + 'px');
+      root.style.setProperty('--lc-spy-room', Math.max(160, box.clientHeight - gap - 24) + 'px');
+      if (isArc && !small) shape(); else flat();
+      dirty = true; next();
+    }
+
+    /* After a click the chosen section stays marked until the next scroll, even if the page ends before it gets to the top. */
+    function settle() { clearTimeout(timer); timer = setTimeout(function () { settled = true; }, 160); }
+    function go(i) {
+      var e = target(i);
+      if (!e) return false;
+      held = i; settled = false; settle(); mark(i); open(false); next();
+      box.scrollTo({ top: top(e) - room() - (parseFloat(getComputedStyle(e).scrollMarginTop) || 0), behavior: still.matches ? 'instant' : 'smooth' });
+      if (!e.hasAttribute('tabindex')) e.setAttribute('tabindex', '-1');
+      e.focus({ preventScroll: true });
+      return true;
+    }
+    function free() { if (held >= 0) { held = -1; dirty = true; next(); } }
+
+    /* The phone's button. */
+    var name = root.getAttribute('aria-label') || 'On this page', button = el('button', 'lc-spy-button');
+    button.type = 'button';
+    button.innerHTML = '<svg class="lc-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span class="lc-sr"></span>';
+    button.lastChild.textContent = name + ': ';
+    var now = el('span', 'lc-spy-now', button);
+    now.textContent = name;
+    if (!list.id) list.id = 'lc-spy-' + ++count;
+    button.setAttribute('aria-controls', list.id);
+    function open(yes) { root.toggleAttribute('data-open', yes); button.setAttribute('aria-expanded', String(yes)); if (yes) show(); }
+    root.insertBefore(button, list);
+
+    on(button, 'click', function () { open(!root.hasAttribute('data-open')); });
+    on(root, 'keydown', function (e) { if (e.key === 'Escape' && root.hasAttribute('data-open')) { e.stopPropagation(); open(false); button.focus(); } });
+    on(window, 'pointerdown', function (e) { if (root.hasAttribute('data-open') && e.composedPath().indexOf(root) < 0) open(false); });
+    on(root, 'focusin', function (e) { var i = links.indexOf(e.target); if (i >= 0 && e.target.matches(':focus-visible')) { peek = i; next(); } });
+    on(root, 'focusout', function (e) { peek = -1; if (e.relatedTarget && !root.contains(e.relatedTarget)) open(false); next(); });
+    links.forEach(function (link, i) { on(link, 'click', function (e) { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && go(i)) e.preventDefault(); }); });
+    on(heard, 'scroll', function () { if (held >= 0) { if (!settled) { settle(); return; } held = -1; } dirty = true; next(); }, { passive: true });
+    on(heard, 'wheel', free, { passive: true });
+    on(heard, 'touchmove', free, { passive: true });
+    on(window, 'resize', fit);
+    on(phone, 'change', fit);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(fit);
+      ro.observe(root); if (box !== page) ro.observe(box);
+      off.push(function () { ro.disconnect(); });
+    }
+    root.setAttribute('data-ready', '');
+    open(false);
+    fit();
+
+    return { refresh: function () { fit(); }, destroy: function () {
+      off.forEach(function (f) { f(); }); cancelAnimationFrame(frame); clearTimeout(timer); flat(); button.remove();
+      if (links[active]) links[active].removeAttribute('aria-current');
+      ['data-ready', 'data-compact', 'data-open'].forEach(function (k) { root.removeAttribute(k); });
+      ['--lc-spy-top', '--lc-spy-room'].forEach(function (k) { root.style.removeProperty(k); });
+    } };
+  }
+  window.spy = spy;
+})();
+
+/* What makes this example move. It is one way to do it, in plain script, and nothing in the rules depends on it. */
+(function () {
+  'use strict';
+  var root = document.documentElement, all = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* Theme: the device's setting, until someone chooses. */
+  var button = document.getElementById('theme'), light = matchMedia('(prefers-color-scheme: light)'), chosen = null;
+  try { chosen = localStorage.getItem('lichen-theme'); } catch (e) { /* no storage here */ }
+  var SUN = button.querySelector('path').getAttribute('d'), MOON = 'M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z';
+  function theme() {
+    var now = chosen || (light.matches ? 'light' : 'dark'), name = now === 'dark' ? 'Switch to Light' : 'Switch to Dark';
+    root.setAttribute('data-theme', now);
+    button.setAttribute('aria-label', name); button.title = name;
+    button.querySelector('path').setAttribute('d', now === 'dark' ? SUN : MOON);
+  }
+  button.addEventListener('click', function () {
+    chosen = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('lichen-theme', chosen); } catch (e) { /* no storage here */ }
+    theme();
+  });
+  if (light.addEventListener) light.addEventListener('change', theme);
+  theme();
+
+  /* Segmented controls and tabs: one stop for the Tab key, arrow keys inside. */
+  function set(box, item, on, attr, pick) {
+    var items = all(item, box);
+    function choose(b, focus) {
+      items.forEach(function (i) { var yes = i === b; i.classList.toggle(on, yes); i.setAttribute(attr, String(yes)); i.tabIndex = yes ? 0 : -1; if (pick) pick(i, yes); });
+      if (focus) b.focus();
+    }
+    items.forEach(function (b) { b.addEventListener('click', function () { choose(b); }); });
+    box.addEventListener('keydown', function (e) {
+      var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], can = items.filter(function (i) { return !i.disabled; }), at = can.indexOf(document.activeElement), next;
+      if (step) next = can[(at + step + can.length) % can.length]; else if (e.key === 'Home') next = can[0]; else if (e.key === 'End') next = can[can.length - 1];
+      if (next) { e.preventDefault(); choose(next, true); }
+    });
+  }
+  all('.lc-segments').forEach(function (b) { set(b, '.lc-segment', 'lc-segment-on', 'aria-checked'); });
+  all('.lc-tabs').forEach(function (b) { set(b, '.lc-tab', 'lc-tab-on', 'aria-selected', function (tab, yes) { document.getElementById(tab.getAttribute('aria-controls')).hidden = !yes; }); });
+
+  /* Chips and list rows: one of a group. */
+  all('[data-one]').forEach(function (box) {
+    var on = box.getAttribute('data-one'), items = all('button', box);
+    items.forEach(function (b) { b.addEventListener('click', function () { items.forEach(function (i) { i.classList.toggle(on, i === b); if (!i.disabled) i.setAttribute('aria-pressed', String(i === b)); }); }); });
+  });
+
+  all('.lc-toggle').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); }); });
+  all('.lc-icon-button[aria-pressed]').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', String(b.classList.toggle('lc-icon-button-on'))); }); });
+
+  /* Sliders. The thumb is 24 wide and stays inside the track. */
+  all('.lc-slider').forEach(function (box) {
+    var input = box.querySelector('input'), out = box.querySelector('.lc-slider-value'), fill = box.querySelector('.lc-slider-fill'), thumb = box.querySelector('.lc-slider-thumb');
+    var min = +input.min, max = +input.max, start = input.value, unit = out.textContent.replace(/^[\u2212\d.]+/, ''), two = min < 0 && max > 0;
+    var at = function (v) { return (v - min) / (max - min); }, pos = function (f) { return 'calc(12px + (100% - 24px) * ' + f.toFixed(4) + ')'; };
+    function draw() {
+      var b = at(+input.value), a = two ? at(0) : 0, text = input.value.replace('-', '\u2212') + unit;
+      out.textContent = text; input.setAttribute('aria-valuetext', text); thumb.style.left = pos(b);
+      fill.style.left = two ? pos(Math.min(a, b)) : 0; fill.style.width = two ? 'calc((100% - 24px) * ' + Math.abs(a - b).toFixed(4) + ')' : pos(b);
+    }
+    input.addEventListener('input', draw);
+    input.addEventListener('dblclick', function () { input.value = start; draw(); });
+    draw();
+  });
+
+  /* A field that says what is wrong, and stops saying so once it is right. */
+  all('[data-least]').forEach(function (input) {
+    var hint = document.getElementById(input.getAttribute('aria-describedby'));
+    input.addEventListener('input', function () {
+      var bad = input.value.trim() === '' || !(Number(input.value) >= +input.getAttribute('data-least'));
+      input.classList.toggle('lc-input-bad', bad); hint.hidden = !bad;
+      if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    });
+  });
+
+  all('.lc-banner-close').forEach(function (b) { b.addEventListener('click', function () { b.closest('.lc-banner').remove(); }); });
+
+  /* The dialog: the browser keeps the focus inside, and Escape closes it. */
+  all('[data-open]').forEach(function (b) {
+    var d = document.getElementById(b.getAttribute('data-open'));
+    b.addEventListener('click', function () { d.showModal(); });
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  });
+
+  /* Line charts are drawn again when their width changes. */
+  var SHAPE = {
+    1: function (x, y, r) { return '<rect x="' + (x - r * 0.9) + '" y="' + (y - r * 0.9) + '" width="' + r * 1.8 + '" height="' + r * 1.8 + '" rx="1.5"'; },
+    2: function (x, y, r) { return '<path stroke-linejoin="round" d="M' + x + ' ' + (y - r * 1.15) + 'l' + r * 1.15 + ' ' + r * 2 + 'h' + -r * 2.3 + 'z"'; },
+    0: function (x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"'; }
+  };
+  function mark(k, x, y, r, cls) { return SHAPE[k](x, y, r) + ' class="' + cls + '"/>'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function ticks(lo, hi) {
+    var raw = (hi - lo) / 4 || 1, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p, step = (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p, out = [];
+    for (var v = Math.floor(lo / step) * step; v < hi + step * 0.999; v += step) out.push(Math.round(v / step) * step);
+    return out;
+  }
+  function chart(box) {
+    var p = JSON.parse(box.querySelector('script').textContent), svg = box.querySelector('.lc-chart-svg'), area = svg.parentNode, n = p.categories.length, H = p.height || 240, over = null, W = 0, L, R, X;
+    var fmt = function (v) { return v.toLocaleString('en-US', { maximumFractionDigits: 2 }).replace('-', '\u2212') + (p.unit || ''); };
+    var every = p.series.reduce(function (a, s) { return a.concat(s.values); }, []), low = p.min === undefined ? Math.min.apply(null, every) : p.min, high = p.max === undefined ? Math.max.apply(null, every) : p.max;
+    var tk = ticks(low, high), lo = tk[0], hi = tk[tk.length - 1], T = 10, B = 30, longest = function (a) { return Math.max.apply(null, a.map(function (t) { return String(t).length; })); };
+    var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo); }, last = p.series.map(function (s) { return s.values[n - 1]; });
+    var clear = last.every(function (a, i) { return last.every(function (b, j) { return i === j || Math.abs(Y(a) - Y(b)) >= 20; }); });
+    var tip = document.createElement('div');
+    tip.className = 'lc-tip'; tip.setAttribute('aria-live', 'polite'); tip.hidden = true; area.appendChild(tip);
+    function draw() {
+      L = longest(tk.map(fmt)) * 9 + 12; R = longest(last.map(fmt)) * 9 + 16; X = function (i) { return L + (n < 2 ? 0 : i * (W - L - R) / (n - 1)); };
+      var skip = Math.ceil((longest(p.categories) * 9 + 14) / ((W - L - R) / Math.max(1, n - 1)));
+      var s = tk.map(function (t) { var y = Math.round(Y(t)) + 0.5; return '<line class="lc-chart-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text class="lc-chart-text" x="' + (L - 10) + '" y="' + (Y(t) + 5) + '" text-anchor="end">' + fmt(t) + '</text>'; }).join('');
+      s += p.categories.map(function (c, i) { return i % skip ? '' : '<text class="lc-chart-text" x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(c) + '</text>'; }).join('');
+      if (over !== null) s += '<line class="lc-chart-cross" x1="' + X(over) + '" x2="' + X(over) + '" y1="' + T + '" y2="' + (H - B) + '"/>';
+      s += p.series.map(function (r, k) {
+        return '<g class="lc-tone-' + (k + 1) + '"><path class="lc-chart-line" d="' + r.values.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('') + '"/>' +
+          r.values.map(function (v, i) { return mark(k, X(i), Y(v), over === i ? 6.5 : 5, 'lc-chart-dot'); }).join('') + (clear ? '<text class="lc-chart-end" x="' + (X(n - 1) + 12) + '" y="' + (Y(last[k]) + 5) + '">' + fmt(last[k]) + '</text>' : '') + '</g>';
+      }).join('');
+      svg.setAttribute('width', W); svg.innerHTML = s;
+    }
+    function show(i) {
+      if (i === over) return;
+      over = i; draw(); tip.hidden = i === null;
+      if (i === null) return;
+      tip.innerHTML = '<div class="lc-tip-head">' + esc(p.categories[i]) + '</div>' + p.series.map(function (r, k) { return '<div class="lc-tip-row lc-tone-' + (k + 1) + '"><svg width="14" height="14" aria-hidden="true">' + mark(k, 7, 7, 5, 'lc-chart-key') + '</svg><b>' + fmt(r.values[i]) + '</b>' + esc(r.name) + '</div>'; }).join('');
+      tip.style.top = '4px'; tip.style.left = X(i) > W / 2 ? '' : X(i) + 12 + 'px'; tip.style.right = X(i) > W / 2 ? W - X(i) + 12 + 'px' : '';
+    }
+    function fit() { var w = Math.max(240, Math.round(area.getBoundingClientRect().width)); if (w !== W) { W = w; draw(); } }
+    svg.addEventListener('pointermove', function (e) { show(Math.max(0, Math.min(n - 1, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / ((W - L - R) / Math.max(1, n - 1)))))); });
+    svg.addEventListener('pointerleave', function () { show(null); });
+    svg.addEventListener('blur', function () { show(null); });
+    svg.addEventListener('keydown', function (e) {
+      var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); show(over === null ? (d > 0 ? 0 : n - 1) : Math.max(0, Math.min(n - 1, over + d))); }
+      if (e.key === 'Escape') show(null);
+    });
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(area); else window.addEventListener('resize', fit);
+  }
+  all('[data-line]').forEach(chart);
+
+  /* Links in the two sample headers only move the mark: there is no second page to go to. */
+  all('.view .lc-header-link').forEach(function (a, i, links) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      links.forEach(function (o) { if (o.parentNode === a.parentNode) { if (o === a) o.setAttribute('aria-current', 'page'); else o.removeAttribute('aria-current'); } });
+    });
+  });
+
+  /* The list beside the page also moves the mark in the header. */
+  var order = all('.main-spy .lc-spy-link').map(function (a) { return a.getAttribute('href').slice(1); }), first = order.indexOf('actions'), extra = order.indexOf('optional-parts');
+  spy(document.querySelector('.main-spy'), { onChange: function (id) {
+    var i = order.indexOf(id), at = i < 0 || scrollY < 200 ? '' : i < first ? '#basics' : i < extra ? '#actions' : '#optional-parts';
+    all('body > .lc-header .lc-header-link').forEach(function (a) { if (a.getAttribute('href') === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  } });
+  all('.view .lc-spy').forEach(function (n) { spy(n, { compact: false }); });
+  document.getElementById('year').textContent = Math.max(2026, new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
