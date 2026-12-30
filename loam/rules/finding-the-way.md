@@ -19,7 +19,9 @@ The name, the main places and search, at the top of every page.
 - 44 high: controls of 32 with 6 clear above and below. It floats 8 from the top edge. *(Own choice)*
 - From start to end: name, places, search, the person’s own things. *(Carbon: product first, shared things last)*
 - Clear glass: content shows through, blurred and calmed. Its words are in the main text color and keep 4.5:1 over anything. *(Apple)*
+- A blurred band lies behind it, as wide as the window and 72 tall from the top edge. It is at full strength down to the bar’s lower edge and fades out over the 20 below. So what scrolls past is out of focus above and beside the bar, and comes back into focus right below it. All its values: [The band behind the top bar](depth-and-glass.md#the-band-behind-the-top-bar), under Depth and glass. *(Own choice)*
 - The open place has bold text and a bar below, like a tab. *(Own choice)*
+- Light or Dark is one icon button without a fill, near the end of the bar: a sun in Dark, a moon in Light. Never a row of segments. *(Own choice)*
 
 ### States
 
@@ -30,11 +32,13 @@ The name, the main places and search, at the top of every page.
 
 ### How it behaves
 
-- Stays in view while scrolling. On phones it hides going down and returns going up. *(Carbon for staying, hiding is our own)*
+- Stays in view while scrolling. On phones it hides going down and returns going up, and its band with it. *(Carbon for staying, hiding is our own)*
 - The name leads home. *(Own choice)*
 - Places that don’t fit all move into the side navigation at once, not one by one. *(Carbon)*
 - A list under a place opens on press, never on hover. *(Carbon)*
 - Labels are places, not actions. *(Carbon)*
+- The page follows the device’s Light or Dark until someone presses that button. From then on it keeps their choice, on the next visit too. The button’s name says what it does: “Switch to Light” or “Switch to Dark”. *(Own choice)*
+- The band lets every press through. Without blur or transparency it is the plain ground, with the same fade. *(Own choice)*
 
 ### Depth, motion, keyboard and touch
 
@@ -103,7 +107,7 @@ Three to five main places within reach of the thumb. Phones only.
 ### Parts and sizes
 
 - 56 high, a 22 sign with its word below.
-- 56 high, plus the room the phone keeps free at its edge. *(Own choice)*
+- 56 high, plus the room the phone keeps free at its edge. It reaches the edges of the window, with no gap and no round corners. *(Own choice)*
 - A sign of 22 with one word under it, always both. *(Apple: labels, one word when possible)*
 - The open place gets the tint behind its sign and bold text. *(Own choice)*
 - Each place takes an equal share and the whole height reacts. *(Own choice)*
@@ -375,6 +379,7 @@ The name, the version and the small links, the same on every page.
 - The year follows the calendar by itself. *(Rhosiqs footer rules)*
 - The version is vX.Y.Z and comes from one place, so no two pages disagree. *(Rhosiqs footer rules)*
 - The source code sign leads to the site’s own code when it is open, otherwise to the developer’s page. *(Rhosiqs footer rules)*
+- A sign for another service is that service’s own mark, as in [Icons](basics.md#icons). *(Own choice)*
 - Every sign has a name for the pointer and for reading aloud. *(Rhosiqs footer rules)*
 - Sits at the bottom of the screen even when the page is short. *(Own choice)*
 - Never floats over the content. *(Own choice)*

@@ -1,4 +1,4 @@
-/* loam 1.0.1, © 2026 Rhosiqs, MIT License. The same values as tokens.json. */
+/* loam 1.1.0, © 2026 Rhosiqs, MIT License. The same values as tokens.json. */
 :root {
   color-scheme: light;
   --ground: #EFF0F4;
@@ -62,6 +62,8 @@
   --glass-clear-filter: blur(10px) saturate(1.6) contrast(0.5) brightness(1.35);
   --glass-dense: rgba(253,253,254,0.76);
   --glass-dense-filter: blur(24px) saturate(2) contrast(0.4) brightness(1.4);
+  --band-tint: rgba(239,240,244,0.4);
+  --band-filter: blur(20px);
 
   --font: "Google Sans Flex", "Chiron GoRound TC", system-ui, sans-serif;
   --space-4: 4px;
@@ -93,6 +95,8 @@
   --form-max: 480px;
   --header-height: 44px;
   --header-top: 8px;
+  --header-band: 72px;
+  --header-band-fade: 20px;
   --first-line: 44px;
   --page-margin: 16px;
 }
@@ -165,6 +169,8 @@
     --glass-clear-filter: blur(10px) saturate(1.6) contrast(0.5) brightness(0.6);
     --glass-dense: rgba(38,39,43,0.55);
     --glass-dense-filter: blur(24px) saturate(2) contrast(0.4) brightness(0.45);
+    --band-tint: rgba(18,19,21,0.4);
+    --band-filter: blur(20px);
   }
 }
 /* data-theme="dark" on the root element: Dark whatever the device says. */
@@ -231,4 +237,6 @@
   --glass-clear-filter: blur(10px) saturate(1.6) contrast(0.5) brightness(0.6);
   --glass-dense: rgba(38,39,43,0.55);
   --glass-dense-filter: blur(24px) saturate(2) contrast(0.4) brightness(0.45);
+  --band-tint: rgba(18,19,21,0.4);
+  --band-filter: blur(20px);
 }
