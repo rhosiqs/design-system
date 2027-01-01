@@ -26,7 +26,7 @@ Margins and columns, and where they fold when the window gets narrow.
 
 ### How it behaves
 
-- Narrower: first things move under each other, then the side navigation goes behind its sign. *(Fluent: move, resize, show or hide)*
+- Narrower: first things move under each other, then the side navigation goes behind the sidebar sign. *(Fluent: move, resize, show or hide)*
 - The order when things are stacked is the order they are read in. *(Own choice)*
 - Nothing is missing on phones. It may take one more press. *(Own choice)*
 - Only one thing scrolls: the page. A table may scroll sideways inside its card. *(Own choice)*

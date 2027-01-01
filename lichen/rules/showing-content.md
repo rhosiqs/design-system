@@ -90,7 +90,7 @@ Line icons drawn for this system on a grid of 24: stroke 1.75, round ends and jo
 
 ![The icons of lichen with their names, on Dark and on Light](icons.png)
 
-The files are in [`icons/`](../icons), one SVG each. They are part of lichen and under its MIT License. `list` belongs to the phone's button of the [scroll spy](optional-parts.md#scroll-spy).
+The files are in [`icons/`](../icons), one SVG each. They are part of lichen and under its MIT License. `list` belongs to the phone's button of the [scroll spy](optional-parts.md#scroll-spy), and `sidebar` to the sign of the [sidebar](finding-the-way.md#sidebar).
 
 ### Parts and sizes
 

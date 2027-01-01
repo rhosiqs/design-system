@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.1.0/lichen"><img src="https://img.shields.io/badge/version-v2.1.0-2680c2" alt="Version 2.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.2.0/lichen"><img src="https://img.shields.io/badge/version-v2.2.0-2680c2" alt="Version 2.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -15,17 +15,17 @@
 
 Quiet ground, rounded type, a little color. lichen is a general-purpose interface system, dark or light, for apps, sites, dashboards and tools. The chrome stays neutral so the content is what people see; yellow, clay, green and blue each have one job. One rounded typeface carries everything, numbers included, and no text is smaller than 15px.
 
-It is a set of rules, colors and sizes. The rules say how 24 elements look and behave, and never how to build them, so any tool or framework will do.
+It is a set of rules, colors and sizes. The rules say how 25 elements look and behave, and never how to build them, so any tool or framework will do.
 
 ## What is here
 
 | part | what it is |
 | --- | --- |
-| [`rules/`](rules/README.md) | The rules: the basics, and 24 elements in 6 groups |
+| [`rules/`](rules/README.md) | The rules: the basics, and 25 elements in 7 groups |
 | [`tokens.json`](tokens.json) | Every color, size, corner and shadow, in Dark and Light |
 | [`tokens.css`](tokens.css) | The same as CSS variables |
-| [`icons/`](icons) | 21 line icons, one SVG file each |
-| [`example/`](example) | One page with all 24 elements, ready to try |
+| [`icons/`](icons) | 22 line icons, one SVG file each |
+| [`example/`](example) | One page with all 25 elements, ready to try |
 | [`fonts/`](fonts) | The typeface, with its license |
 
 Up to 1.4.0, lichen also had ready-made React components. They are not part of it any more, and stay under the [tag `lichen-v1.4.0`](https://github.com/rhosiqs/design-system/tree/lichen-v1.4.0/lichen). The look, the colors and the sizes are the same.
@@ -37,7 +37,7 @@ The page in `example/` is only an example: one way to build lichen, with HTML, C
 | file | size | take it when |
 | --- | --- | --- |
 | [`lichen.html`](example/lichen.html) | 3.6 MB | You want it to look right without a connection. The font is inside. |
-| [`lichen-no-fonts.html`](example/lichen-no-fonts.html) | 0.1 MB | You want a small file. It has no font in it and loads it from Google Fonts. |
+| [`lichen-no-fonts.html`](example/lichen-no-fonts.html) | 0.2 MB | You want a small file. It has no font in it and loads it from Google Fonts. |
 
 ## Principles
 
@@ -119,4 +119,4 @@ The example has been checked by calculation and with a simulated browser. Blur, 
 
 ## License
 
-lichen 2.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+lichen 2.2.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typeface is not part of it: Chiron GoRound TC is separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

@@ -11,7 +11,7 @@ Dark is the first theme. Light is the same system on warm paper. Follow the devi
 | name | Dark | Light | use |
 | --- | --- | --- | --- |
 | `ground` | #121213 | #F3F1ED | App background. The default ground for everything: black with a little gray in Dark, warm paper in Light. |
-| `surface` | #1C1C1E | #FFFFFF | Cards, sheets, dialogs, idle chips and text fields that sit on ground. |
+| `surface` | #1C1C1E | #FFFFFF | Cards, sheets, dialogs, the sidebar, idle chips and text fields that sit on ground. |
 | `raised` | #27272A | #E7E4DE | Neutral fill for buttons, icon buttons, segmented tracks, neutral pills and tooltips. Put text, `text-secondary` or disabled on it. |
 | `line` | #353538 | #D2CEC6 | Dividers, chart gridlines, and the empty part of slider, toggle and progress tracks. Decorative only: it is under 3:1, so it never carries meaning alone and never outlines a button. |
 | `outline` | #7C7973 | #7F7B74 | The edge of text fields, selects, checkboxes and radios, at 3:1 or more on ground, surface and raised. Never on a button, chip, tab or toggle. |
@@ -33,7 +33,7 @@ Dark is the first theme. Light is the same system on warm paper. Follow the devi
 | `red-mark` | #F08E74 | #BF2524 | Error text and icons, out-of-range values and the border of a field in error, on ground, surface and raised. Not a chart series. |
 | `focus` | as `yellow` | as `text` | The 2px keyboard focus ring, on every ground. Shown only for the keyboard. |
 | `veil` | #000000, 18% | #000000, 6% | Laid over a yellow, clay, green or red fill on hover and press. It darkens the fill, so text on it stays at 4.5:1 or more. |
-| `scrim` | #000000, 65% | #1C1B19, 40% | Behind a dialog, over the whole page. |
+| `scrim` | #000000, 65% | #1C1B19, 40% | Behind a dialog or an open sidebar, over the whole page. |
 | `overlay` | #121213, 85% | #121213, 85% | Small labels on top of the user's own content (a photo, a map, a video). The same in both themes, so it reads the same on any image. |
 | `on-overlay` | #EDEBE7 | #EDEBE7 | Text and icons on overlay, in both themes. |
 | `glass` | #1C1C1E, 70% | #FFFFFF, 30% | The see-through fill of the floating header, always over its own blur. It is made for lichen's own grounds and pale fills to pass behind; where photos or dark blocks do, take `glass-strong`. Optional part. |
@@ -97,12 +97,12 @@ Corners follow size.
 | --- | --- | --- |
 | `radius-sm` | 6 | Checkboxes, tooltips, tags, thumbnails |
 | `radius-md` | 10 | Chips, segments, tabs, fields, banners, rows |
-| `radius-lg` | 16 | Cards and dialogs |
+| `radius-lg` | 16 | Cards, dialogs, and the sidebar at the corners that face the page |
 | `radius-pill` | fully round | Buttons, status pills, toggles and tracks |
 
 - **Fills, not outlines.** No button, chip, segment, tab or toggle has a border. Only fields, checkboxes and radios have an edge, in `outline`.
 - Cards sit on `ground` by their `surface` fill, with no border, and no shadow unless you turn on the [optional one](optional-parts.md#shadow).
-- `shadow-float` is only for what floats over the page: dialogs, menus, tooltips. Behind a dialog, lay `scrim`.
+- `shadow-float` is only for what floats over the page: dialogs, menus, tooltips, the sidebar. Behind a dialog or the sidebar, lay `scrim`.
 - A tooltip is `raised`, with `radius-sm`, `shadow-float` and `label` text.
 
 ## Height and touch
@@ -143,7 +143,7 @@ The ring appears only for the keyboard, never on a click or a tap. It is not a b
 
 ## Motion
 
-One movement: the thumb of a toggle slides over in 160 ms. The [optional parts](optional-parts.md) add two more: a card that lifts 3 under the pointer, in 180 ms, and the arc that turns with the page.
+Two movements: the thumb of a toggle slides over in 160 ms, and the [sidebar](finding-the-way.md#sidebar) slides in over 250 and out in 180. The [optional parts](optional-parts.md) add two more: a card that lifts 3 under the pointer, in 180 ms, and the arc that turns with the page.
 
 ## Icons
 

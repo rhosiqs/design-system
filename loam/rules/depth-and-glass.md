@@ -14,7 +14,7 @@ Shadows in Light take the text color, in Dark they are black, and the surface ge
 | Raised, a button | Top edge 1, white 24%<br>1 down, soft 2, 22%<br>2 down, soft 5, 12% | Top edge 1, white 38%<br>1 down, soft 2, 55%<br>2 down, soft 6, 30% | Its own fill | Buttons, picked chips, the picked segment |
 | Lifted | Top edge 1, white 100%<br>Bottom edge 1, 6%<br>2 down, soft 4, 9%<br>10 down, soft 24, 13% | Top edge 1, white 13%<br>2 down, soft 4, 50%<br>12 down, soft 28, 45% | Between surface and float | A pressable card under the pointer, top and bottom bar |
 | Floating | Top edge 1, white 100%<br>Bottom edge 1, 6%<br>3 down, soft 8, 11%<br>20 down, soft 44, 20% | Top edge 1, white 17%<br>4 down, soft 10, 50%<br>20 down, soft 48, 55% | Float | Menus, popovers, lists, calendars, toasts, tooltips |
-| Over the page | Top edge 1, white 100%<br>Bottom edge 1, 7%<br>8 down, soft 20, 16%<br>40 down, soft 80, 32% | Top edge 1, white 21%<br>8 down, soft 20, 60%<br>40 down, soft 90, 75% | Float, page dimmed | Dialogs, side panels, bottom sheets |
+| Over the page | Top edge 1, white 100%<br>Bottom edge 1, 7%<br>8 down, soft 20, 16%<br>40 down, soft 80, 32% | Top edge 1, white 21%<br>8 down, soft 20, 60%<br>40 down, soft 90, 75% | Float, page dimmed | Dialogs, side panels, bottom sheets, the sidebar |
 
 The ready values are the `shadow-…` tokens.
 
@@ -95,7 +95,7 @@ The ready values are `band-tint`, `band-filter`, `header-band` and `header-band-
 | [File upload](typing-in.md#file-upload) | The area is flat. Each file row is raised like a card. |
 | [Form](typing-in.md#form) | Flat. A form stands on the page or on one raised card, never on glass. |
 | [Top bar](finding-the-way.md#top-bar) | Lifted, on clear glass. Floating once content passes under it. |
-| [Side navigation](finding-the-way.md#side-navigation) | Flat beside the page. As a panel it lies over the page and is solid. |
+| [Side navigation](finding-the-way.md#side-navigation) | Flat beside the page. As a sidebar it lies over the page and is solid. |
 | [Bottom bar](finding-the-way.md#bottom-bar) | Lifted, on clear glass, because the page scrolls under it. |
 | [Tabs](finding-the-way.md#tabs) | Flat. A bar marks the open one. A raised tab would look like a button. |
 | [Contents list](finding-the-way.md#contents-list) | Flat. On phones its button floats. |

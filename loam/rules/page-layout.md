@@ -45,7 +45,7 @@ Every distance is one of these steps. Where two could fit, take the smaller one 
 ## Narrower
 
 1. Columns move under each other.
-2. The side list goes behind a button at the lower edge, and side navigation behind its sign in the top bar.
+2. The side list goes behind a button at the lower edge, and side navigation behind the sidebar sign in the top bar.
 3. Tables scroll sideways inside their card. The page itself never does.
 
 - The order when things are stacked is the order they are read in.

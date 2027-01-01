@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.1.0/lichen"><img src="https://img.shields.io/badge/version-v2.1.0-2680c2" alt="版本 2.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.2.0/lichen"><img src="https://img.shields.io/badge/version-v2.2.0-2680c2" alt="版本 2.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -15,17 +15,17 @@
 
 安靜的底色、圓潤的字，加上一點顏色。lichen 是通用的介面系統，深色淺色都有，適合 App、網站、儀表板與各種工具。介面本身保持中性，讓人先看到內容；黃、陶土色（clay）、綠、藍各自只負責一件事。所有文字都用同一種圓體字，數字也是，而且沒有任何文字小於 15px。
 
-它是一套規則、顏色與尺寸。規則說明 24 種元素的外觀與行為，不規定怎麼寫程式，所以任何工具或框架都能用。
+它是一套規則、顏色與尺寸。規則說明 25 種元素的外觀與行為，不規定怎麼寫程式，所以任何工具或框架都能用。
 
 ## 這裡有什麼
 
 | 部分 | 內容 |
 | --- | --- |
-| [`rules/`](rules/README.md) | 規則：基本規則，以及分成 6 組的 24 種元素（英文） |
+| [`rules/`](rules/README.md) | 規則：基本規則，以及分成 7 組的 25 種元素（英文） |
 | [`tokens.json`](tokens.json) | 所有顏色、尺寸、圓角與陰影，深色淺色都有 |
 | [`tokens.css`](tokens.css) | 同樣的內容，寫成 CSS 變數 |
-| [`icons/`](icons) | 21 個線性圖示，每個一份 SVG 檔 |
-| [`example/`](example) | 一個頁面放齊 24 種元素，可以直接操作 |
+| [`icons/`](icons) | 22 個線性圖示，每個一份 SVG 檔 |
+| [`example/`](example) | 一個頁面放齊 25 種元素，可以直接操作 |
 | [`fonts/`](fonts) | 字型與它的授權 |
 
 1.4.0 以前的 lichen 還附有現成的 React 元件。現在不再包含，舊檔保留在 [`lichen-v1.4.0` 標籤](https://github.com/rhosiqs/design-system/tree/lichen-v1.4.0/lichen)。外觀、顏色與尺寸都沒有變。
@@ -37,7 +37,7 @@
 | 檔案 | 大小 | 什麼時候用 |
 | --- | --- | --- |
 | [`lichen.html`](example/lichen.html) | 3.6 MB | 希望沒有網路也顯示正確。字型就在檔案裡。 |
-| [`lichen-no-fonts.html`](example/lichen-no-fonts.html) | 0.1 MB | 想要小一點的檔案。裡面沒有字型，會從 Google Fonts 載入。 |
+| [`lichen-no-fonts.html`](example/lichen-no-fonts.html) | 0.2 MB | 想要小一點的檔案。裡面沒有字型，會從 Google Fonts 載入。 |
 
 ## 原則
 
@@ -119,4 +119,4 @@
 
 ## 授權
 
-lichen 2.1.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+lichen 2.2.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

@@ -11,7 +11,7 @@ The name, the main places and search, at the top of every page.
 ### Kinds, and when to use each
 
 - **With places:** Up to five main places, when there is no side navigation.
-- **With a menu sign:** On narrow screens. The sign opens the side navigation.
+- **With the sidebar sign:** On narrow screens. The sign opens the side navigation as a sidebar.
 
 ### Parts and sizes
 
@@ -21,7 +21,8 @@ The name, the main places and search, at the top of every page.
 - Clear glass: content shows through, blurred and calmed. Its words are in the main text color and keep 4.5:1 over anything. *(Apple)*
 - A blurred band lies behind it, as wide as the window and 72 tall from the top edge. It is at full strength down to the bar’s lower edge and fades out over the 20 below. So what scrolls past is out of focus above and beside the bar, and comes back into focus right below it. All its values: [The band behind the top bar](depth-and-glass.md#the-band-behind-the-top-bar), under Depth and glass. *(Own choice)*
 - The open place has bold text and a bar below, like a tab. *(Own choice)*
-- Light or Dark is one icon button without a fill, near the end of the bar: a sun in Dark, a moon in Light. Never a row of segments. *(Own choice)*
+- The sidebar sign comes first, before the name, 6 from the bar’s edge like the last control at the other end. *(Own choice)*
+- Light or Dark is one icon button without a fill, near the end of the bar: a sun in Dark, a moon in Light. Never a row of segments. Where there is a sidebar, it stands in the sidebar’s head instead. *(Own choice)*
 
 ### States
 
@@ -60,6 +61,7 @@ Four or more places, or places inside places, down the left side.
 
 - **One level:** Four to twelve places.
 - **Two levels:** A group opens in place. Never a third level: use tabs on the page.
+- **As a sidebar:** On screens under 1100 wide: the same places in a panel over the page. Filters can stand below them, and then three places are enough.
 
 ### Parts and sizes
 
@@ -68,6 +70,10 @@ Four or more places, or places inside places, down the left side.
 - The open place has the tint, a full-height bar and bold text. *(Own choice, with Atlassian’s second sign)*
 - A sign for every place of the first level, or for none. Places inside a group are set in to the same line as the words. *(Fluent)*
 - A count stands at the right end, only when it helps to choose. *(Own choice)*
+- As a sidebar: 248 wide and the full height of the window, at the start edge, which is the left in left-to-right languages. Corners of 16 on the side that faces the page, and 16 clear inside at both sides. *(Own choice)*
+- The sidebar’s head is level with the top bar. It holds the sidebar sign, the name, and Light or Dark at the end. On phones the sign stands at the same spot as in the bar, so it doesn’t move when the sidebar opens. *(Own choice)*
+- In the sidebar rows are 44 high with words of 16, a sign of 18 and 12 between the two. The open place looks as it does beside the page. *(Own choice)*
+- Filters are chips below the places, in groups: 24 above a group’s title, which is in the label style, 12 below it, 8 between chips and 16 between their rows. *(Own choice)*
 
 ### States
 
@@ -78,7 +84,11 @@ Four or more places, or places inside places, down the left side.
 
 ### How it behaves
 
-- Under 1100 px wide it becomes a panel that slides over the page, opened from the top bar. *(Fluent does this at 640)*
+- Under 1100 px wide it becomes the sidebar, a panel that slides over the page. *(Fluent does this at 640)*
+- One sign opens it in the top bar and closes it in the sidebar: a rounded box with a line near its start side. No cross, and no three lines. *(Own choice)*
+- It also closes with a press beside it, a swipe of 48 or more toward its edge, Escape, or the choice of a place. *(Own choice)*
+- While it is open, the page behind is dimmed and out of focus, and doesn’t scroll. Places that don’t fit scroll under the head. *(Own choice)*
+- Filters in it work at once and leave it open. Those in force also stand on the page, above what they filter, as chips with a cross, with “Clear” from two on. *(Own choice)*
 - A closed group that holds the open place shows the pick itself. *(Fluent)*
 - A group’s row only opens and closes it. It isn’t a place. *(Fluent)*
 - Keeps its scroll place and its open groups from page to page. *(Own choice)*
@@ -86,10 +96,10 @@ Four or more places, or places inside places, down the left side.
 
 ### Depth, motion, keyboard and touch
 
-- **Depth:** Flat beside the page. As a panel it lies over the page and is solid.
-- **Motion:** A group opens in 220 ms, and its arrow turns. As a panel it slides in over 250.
-- **Keyboard:** Tab goes from link to link. Enter opens, and folds a group.
-- **Touch:** Rows of 44. A press beside the panel closes it.
+- **Depth:** Flat beside the page. As a sidebar it lies over the page and is solid.
+- **Motion:** A group opens in 220 ms, and its arrow turns. The sidebar slides in over 250 and out in 180.
+- **Keyboard:** Tab goes from link to link. Enter opens, and folds a group. In the sidebar Tab stays inside, Escape closes it, and the focus goes back to the sign in the top bar.
+- **Touch:** Rows of 44. In the sidebar the signs in its head react to 44 by 44.
 
 ### Do and don’t
 
@@ -125,7 +135,7 @@ Three to five main places within reach of the thumb. Phones only.
 - No place is hidden or switched off when it is empty. The page explains. *(Apple)*
 - Pressing the open place again goes to its top. *(Own choice)*
 - Each place remembers where it was. *(Apple: tabs keep their state)*
-- More than five: four and the side navigation behind the menu sign. *(Apple warns against a More tab)*
+- More than five: four and the side navigation behind the sidebar sign. *(Apple warns against a More tab)*
 
 ### Depth, motion, keyboard and touch
 

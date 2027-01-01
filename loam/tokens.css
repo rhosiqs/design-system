@@ -1,4 +1,4 @@
-/* loam 1.1.1, © 2026 Rhosiqs, MIT License. The same values as tokens.json. */
+/* loam 1.2.0, © 2026 Rhosiqs, MIT License. The same values as tokens.json. */
 :root {
   color-scheme: light;
   --ground: #EFF0F4;
@@ -98,6 +98,7 @@
   --header-band: 72px;
   --header-band-fade: 20px;
   --first-line: 44px;
+  --sidebar-width: 248px;
   --page-margin: 16px;
 }
 @media (min-width: 560px) { :root { --page-margin: 24px; } }

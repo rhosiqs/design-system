@@ -67,6 +67,7 @@ A slim glass capsule that stays at the top while the page scrolls under it. Use 
 - When the header is 600 wide or less, the capsule is 50 tall and the band 72.
 - The links scroll sideways if they don't fit. Three short links is a good limit.
 - Decide which parts a phone can do without, and leave them out there.
+- When a phone needs more places than that, the [sidebar](finding-the-way.md#sidebar) takes all of them and the header keeps none. Its sign then comes before the name, 10 from the edge of the capsule.
 
 ### Keyboard and touch
 
