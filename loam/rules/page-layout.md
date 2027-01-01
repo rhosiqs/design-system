@@ -23,7 +23,7 @@ Margins, columns and distances, and where they fold. All sizes are px. The short
 - A blurred band of 72 lies behind the bar, as wide as the window. See [The band behind the top bar](depth-and-glass.md#the-band-behind-the-top-bar).
 - At least 44 stay clear between the bar and the first line of text, also after a jump to a title. So a jump stops 96 below the top edge: 8, the bar, 44.
 - The side list starts level with that first line.
-- Whatever else stays in view under the bar stops at the same height: its text and its controls, such as a row of buttons or the titles of a table, start 96 below the top edge or lower. There the bar’s shadow has all but faded out.
+- Whatever else stays in view under the bar, such as a row of buttons or the titles of a table, starts 84 below the top edge or lower: 8, the bar, 32. There the bar’s shadow hardly shows on it.
 
 ## Between things
 
