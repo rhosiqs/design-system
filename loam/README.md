@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.1.0/loam"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/loam-v1.1.1/loam"><img src="https://img.shields.io/badge/version-v1.1.1-2680c2" alt="Version 1.1.1"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -97,4 +97,4 @@ loam leans on six public guidelines: Apple Human Interface Guidelines, Google Ma
 
 ## License
 
-loam 1.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Google Sans Flex and Chiron GoRound TC are separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+loam 1.1.1 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it: Google Sans Flex and Chiron GoRound TC are separate work under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
