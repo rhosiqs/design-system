@@ -50,7 +50,7 @@ The top bar floats, so the page also passes above it, beside it and right below 
 
 - The band is not glass. It has no light edge and no shadow, and nothing but the bar stands on it. So the bar’s clear glass may lie over it. *(Own choice)*
 - It lets every press through. Only the bar reacts. *(Own choice)*
-- At the top of a page nobody sees it, because the first line starts at 96. The text of anything else that stays in view starts at 72 or lower. *(Own choice)*
+- At the top of a page nobody sees it, because the first line starts at 96. Anything else that stays in view, its text and its controls, starts at 84 or lower, 32 below the bar. Once the page scrolls, the bar’s shadow reaches below the band, and in Dark it still dims letters at 72. *(Own choice)*
 - On phones it is the same, and it leaves and returns together with the bar. *(Own choice)*
 - If the device asks for less transparency, or can’t blur, the band is the plain ground with the same fade. *(Own choice)*
 - Any other bar that floats with a gap gets the same band, from the edge of the window to 20 past the bar. The bottom bar reaches the edges, so it needs none. *(Own choice)*

@@ -158,7 +158,7 @@ Things that people compare by column, or look up by row.
 ### How it behaves
 
 - Pressing a title sorts up, then down, then back to the first order. *(Carbon)*
-- The titles stay in view while the rows scroll. *(Own choice)*
+- The titles stay in view while the rows scroll. When it is the page that scrolls, their text stops 84 below the top edge of the window. *(Own choice)*
 - On a narrow screen the first column stays and the rest scrolls sideways. Up to three columns fit as they are. *(Own choice)*
 - An empty cell shows a dash, with “no value” read aloud. *(Own choice)*
 - Loading shows the outline of rows, not a spinner. *(Carbon)*
