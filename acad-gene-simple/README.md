@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-gene-simple-v2.0.0/acad-gene-simple"><img src="https://img.shields.io/badge/version-v2.0.0-2680c2" alt="Version 2.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-gene-simple-v2.1.0/acad-gene-simple"><img src="https://img.shields.io/badge/version-v2.1.0-2680c2" alt="Version 2.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -23,8 +23,8 @@ A 16:9 slide master with 10 layouts, and 26 sample slides to copy from. Charts, 
 
 | file | size | take it when |
 | --- | --- | --- |
-| [`acad-gene-simple.pptx`](acad-gene-simple.pptx) | 25.3&nbsp;MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
-| [`acad-gene-simple-no-fonts.pptx`](acad-gene-simple-no-fonts.pptx) | 0.4&nbsp;MB | You have the fonts installed, need a small file, or use a program that ignores fonts inside a file, such as Google Slides, Canva or PowerPoint on a phone. See [Installing the fonts](#installing-the-fonts). |
+| [`acad-gene-simple.pptx`](acad-gene-simple.pptx) | 26.6&nbsp;MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
+| [`acad-gene-simple-no-fonts.pptx`](acad-gene-simple-no-fonts.pptx) | 0.5&nbsp;MB | You have the fonts installed, need a small file, or use a program that ignores fonts inside a file, such as Google Slides, Canva or PowerPoint on a phone. See [Installing the fonts](#installing-the-fonts). |
 
 <img src="overview.png" alt="All 26 slides of the acad-gene-simple template, from the cover to the pages with icons, type sizes and colors">
 
@@ -38,7 +38,7 @@ A 16:9 slide master with 10 layouts, and 26 sample slides to copy from. Charts, 
 ## Principles
 
 - **The finding is the title.** Write "FLC falls with every week of cold", not "Results". One slide, one finding.
-- **Large type, few words.** Bullets are 34 pt, the numbers beside a chart 88 pt. Nothing to read is under 24 pt; only citations and source lines are smaller, at 12 pt. If it doesn't fit, cut words or split the slide.
+- **Large type, few words.** Bullets are 34 pt, the numbers beside a chart 88 pt. Nothing to read is under 24 pt; only citations and source lines are smaller, at 10 pt in gray. If it doesn't fit, cut words or split the slide.
 - **Light ground, dark text.** Every page is on `ground`. Never pure white, black or a dark slide.
 - **A heading never has the color of its box.** Headings are brown on a green box and green on a beige one.
 - **The four base colors belong to the bases.** They are in the stripe, the tab beside the page number, the helix, and wherever an icon shows bases, and nowhere else.
@@ -53,6 +53,7 @@ A 16:9 slide master with 10 layouts, and 26 sample slides to copy from. Charts, 
 | `title` | #15301B | Titles, headings, table heads |
 | `text` | #201F1D | Everything to read, table and axis lines |
 | `gray-text` | #504D4D | The name of the third series in a chart |
+| `source` | #7D7979 | Citations and source lines at the foot of a slide |
 | `green-box` | #CFE9D4 | Callouts, the current step, abstract, a marked row |
 | `brown-deep` | #5A3B0A | Headings on `green-box` |
 | `beige-box` | #FFE3BF | A second box beside a green one |
@@ -74,6 +75,7 @@ A 16:9 slide master with 10 layouts, and 26 sample slides to copy from. Charts, 
 - `text` and `title` are at least 11:1 on the ground and on both boxes, and headings in boxes at least 7:1.
 - `green` and `brown-text` are at least 5:1 on `ground`. Use them for large numbers and bold names, not for running text.
 - Chart series are told apart by marker shape and by their written names as well as by color. Three at most.
+- `source` is light on purpose, 3.8:1 on `ground`. Use it for citations and source lines only.
 
 ## Type
 
@@ -101,7 +103,7 @@ Slides are drawn on 1920 by 1080. PowerPoint sizes are for its standard 13.33 by
 | `slide-note` | Nunito Regular | 28 | 42 | Text beside a chart, in steps and quadrants |
 | `slide-small` | Nunito Regular | 24 | 36 | Captions, chart text, the presenter's row. The smallest size to read |
 | `slide-number` | Nunito Bold | 24 | 36 | Page number of a slide |
-| `slide-source` | Nunito Regular | 12 | 18 | Citations and source lines only |
+| `slide-source` | Nunito Regular | 10 | 15 | Citations and source lines only |
 
 On A4, in points: document cover 48, paper title 27, section heading 16, subheading and abstract title 14, authors 13, body, tables and chart text 12, captions, references and page number 10.5.
 
@@ -153,4 +155,4 @@ This system replaces simple gene, which is still there under its tag: [simple ge
 
 ## License
 
-acad-gene-simple 2.0.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it, also where they are inside the PowerPoint template: Nunito and Chiron GoRound TC are separate works under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+acad-gene-simple 2.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it, also where they are inside the PowerPoint template: Nunito and Chiron GoRound TC are separate works under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).

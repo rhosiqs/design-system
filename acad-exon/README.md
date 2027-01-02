@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.1.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="Version 1.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-exon-v1.2.0/acad-exon"><img src="https://img.shields.io/badge/version-v1.2.0-2680c2" alt="Version 1.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
@@ -25,7 +25,7 @@ A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, 
 
 | file | size | take it when |
 | --- | --- | --- |
-| [`acad-exon.pptx`](acad-exon.pptx) | 9.3&nbsp;MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
+| [`acad-exon.pptx`](acad-exon.pptx) | 9.4&nbsp;MB | You work in PowerPoint on a computer. The fonts are inside the file, so there is nothing to install. |
 | [`acad-exon-no-fonts.pptx`](acad-exon-no-fonts.pptx) | 0.2&nbsp;MB | You have the fonts installed, need a small file, or use a program that ignores fonts inside a file, such as Google Slides, Canva or PowerPoint on a phone. See [Installing the fonts](#installing-the-fonts). |
 
 <img src="overview.png" alt="All 23 slides of the acad-exon template, from the cover to the pages with icons, type sizes and colors, in blue on cream">
@@ -38,7 +38,7 @@ A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, 
 ## Principles
 
 - **The finding is the title.** Write "RD29A peaks at 12 hours", not "Results". One slide, one finding.
-- **Nothing to read is under 24 pt.** Only citations and source lines are smaller, at 12 pt. If it doesn't fit, cut words or split the slide.
+- **Nothing to read is under 24 pt.** Only citations and source lines are smaller, at 10 pt in gray. If it doesn't fit, cut words or split the slide.
 - **Light ground, dark text.** Every page is on `ground`. Never pure white, black or a dark slide.
 - **Text never shares the color of the box it is in.** Titles in a callout are in `title`, not in a darker shade of the box.
 - **Drawings are accents.** One small drawing on a slide, two on a cover, always at the edge, never pointing at the text. A slide that a figure or a table fills has none.
@@ -51,7 +51,8 @@ A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, 
 | `ground` | #F9F3E3 | Ground of every slide and page |
 | `title` | #2F3E94 | Titles, headings, callout titles |
 | `text` | #262C4A | Body text, page numbers |
-| `text-small` | #343A57 | Captions, axis numbers, sources |
+| `text-small` | #343A57 | Captions, axis numbers |
+| `source` | #83859A | Citations and source lines at the foot of a slide |
 | `name-bar` | #2F3E94 | Behind the presenter's name |
 | `on-name-bar` | #FDF6E3 | Text on `name-bar` |
 | `callout` | #F7DE9B | Callouts, the current step, page number fill |
@@ -72,6 +73,7 @@ A 16:9 slide master with 10 layouts, and 23 sample slides to copy from. Charts, 
 - `text-small` is close to `text` on purpose: small text needs more contrast, not less.
 - Chart series are told apart by marker shape and by their written names as well as by color. Three at most.
 - `frame`, `rule`, `grid` and the fills are never used for text. `title`, `name-bar` and `outline` are the same blue; they are separate tokens so that each can change alone.
+- `source` is light on purpose, 3.3:1 on `ground`. Use it for citations and source lines only.
 
 ## Type
 
@@ -99,7 +101,7 @@ Slides are drawn on 1920 by 1080. PowerPoint sizes are for its standard 13.33 by
 | `slide-text` | Source Sans 3 Regular | 28 | 42 | Callouts, tables |
 | `slide-small` | Source Sans 3 Regular | 24 | 36 | Captions, labels, references |
 | `slide-number` | Source Sans 3 Bold | 24 | 36 | Page number |
-| `slide-source` | Source Sans 3 Regular | 12 | 18 | Citations and source lines |
+| `slide-source` | Source Sans 3 Regular | 10 | 15 | Citations and source lines |
 
 On A4, in points: paper title 24, section heading 20, abstract title 15, subheading 14, authors 13, body, tables and captions 12, notes 10.5.
 
@@ -143,4 +145,4 @@ Start from `DeckTemplate` or `PaperTemplate`. All text, data and references in t
 
 ## License
 
-acad-exon 1.1.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it, also where they are inside the PowerPoint template: Aleo, Source Sans 3 and Noto Sans TC are separate works under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
+acad-exon 1.2.0 is made by Rhosiqs and released under the MIT License. See [`LICENSE`](LICENSE). The typefaces are not part of it, also where they are inside the PowerPoint template: Aleo, Source Sans 3 and Noto Sans TC are separate works under the SIL Open Font License 1.1, listed in [`THIRD-PARTY.md`](THIRD-PARTY.md).
