@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-gene-simple-v2.0.0/acad-gene-simple"><img src="https://img.shields.io/badge/version-v2.0.0-2680c2" alt="版本 2.0.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-gene-simple-v2.1.0/acad-gene-simple"><img src="https://img.shields.io/badge/version-v2.1.0-2680c2" alt="版本 2.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -23,8 +23,8 @@
 
 | 檔案 | 大小 | 適合的情況 |
 | --- | --- | --- |
-| [`acad-gene-simple.pptx`](acad-gene-simple.pptx) | 25.3&nbsp;MB | 在電腦上使用 PowerPoint。字型已內嵌在檔案裡，不必另外安裝。 |
-| [`acad-gene-simple-no-fonts.pptx`](acad-gene-simple-no-fonts.pptx) | 0.4&nbsp;MB | 已經安裝字型、需要小檔案，或使用的程式不讀取內嵌字型，例如 Google Slides、Canva 或手機版 PowerPoint。請見[安裝字型](#安裝字型)。 |
+| [`acad-gene-simple.pptx`](acad-gene-simple.pptx) | 26.6&nbsp;MB | 在電腦上使用 PowerPoint。字型已內嵌在檔案裡，不必另外安裝。 |
+| [`acad-gene-simple-no-fonts.pptx`](acad-gene-simple-no-fonts.pptx) | 0.5&nbsp;MB | 已經安裝字型、需要小檔案，或使用的程式不讀取內嵌字型，例如 Google Slides、Canva 或手機版 PowerPoint。請見[安裝字型](#安裝字型)。 |
 
 <img src="overview.png" alt="acad-gene-simple 範本的全部 26 張投影片，從封面到圖示、字級與顏色頁">
 
@@ -38,7 +38,7 @@
 ## 原則
 
 - **標題就是發現。** 寫「FLC falls with every week of cold」，不要寫「Results」。一張投影片，一個發現。
-- **大字、少字。** 條列是 34 pt，圖表旁的數字是 88 pt。要讓人讀的文字不小於 24 pt；只有引用與來源行比較小，是 12 pt。放不下就刪字，或拆成兩張。
+- **大字、少字。** 條列是 34 pt，圖表旁的數字是 88 pt。要讓人讀的文字不小於 24 pt；只有引用與來源行比較小，是 10 pt 灰字。放不下就刪字，或拆成兩張。
 - **淺底深字。** 每一頁都放在 `ground` 上。絕不用純白、純黑或深色投影片。
 - **標題絕不與所在方框同色。** 綠色方框上的標題是棕色，米色方框上的標題是綠色。
 - **四種鹼基的顏色只屬於鹼基。** 它們用在色帶、頁碼旁的標記、雙螺旋，以及圖示裡的鹼基，不用於其他地方。
@@ -53,6 +53,7 @@
 | `title` | #15301B | 標題、各級標題、表頭 |
 | `text` | #201F1D | 所有要讀的文字、表格線與座標軸 |
 | `gray-text` | #504D4D | 圖表中第三個系列的名稱 |
+| `source` | #7D7979 | 投影片底部的引用與來源行 |
 | `green-box` | #CFE9D4 | 重點框、目前的步驟、摘要、標出的表格列 |
 | `brown-deep` | #5A3B0A | `green-box` 上的標題 |
 | `beige-box` | #FFE3BF | 與綠色方框並排的第二個方框 |
@@ -74,6 +75,7 @@
 - `text` 與 `title` 在底色與兩種方框上的對比至少 11:1，方框標題至少 7:1。
 - `green` 與 `brown-text` 在 `ground` 上至少 5:1，用於大數字與粗體名稱，不用於長段文字。
 - 圖表系列除了顏色，也靠標記形狀與寫出來的名稱區分。最多三個。
+- `source` 刻意比較淺，在 `ground` 上的對比是 3.8:1，只用於引用與來源行。
 
 ## 字型
 
@@ -101,7 +103,7 @@
 | `slide-note` | Nunito Regular | 28 | 42 | 圖表旁、步驟與四象限裡的文字 |
 | `slide-small` | Nunito Regular | 24 | 36 | 圖說、圖表文字、報告者那一行。要讓人讀的最小字級 |
 | `slide-number` | Nunito Bold | 24 | 36 | 頁碼 |
-| `slide-source` | Nunito Regular | 12 | 18 | 只用於引用與來源行 |
+| `slide-source` | Nunito Regular | 10 | 15 | 只用於引用與來源行 |
 
 A4 上的字級（pt）：文件封面 48、論文標題 27、章節標題 16、小節標題與摘要標題 14、作者 13，內文、表格與圖表文字 12，圖說、參考文獻與頁碼 10.5。
 
@@ -153,4 +155,4 @@ A4 上的字級（pt）：文件封面 48、論文標題 27、章節標題 16、
 
 ## 授權
 
-acad-gene-simple 2.0.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：Nunito 與 Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+acad-gene-simple 2.1.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：Nunito 與 Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-27T18:00:00Z",
+    "at": "2027-01-02T07:20:00Z",
     "via": "Claude Duet",
-    "note": "2.0.0: simple gene designed anew as acad-gene-simple. 17 slide layouts, A4 pages with cover and contents, PowerPoint template with and without fonts."
+    "note": "2.1.0: Source line at 10 pt in gray, in the PowerPoint template and on the slides."
   }
 }

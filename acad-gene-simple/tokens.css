@@ -5,6 +5,7 @@
   --title: #15301B;
   --text: #201F1D;
   --gray-text: #504D4D;
+  --source: #7D7979;
   --green-box: #CFE9D4;
   --brown-deep: #5A3B0A;
   --beige-box: #FFE3BF;
@@ -47,7 +48,7 @@
 .slide-note { font-family: var(--font-body); font-size: 56px; line-height: 1.3; font-weight: 400; }
 .slide-small { font-family: var(--font-body); font-size: 48px; line-height: 1.3; font-weight: 400; }
 .slide-number { font-family: var(--font-body); font-size: 48px; line-height: 1; font-weight: 700; }
-.slide-source { font-family: var(--font-body); font-size: 24px; line-height: 1.3; font-weight: 400; }
+.slide-source { font-family: var(--font-body); font-size: 20px; line-height: 1.3; font-weight: 400; }
 .doc-cover { font-family: var(--font-body); font-size: 64px; line-height: 1.1; font-weight: 700; }
 .doc-title { font-family: var(--font-body); font-size: 36px; line-height: 1.2; font-weight: 700; }
 .doc-heading { font-family: var(--font-body); font-size: 21.3333px; line-height: 1.3; font-weight: 700; }

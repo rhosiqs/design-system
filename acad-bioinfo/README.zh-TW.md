@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-bioinfo-v1.1.0/acad-bioinfo"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-bioinfo-v1.2.0/acad-bioinfo"><img src="https://img.shields.io/badge/version-v1.2.0-2680c2" alt="版本 1.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -25,20 +25,20 @@
 
 | 檔案 | 大小 | 適合的情況 |
 | --- | --- | --- |
-| [`acad-bioinfo.pptx`](acad-bioinfo.pptx) | 8.7&nbsp;MB | 在電腦上使用 PowerPoint。字型已內嵌在檔案裡，不必另外安裝。 |
+| [`acad-bioinfo.pptx`](acad-bioinfo.pptx) | 8.8&nbsp;MB | 在電腦上使用 PowerPoint。字型已內嵌在檔案裡，不必另外安裝。 |
 | [`acad-bioinfo-no-fonts.pptx`](acad-bioinfo-no-fonts.pptx) | 0.1&nbsp;MB | 已經安裝字型、需要小檔案，或使用的程式不讀取內嵌字型，例如 Google Slides、Canva 或手機版 PowerPoint。請見[安裝字型](#安裝字型)。 |
 
 <img src="overview.png" alt="acad-bioinfo 範本的全部 23 張投影片，從封面到圖示、字級與顏色頁，近白底、藏青與藍綠色">
 
 - **版面配置：** Cover、Outline、Section、Text、Chart and notes、Large figure、Comparison、Workflow、Closing 與 Title only。需要矩陣、四格小圖、表格、時程或關鍵訊息時，複製對應的範例投影片，再換掉內容。
-- **顏色：** 佈景主題包含底色、面板、標題與文字的顏色、三個圖表數列的顏色，另外有紅、綠、藍供其他用途。較淺的填色是 PowerPoint 依這些顏色產生的淺色，所以有幾個和下表的 token 略有不同；第三個數列也稍微鮮明一點（#D9542B），它的淺色才會是暖色方框的顏色。
+- **顏色：** 佈景主題包含底色、面板、標題與文字的顏色、第二與第三個圖表數列的顏色與一個灰色，另外有紅、綠、藍供其他用途。第一個數列和標題是同一種藏青，所以用標題的顏色（文字 2）。較淺的填色是 PowerPoint 依這些顏色產生的淺色，所以有幾個和下表的 token 略有不同；第三個數列也稍微鮮明一點（#D9542B），它的淺色才會是暖色方框的顏色。
 - **內嵌的字型：** 完整且未經修改，採用 SIL Open Font License 1.1，全文在 [`OFL.txt`](OFL.txt)。有些版本的 PowerPoint 存檔時會拿掉內嵌字型，請保留原始檔。
 - **最後五張投影片**列出圖示、字級與顏色，簡報完成後刪掉即可。
 
 ## 原則
 
 - **標題就是發現。** 寫「A band fills far fewer cells」，不要寫「Results」。一張投影片，一個發現。
-- **要讓人讀的文字不小於 24 pt。** 頁碼與封面上的姓名、單位、日期是 24 pt，文字從 26 pt 起。只有引用與來源行比較小，是 12 pt。放不下就刪字，或拆成兩張。
+- **要讓人讀的文字不小於 24 pt。** 頁碼與封面上的姓名、單位、日期是 24 pt，文字從 26 pt 起。只有引用與來源行比較小，是 10 pt 灰字。放不下就刪字，或拆成兩張。
 - **淺底深字。** 每一頁都放在 `ground` 上。絕不用純白、純黑或深色投影片。
 - **只有一種暖色。** 藍綠色格子是所有東西的底。`active` 與 `callout` 標示正在談的步驟、列或路徑，除此之外不用。
 - **用格子，不用線。** 表格、步驟、大綱與時程都由同樣的平面格子組成，間隔 4，所以只需要很少的線，也不需要外框。
@@ -53,7 +53,8 @@
 | `callout` | #FAD8CB | 重點框、空位（gap）、目前的列、頁碼 |
 | `title` | #262B5E | 標題、各級標題、方框標題、表格粗線 |
 | `text` | #232839 | 內文、圖說、格子裡的數值 |
-| `text-small` | #3A4055 | 座標軸數字、來源 |
+| `text-small` | #3A4055 | 座標軸數字 |
+| `source` | #7F7F7F | 投影片底部的引用與來源行 |
 | `head` | #BEDFD9 | 表頭、編號格 |
 | `active` | #F6B6A1 | 目前的項目、最佳路徑的格子 |
 | `grid` | #D6E3E2 | 格線 |
@@ -74,6 +75,7 @@
 - 第二與第三個系列的名稱用 `series-2-text` 與 `series-3-text`，比線條的顏色深。
 - 矩陣從 `cell-0` 到 `cell-3` 共有七階。數字就寫在格子裡，不必靠深淺判讀。
 - `title` 與 `series-1` 是同一種藏青，`head` 與 `cell-2` 也是同一種藍綠；分成不同 token，是為了可以各自修改。
+- `source` 刻意比較淺，在 `ground` 上的對比是 3.8:1，只用於引用與來源行。
 
 ## 字型
 
@@ -100,7 +102,7 @@
 | `slide-body` | DM Sans Regular | 30 | 45 | 條列、重點框、表格 |
 | `slide-small` | DM Sans Regular | 26 | 39 | 圖說、圖表文字、參考文獻 |
 | `slide-number` | DM Sans Bold | 24 | 36 | 頁碼 |
-| `slide-source` | DM Sans Regular | 12 | 18 | 引用與來源行 |
+| `slide-source` | DM Sans Regular | 10 | 15 | 引用與來源行 |
 
 A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、小節標題 14、作者 13，內文、表格與圖說 12，註解 10.5。
 
@@ -143,4 +145,4 @@ A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、
 
 ## 授權
 
-acad-bioinfo 1.1.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：DM Sans 與 Noto Sans TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+acad-bioinfo 1.2.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：DM Sans 與 Noto Sans TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

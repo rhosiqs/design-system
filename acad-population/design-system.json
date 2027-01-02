@@ -27,8 +27,8 @@
   },
   "lastChange": {
     "by": "Rhosiqs",
-    "at": "2026-12-27T16:20:30Z",
+    "at": "2027-01-02T07:20:00Z",
     "via": "Claude Duet",
-    "note": "1.1.0: PowerPoint template with and without fonts. Centered section, key message and closing slides, a plain closing slide, smaller names on the cover, darker teal titles."
+    "note": "1.2.0: PowerPoint template: source line at 10 pt in gray, and a gray in the color menu in place of the second green."
   }
 }

@@ -5,6 +5,7 @@
   --title: #1B3263;
   --text: #2B2620;
   --text-small: #3B342B;
+  --source: #857E95;
   --name-bar: #46357A;
   --on-name-bar: #FDF6E3;
   --callout: #CFE3C9;
@@ -44,7 +45,7 @@
 .slide-text { font-family: var(--font-body); font-size: 56px; line-height: 1.32; font-weight: 400; }
 .slide-small { font-family: var(--font-body); font-size: 48px; line-height: 1.28; font-weight: 400; }
 .slide-number { font-family: var(--font-body); font-size: 48px; line-height: 1.42; font-weight: 700; }
-.slide-source { font-family: var(--font-body); font-size: 24px; line-height: 1.3; font-weight: 400; }
+.slide-source { font-family: var(--font-body); font-size: 20px; line-height: 1.3; font-weight: 400; }
 .doc-title { font-family: var(--font-title); font-size: 32px; line-height: 1.22; font-weight: 700; }
 .doc-heading { font-family: var(--font-title); font-size: 26.6667px; line-height: 1.3; font-weight: 700; }
 .abstract-title { font-family: var(--font-title); font-size: 20px; line-height: 1.35; font-weight: 700; }

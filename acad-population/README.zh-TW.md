@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.1.0/acad-population"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-population-v1.2.0/acad-population"><img src="https://img.shields.io/badge/version-v1.2.0-2680c2" alt="版本 1.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -31,14 +31,14 @@
 <img src="overview.png" alt="acad-population 範本的全部 23 張投影片，從封面到圖示、字級與顏色頁，米白底、深青綠標題與近黑色字">
 
 - **版面配置：** Cover、Outline、Section、Text、Chart and notes、Large figure、Comparison、Workflow、Closing 與 Title only。需要地圖、四格小圖、表格、時程或關鍵訊息時，複製對應的範例投影片，再換掉內容。
-- **顏色：** 佈景主題包含底色、方框、標題與文字的顏色、三個族群的顏色，另外有紅、綠、藍供其他用途。較淺的填色是 PowerPoint 依這些顏色產生的淺色，所以有幾個和下表的 token 略有不同。
+- **顏色：** 佈景主題包含底色、方框、標題與文字的顏色、前兩個族群的顏色與一個灰色，另外有紅、綠、藍供其他用途。第三個族群的綠色固定在圖形上，不在佈景主題裡，因為「背景 2」底下已經有很接近的綠。較淺的填色是 PowerPoint 依這些顏色產生的淺色，所以有幾個和下表的 token 略有不同。
 - **內嵌的字型：** 完整且未經修改，採用 SIL Open Font License 1.1，全文在 [`OFL.txt`](OFL.txt)。有些版本的 PowerPoint 存檔時會拿掉內嵌字型，請保留原始檔。
 - **最後五張投影片**列出圖示、字級與顏色，簡報完成後刪掉即可。
 
 ## 原則
 
 - **標題就是發現。** 寫「Leaves are narrowest in the north」，不要寫「Results」。一張投影片，一個發現。
-- **要讓人讀的文字不小於 24 pt。** 封面上的姓名、單位與日期是 24 pt，文字從 26 pt 起。只有引用與來源行比較小，是 12 pt。放不下就刪字，或拆成兩張。
+- **要讓人讀的文字不小於 24 pt。** 封面上的姓名、單位與日期是 24 pt，文字從 26 pt 起。只有引用與來源行比較小，是 10 pt 灰字。放不下就刪字，或拆成兩張。
 - **淺底深字。** 每一頁都放在 `ground` 上。絕不用純白、純黑或深色投影片。
 - **三個族群、三種顏色、三種形狀。** 同一場報告中，每個族群在每張投影片上的顏色與標記都不變：圓形、方形、三角形。名稱就寫在資料點旁邊，不必對照圖例。
 - **圖案要傳達資訊。** 圖表投影片上的葉片表示比例，地圖表示地點。純粹的裝飾只留在封面邊緣。
@@ -53,7 +53,8 @@
 | `box-dark` | #C9D5A8 | 深淺表格中的高值 |
 | `title` | #083238 | 標題、各級標題、方框標題 |
 | `text` | #26261F | 內文、圖說、表格 |
-| `text-small` | #45423A | 座標軸數字、來源 |
+| `text-small` | #45423A | 座標軸數字 |
+| `source` | #9B9B85 | 投影片底部的引用與來源行 |
 | `outline` | #4B5C2F | 葉片、圖示、表格粗線、項目符號 |
 | `grid` | #E0E0D8 | 格線 |
 | `rule` | #C9CBBA | 列之間的線 |
@@ -72,6 +73,7 @@
 - 族群除了顏色，也靠標記形狀與寫出來的名稱區分。最多三個。
 - 第二個族群的名稱用 `series-2-text`，因為 `series-2` 本身在 `ground` 上只有 3.6:1。
 - `grid`、`rule` 與各種填色絕不用於文字。`title` 是和 `text` 差不多深的青綠色，標題不必用鮮豔的顏色也分得出來。`outline` 與 `series-3` 是同一種綠；分成不同 token，是為了可以各自修改。
+- `source` 刻意比較淺，在 `ground` 上的對比是 2.7:1，只用於引用與來源行。
 
 ## 字型
 
@@ -96,7 +98,7 @@
 | `slide-body` | Source Serif 4 Regular | 32 | 48 | 條列、重點框、表格 |
 | `slide-small` | Source Serif 4 Regular | 26 | 39 | 圖說、圖表文字、參考文獻 |
 | `slide-number` | Source Serif 4 Bold | 26 | 39 | 頁碼 |
-| `slide-source` | Source Serif 4 Regular | 12 | 18 | 引用與來源行 |
+| `slide-source` | Source Serif 4 Regular | 10 | 15 | 引用與來源行 |
 
 A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、小節標題 14、作者 13，內文、表格與圖說 12，註解 10.5。
 
@@ -141,4 +143,4 @@ A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、
 
 ## 授權
 
-acad-population 1.1.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：Source Serif 4 與 LXGW WenKai 是另外的作品，採用 SIL Open Font License 1.1；地圖輪廓來自 Natural Earth，屬於公有領域（public domain）。全部列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+acad-population 1.2.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：Source Serif 4 與 LXGW WenKai 是另外的作品，採用 SIL Open Font License 1.1；地圖輪廓來自 Natural Earth，屬於公有領域（public domain）。全部列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。

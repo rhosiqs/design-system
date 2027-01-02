@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.1.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.1.0-2680c2" alt="版本 1.1.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/acad-helix-v1.2.0/acad-helix"><img src="https://img.shields.io/badge/version-v1.2.0-2680c2" alt="版本 1.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -38,7 +38,7 @@
 ## 原則
 
 - **標題就是發現。** 寫「RD29A peaks at 12 hours」，不要寫「Results」。一張投影片，一個發現。
-- **要讓人讀的文字不小於 24 pt。** 只有引用與來源行比較小，是 12 pt。放不下就刪字，或拆成兩張。
+- **要讓人讀的文字不小於 24 pt。** 只有引用與來源行比較小，是 10 pt 灰字。放不下就刪字，或拆成兩張。
 - **淺底深字。** 每一頁都放在 `ground` 上。絕不用純白、純黑或深色投影片。
 - **文字絕不與所在方框同色。** 重點框裡的標題用 `title`，不用方框顏色的加深版。
 - **圖案只是點綴。** 投影片放一個小圖案，封面放兩個，永遠在邊緣，絕不指向文字。被圖或表格占滿的投影片就不放。
@@ -51,7 +51,8 @@
 | `ground` | #EDE9F6 | 每張投影片與頁面的底色 |
 | `title` | #1B3263 | 標題、各級標題、重點框標題 |
 | `text` | #2B2620 | 內文、頁碼 |
-| `text-small` | #3B342B | 圖說、座標軸數字、來源 |
+| `text-small` | #3B342B | 圖說、座標軸數字 |
+| `source` | #857E95 | 投影片底部的引用與來源行 |
 | `name-bar` | #46357A | 報告者姓名的底色 |
 | `on-name-bar` | #FDF6E3 | `name-bar` 上的文字 |
 | `callout` | #CFE3C9 | 重點框、目前的步驟、頁碼填色 |
@@ -72,6 +73,7 @@
 - `text-small` 刻意接近 `text`：小字需要更高的對比，而不是更低。
 - 圖表系列除了顏色，也靠標記形狀與寫出來的名稱區分。最多三個。
 - `frame`、`rule`、`grid` 與各種填色絕不用於文字。`name-bar` 與 `outline` 是同一種紫；分成不同 token，是為了可以各自修改。
+- `source` 刻意比較淺，在 `ground` 上的對比是 3.2:1，只用於引用與來源行。
 
 ## 字型
 
@@ -99,7 +101,7 @@
 | `slide-text` | Source Sans 3 Regular | 28 | 42 | 重點框、表格 |
 | `slide-small` | Source Sans 3 Regular | 24 | 36 | 圖說、標籤、參考文獻 |
 | `slide-number` | Source Sans 3 Bold | 24 | 36 | 頁碼 |
-| `slide-source` | Source Sans 3 Regular | 12 | 18 | 引用與來源行 |
+| `slide-source` | Source Sans 3 Regular | 10 | 15 | 引用與來源行 |
 
 A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、小節標題 14、作者 13，內文、表格與圖說 12，註解 10.5。
 
@@ -143,4 +145,4 @@ A4 上的字級（pt）：論文標題 24、章節標題 20、摘要標題 15、
 
 ## 授權
 
-acad-helix 1.1.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：Aleo、Source Sans 3 與 Noto Sans TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+acad-helix 1.2.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內，內嵌在 PowerPoint 範本裡的也一樣：Aleo、Source Sans 3 與 Noto Sans TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
