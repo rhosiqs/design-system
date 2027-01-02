@@ -5,7 +5,7 @@
 <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a></p>
 
 <p>
-<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.2.0/lichen"><img src="https://img.shields.io/badge/version-v2.2.0-2680c2" alt="版本 2.2.0"></a>
+<a href="https://github.com/rhosiqs/design-system/tree/lichen-v2.2.1/lichen"><img src="https://img.shields.io/badge/version-v2.2.1-2680c2" alt="版本 2.2.1"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="授權：MIT"></a>
 </p>
 
@@ -119,4 +119,4 @@
 
 ## 授權
 
-lichen 2.2.0 由 Rhosiqs 製作，以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+lichen 2.2.1 以 MIT License 釋出，全文見 [`LICENSE`](LICENSE)。字型不包含在內：Chiron GoRound TC 是另外的作品，採用 SIL Open Font License 1.1，列在 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
