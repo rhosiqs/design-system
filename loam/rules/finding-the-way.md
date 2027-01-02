@@ -379,18 +379,18 @@ The name, the version and the small links, the same on every page.
 ### Parts and sizes
 
 - Name and version at the start, links and signs at the end.
-- Low, but with at least 8 clear above and below every control. 48 when it fits on one line. *(Rhosiqs footer rules)*
-- At the start: name, a short line, © Rhosiqs, the year, the version. *(Rhosiqs footer rules)*
-- At the end: the site’s links, then signs for mail, website and source code. *(Rhosiqs footer rules)*
+- Low, but with at least 8 clear above and below every control. 48 when it fits on one line. *(Own choice)*
+- At the start: name, a short line, © and the name of the site’s owner, the year, the version. *(Own choice)*
+- At the end: the site’s links, then signs for mail, website and source code. *(Own choice)*
 - 15 px in the second text color, with a thin line above. *(Own choice)*
 
 ### How it behaves
 
-- The year follows the calendar by itself. *(Rhosiqs footer rules)*
-- The version is vX.Y.Z and comes from one place, so no two pages disagree. *(Rhosiqs footer rules)*
-- The source code sign leads to the site’s own code when it is open, otherwise to the developer’s page. *(Rhosiqs footer rules)*
+- The year follows the calendar by itself. *(Own choice)*
+- The version is vX.Y.Z and comes from one place, so no two pages disagree. *(Own choice)*
+- The source code sign leads to the site’s own code when it is open, otherwise to the developer’s page. *(Own choice)*
 - A sign for another service is that service’s own mark, as in [Icons](basics.md#icons). *(Own choice)*
-- Every sign has a name for the pointer and for reading aloud. *(Rhosiqs footer rules)*
+- Every sign has a name for the pointer and for reading aloud. *(Own choice)*
 - Sits at the bottom of the screen even when the page is short. *(Own choice)*
 - Never floats over the content. *(Own choice)*
 
